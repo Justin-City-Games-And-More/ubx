@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   
     let index = 0;
-    const INTERVAL_MS = 10000;
+    const INTERVAL_MS = 2114000000000;
     let timerId = null;
   
     function showNext() {
