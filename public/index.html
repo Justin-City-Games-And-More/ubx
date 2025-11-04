@@ -87,7 +87,7 @@
             sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation"
           ></iframe>
         </section>
-        
+
         <!-- Labs Tab -->
         <section
           id="labs-tab"
@@ -131,7 +131,21 @@
             </div>
           </div>
         </section>
-
+<section
+          id="ai-tab"
+          role="tabpanel"
+          aria-labelledby="ai-chat-tab"
+          class="tab-panel"
+          hidden
+        >
+        <iframe
+        id="chatIframe"
+        src="https://t3.chat"
+        title="T3 Chat"
+        loading="lazy"
+        sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation"
+      ></iframe>
+      </section>
         <!-- Chat Tab -->
         <section
           id="chat-tab"
@@ -310,6 +324,19 @@
             >
               <i class="fa-solid fa-flask"></i>
               <!-- Removed 'Labs' text -->
+            </button>
+          </li>
+          <li role="presentation">
+            <button
+              role="tab"
+              id="tab-ai-tab"
+              data-tab="ai-tab"
+              aria-selected="false"
+              aria-controls="ai-tab"
+              tabindex="-1"
+            >
+              <i class="fa-solid fa-robot"></i>
+              <!-- Removed 'AI' text -->
             </button>
           </li>
           <li role="presentation">
