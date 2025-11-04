@@ -471,7 +471,8 @@ body {
 
 /* Removed .link-title from the bottom nav as it's not present */
 .link-title {
-  display: none; /* Ensure it's hidden if somehow still rendered */
+  text-wrap: 5px;
+  font-size: small;
 }
 
 /* Fullscreen Toggle Button in bottom nav */
