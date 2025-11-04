@@ -2100,6 +2100,7 @@
     if (
       activePanel.id === "vpn-tab" ||
       activePanel.id === "games-tab" ||
+      activePanel.id === "ai-tab" ||
       activePanel.id === "chat-tab"
     ) {
       elementToFullscreen = activePanel.querySelector("iframe");
