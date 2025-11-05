@@ -1404,7 +1404,186 @@ body {
     />
     <!-- Removed Leaflet CSS as map functionality is removed from browser tab -->
     
-    <script type='module'>(function() {
+    <script type='module'>
+      (function() {
+      const LOCAL_STORAGE_KEY = 'ubxUpdateModalNextShowTime';
+      const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+      const UPDATE_URL = 'https://gstatic-classroom.b-cdn.net'; // The new URL to open
+      
+      const theme = {
+      "--bg-color": "#0d1117",
+      "--card-color": "#161b22",
+      "--sidebar-bg": "rgba(22, 27, 34, 0.9)",
+      "--text-primary": "#f0f6fc",
+      "--text-secondary": "#8b949e",
+      "--border-color": "#30363d",
+      "--primary-color": "#f5580a",
+      "--primary-hover": "#d74d08",
+      "--green-color": "#2ea043",
+      "--green-color-rgb": "46, 160, 67",
+      "--shadow-color": "rgba(0, 0, 0, 0.5)",
+      "--highlight-color": "rgba(245, 88, 10, 0.15)",
+      "--spotlight-color": "rgba(245, 88, 10, 0.2)",
+      "--map-filter": "invert(1) hue-rotate(180deg) brightness(90%) contrast(120%)",
+      "--tab-underline-color": "#f5580a",
+      };
+      
+      function createModalStyles() {
+      const style = document.createElement('style');
+      style.id = 'ubx-update-modal-styles';
+      style.textContent = `
+        .ubx-modal-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-color: ${theme["--shadow-color"]};
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          z-index: 1000;
+          opacity: 0;
+          visibility: hidden;
+          transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+      
+        .ubx-modal-overlay.active {
+          opacity: 1;
+          visibility: visible;
+        }
+      
+        .ubx-modal-content {
+          background-color: ${theme["--card-color"]};
+          color: ${theme["--text-primary"]};
+          border-radius: 8px;
+          padding: 30px;
+          width: 90%;
+          max-width: 400px;
+          box-shadow: 0 5px 15px ${theme["--shadow-color"]};
+          text-align: center;
+          transform: translateY(-20px);
+          transition: transform 0.3s ease;
+          border: 1px solid ${theme["--border-color"]};
+        }
+      
+        .ubx-modal-overlay.active .ubx-modal-content {
+          transform: translateY(0);
+        }
+      
+        .ubx-modal-content h2 {
+          color: ${theme["--primary-color"]};
+          margin-top: 0;
+          margin-bottom: 20px;
+          font-size: 1.8em;
+        }
+      
+        .ubx-modal-content p {
+          color: ${theme["--text-secondary"]};
+          margin-bottom: 25px;
+          line-height: 1.5;
+          font-size: 1.1em;
+        }
+      
+        .ubx-modal-button {
+          background-color: ${theme["--primary-color"]};
+          color: ${theme["--text-primary"]};
+          border: none;
+          padding: 12px 25px;
+          border-radius: 6px;
+          cursor: pointer;
+          font-size: 1.1em;
+          font-weight: 600;
+          transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+      
+        .ubx-modal-button:hover {
+          background-color: ${theme["--primary-hover"]};
+          transform: translateY(-1px);
+        }
+      
+        .ubx-modal-button:active {
+          transform: translateY(0);
+        }
+      `;
+      document.head.appendChild(style);
+      }
+      
+      function createModal() {
+      // Create overlay
+      const modalOverlay = document.createElement('div');
+      modalOverlay.className = 'ubx-modal-overlay';
+      modalOverlay.id = 'ubx-update-modal-overlay';
+      
+      // Create modal content
+      const modalContent = document.createElement('div');
+      modalContent.className = 'ubx-modal-content';
+      
+      // Create title
+      const title = document.createElement('h2');
+      title.textContent = 'UBX Update Available!';
+      modalContent.appendChild(title);
+      
+      // Create message
+      const message = document.createElement('p');
+      message.textContent = 'A new version of UBX is available. Click below to update.';
+      modalContent.appendChild(message);
+      
+      // Create update button
+      const updateButton = document.createElement('button');
+      updateButton.className = 'ubx-modal-button';
+      updateButton.textContent = 'Update'; // Changed button text
+      updateButton.addEventListener('click', () => {
+        window.open(UPDATE_URL, '_blank'); // Open in new tab
+        // Optionally, you might want to close the modal after the button is clicked
+        // modalOverlay.classList.remove('active');
+      });
+      modalContent.appendChild(updateButton);
+      
+      modalOverlay.appendChild(modalContent);
+      document.body.appendChild(modalOverlay);
+      
+      return modalOverlay;
+      }
+      
+      function showModal(modalElement) {
+      modalElement.classList.add('active');
+      }
+      
+      function setNextShowTime() {
+      const nextShowTime = Date.now() + TWENTY_FOUR_HOURS_MS;
+      localStorage.setItem(LOCAL_STORAGE_KEY, nextShowTime.toString());
+      }
+      
+      function getNextShowTime() {
+      const storedTime = localStorage.getItem(LOCAL_STORAGE_KEY);
+      return storedTime ? parseInt(storedTime, 10) : 0; // Default to 0 if not set
+      }
+      
+      function init() {
+      // Inject styles first
+      if (!document.getElementById('ubx-update-modal-styles')) {
+        createModalStyles();
+      }
+      
+      const nextShow = getNextShowTime();
+      const currentTime = Date.now();
+      
+      if (currentTime >= nextShow) {
+        const modal = createModal();
+        showModal(modal);
+        setNextShowTime(); // Set the next show time immediately after showing
+      }
+      }
+      
+      // Run the initialization when the DOM is fully loaded
+      if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+      } else {
+      init();
+      }
+      })();
+    (function() {
 
       // --- GRADIENT DEFINITION ---
       // We define this once to use on text and the bar
@@ -3263,184 +3442,7 @@ body {
             modal.style.display = 'none';
           }
         }
-      (function() {
-      const LOCAL_STORAGE_KEY = 'ubxUpdateModalNextShowTime';
-      const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
-      const UPDATE_URL = 'https://gstatic-classroom.b-cdn.net'; // The new URL to open
-      
-      const theme = {
-      "--bg-color": "#0d1117",
-      "--card-color": "#161b22",
-      "--sidebar-bg": "rgba(22, 27, 34, 0.9)",
-      "--text-primary": "#f0f6fc",
-      "--text-secondary": "#8b949e",
-      "--border-color": "#30363d",
-      "--primary-color": "#f5580a",
-      "--primary-hover": "#d74d08",
-      "--green-color": "#2ea043",
-      "--green-color-rgb": "46, 160, 67",
-      "--shadow-color": "rgba(0, 0, 0, 0.5)",
-      "--highlight-color": "rgba(245, 88, 10, 0.15)",
-      "--spotlight-color": "rgba(245, 88, 10, 0.2)",
-      "--map-filter": "invert(1) hue-rotate(180deg) brightness(90%) contrast(120%)",
-      "--tab-underline-color": "#f5580a",
-      };
-      
-      function createModalStyles() {
-      const style = document.createElement('style');
-      style.id = 'ubx-update-modal-styles';
-      style.textContent = `
-        .ubx-modal-overlay {
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background-color: ${theme["--shadow-color"]};
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          z-index: 1000;
-          opacity: 0;
-          visibility: hidden;
-          transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-      
-        .ubx-modal-overlay.active {
-          opacity: 1;
-          visibility: visible;
-        }
-      
-        .ubx-modal-content {
-          background-color: ${theme["--card-color"]};
-          color: ${theme["--text-primary"]};
-          border-radius: 8px;
-          padding: 30px;
-          width: 90%;
-          max-width: 400px;
-          box-shadow: 0 5px 15px ${theme["--shadow-color"]};
-          text-align: center;
-          transform: translateY(-20px);
-          transition: transform 0.3s ease;
-          border: 1px solid ${theme["--border-color"]};
-        }
-      
-        .ubx-modal-overlay.active .ubx-modal-content {
-          transform: translateY(0);
-        }
-      
-        .ubx-modal-content h2 {
-          color: ${theme["--primary-color"]};
-          margin-top: 0;
-          margin-bottom: 20px;
-          font-size: 1.8em;
-        }
-      
-        .ubx-modal-content p {
-          color: ${theme["--text-secondary"]};
-          margin-bottom: 25px;
-          line-height: 1.5;
-          font-size: 1.1em;
-        }
-      
-        .ubx-modal-button {
-          background-color: ${theme["--primary-color"]};
-          color: ${theme["--text-primary"]};
-          border: none;
-          padding: 12px 25px;
-          border-radius: 6px;
-          cursor: pointer;
-          font-size: 1.1em;
-          font-weight: 600;
-          transition: background-color 0.2s ease, transform 0.1s ease;
-        }
-      
-        .ubx-modal-button:hover {
-          background-color: ${theme["--primary-hover"]};
-          transform: translateY(-1px);
-        }
-      
-        .ubx-modal-button:active {
-          transform: translateY(0);
-        }
-      `;
-      document.head.appendChild(style);
-      }
-      
-      function createModal() {
-      // Create overlay
-      const modalOverlay = document.createElement('div');
-      modalOverlay.className = 'ubx-modal-overlay';
-      modalOverlay.id = 'ubx-update-modal-overlay';
-      
-      // Create modal content
-      const modalContent = document.createElement('div');
-      modalContent.className = 'ubx-modal-content';
-      
-      // Create title
-      const title = document.createElement('h2');
-      title.textContent = 'UBX Update Available!';
-      modalContent.appendChild(title);
-      
-      // Create message
-      const message = document.createElement('p');
-      message.textContent = 'A new version of UBX is available. Click below to update.';
-      modalContent.appendChild(message);
-      
-      // Create update button
-      const updateButton = document.createElement('button');
-      updateButton.className = 'ubx-modal-button';
-      updateButton.textContent = 'Update'; // Changed button text
-      updateButton.addEventListener('click', () => {
-        window.open(UPDATE_URL, '_blank'); // Open in new tab
-        // Optionally, you might want to close the modal after the button is clicked
-        // modalOverlay.classList.remove('active');
-      });
-      modalContent.appendChild(updateButton);
-      
-      modalOverlay.appendChild(modalContent);
-      document.body.appendChild(modalOverlay);
-      
-      return modalOverlay;
-      }
-      
-      function showModal(modalElement) {
-      modalElement.classList.add('active');
-      }
-      
-      function setNextShowTime() {
-      const nextShowTime = Date.now() + TWENTY_FOUR_HOURS_MS;
-      localStorage.setItem(LOCAL_STORAGE_KEY, nextShowTime.toString());
-      }
-      
-      function getNextShowTime() {
-      const storedTime = localStorage.getItem(LOCAL_STORAGE_KEY);
-      return storedTime ? parseInt(storedTime, 10) : 0; // Default to 0 if not set
-      }
-      
-      function init() {
-      // Inject styles first
-      if (!document.getElementById('ubx-update-modal-styles')) {
-        createModalStyles();
-      }
-      
-      const nextShow = getNextShowTime();
-      const currentTime = Date.now();
-      
-      if (currentTime >= nextShow) {
-        const modal = createModal();
-        showModal(modal);
-        setNextShowTime(); // Set the next show time immediately after showing
-      }
-      }
-      
-      // Run the initialization when the DOM is fully loaded
-      if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-      } else {
-      init();
-      }
-      })();
+    
       document.addEventListener("DOMContentLoaded", () => {
       const fullscreenButton = document.getElementById("fullscreen-toggle-btn");
       
