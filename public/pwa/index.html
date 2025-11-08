@@ -32,7 +32,26 @@
 /* ===================================== */
 /* 0. ROOT VARIABLES & GLOBAL DEFAULTS   */
 /* ===================================== */
+.back-button {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 1.5em;
+      cursor: pointer;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease, transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
 
+    .back-button:hover,
+    .back-button:focus {
+      color: #bbbbbb;
+      transform: scale(1.05);
+      outline: none;
+    }
 :root {
     /* Base glass properties */
     --glass-blur: 28px; /* Slightly more blur for a softer look */
@@ -3582,6 +3601,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+  
+  document.addEventListener('DOMContentLoaded', () => {
+  const backButton = document.getElementById('back-button');
+
+  if (backButton) {
+    backButton.addEventListener('click', () => {
+      window.history.back();
+    });
+  }
+});
   </script>
 
 
@@ -3925,6 +3954,14 @@ document.addEventListener('DOMContentLoaded', () => {
         <!-- Added dynamic tab underline indicator -->
         <div id="tab-underline" aria-hidden="true"></div>
       </nav>
+      <button
+        id="back-button"
+        class="back-button"
+        aria-label="Go back"
+        title="Go Back"
+      >
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
       <button
         id="fullscreen-toggle-btn"
         class="fullscreen-button"
