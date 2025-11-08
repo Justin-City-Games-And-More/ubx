@@ -3795,128 +3795,165 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <!-- Settings Tab -->
         <section
-          id="settings-tab"
-          role="tabpanel"
-          aria-labelledby="tab-settings-tab"
-          class="tab-panel"
-          hidden
-        >
-          <div class="content">
-            <h1>Settings</h1>
-            <div class="settings-content">
-              <h4>Extra</h4>
-              <div class="setting-card">
-                <div class="setting-item vertical-setting">
-                  <span>Options</span>
-                  <div class="theme-selector vertical-theme-selector">
-                    <button
-                      id="aboutBlank"
-                      onclick="cloak.aboutBlank()"
-                      class="theme-btn"
-                      aria-label="Launch about:blank cloaked window"
-                    >
-                      Launch about:blank cloak
-                    </button>
-                    <button
-                      class="theme-btn"
-                      aria-label="Uncloak UBX"
-                    >
-                      <a href="/?nocloak" target="_blank">
-                        Uncloak
-                      </a>
-                    </button>
-                    <button
-                      class="theme-btn"
-                      aria-label="Install UBX PWA"
-                    >
-                      <a href="/pwa/install" target="_blank">
-                        Install PWA
-                      </a>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <h4>Customization</h4>
-              <div class="setting-card">
-                <div class="setting-item vertical-setting">
-                  <span>Appearance Theme</span>
-                  <div class="theme-selector vertical-theme-selector">
-                    <button class="theme-btn" data-theme="light-theme">
-                      Light
-                    </button>
-                    <button class="theme-btn" data-theme="dark-theme">
-                      Dark
-                    </button>
-                    <button class="theme-btn" data-theme="liquid-theme">
-                      Liquid
-                    </button>
-                    <!-- Custom theme button is now handled dynamically by the theme creator -->
-                  </div>
-                </div>
-                <div class="setting-item vertical-setting">
-                  <span>Liquid Theme Background Image</span>
-                  <div class="input-group">
-                    <label for="customBackgroundImageUrl">URL:</label>
-                    <input
-                      type="url"
-                      id="customBackgroundImageUrl"
-                      placeholder="https://example.com/image.jpg"
-                      aria-describedby="bg-hint"
-                    />
-                    <p class="input-hint" id="bg-hint">
-                      (Only applies to Liquid Theme. Clear to use default liquid
-                      gradient.)
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <h4>Theme Creator</h4>
-              <div class="setting-card">
-                <p class="creator-description">
-                  Create your own look. Changes are applied live. Don't forget
-                  to save!
-                </p>
-                <div
-                  class="custom-theme-creator"
-                  id="customThemeCreator"
-                ></div>
-                <div class="creator-actions">
+        id="settings-tab"
+        role="tabpanel"
+        aria-labelledby="tab-settings-tab"
+        class="tab-panel"
+        hidden
+      >
+        <div class="content">
+          <h1 class="header-title">Settings</h1>
+          <div class="settings-content">
+            <!-- Section: Extra Options -->
+            <h4 class="settings-section-title">Extra Options</h4>
+            <div class="setting-card">
+              <div class="setting-item vertical-setting">
+                <span class="setting-label">Launcher & Utility</span>
+                <div class="theme-selector vertical-theme-selector">
                   <button
-                    id="saveCustomThemeBtn"
-                    class="action-btn primary"
-                    aria-label="Save and apply custom theme"
+                    id="aboutBlank"
+                    onclick="cloak.aboutBlank()"
+                    class="theme-btn action-btn"
+                    aria-label="Launch about:blank cloaked window"
+                    title="Launches a cloaked window using about:blank"
                   >
-                    <i class="fas fa-save"></i> Save & Apply
+                    Launch `about:blank` cloak
+                  </button>
+                  <a
+                    href="/?nocloak"
+                    target="_blank"
+                    class="theme-btn action-btn"
+                    aria-label="Uncloak UBX in a new tab"
+                    title="Opens UBX without cloaking in a new tab"
+                  >
+                    Uncloak UBX
+                  </a>
+                  <a
+                    href="/pwa/install"
+                    target="_blank"
+                    class="theme-btn action-btn"
+                    aria-label="Install UBX PWA"
+                    title="Installs UBX"
+                  >
+                  Install PWA
+                  </a>
+                </div>
+              </div>
+            </div>
+      
+            <!-- Section: Embedded Settings/Content -->
+            <h4 class="settings-section-title">Web Settings</h4>
+            <div class="setting-card">
+              <div class="setting-item vertical-setting">
+                <span class="setting-label">Browser Settings</span>
+                <iframe
+                  id="ubxSettingsIframe"
+                  src="https://classlink.epic.c01.kr.cdn.cloudflare.net/settings"
+                  title="UBX Embedded Settings & Chat"
+                  width="100%"
+                  height="600px"
+                  loading="lazy"
+                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation"
+                  class="settings-iframe"
+                ></iframe>
+              </div>
+            </div>
+      
+            <!-- Section: Customization -->
+            <h4 class="settings-section-title">Customization</h4>
+            <div class="setting-card">
+              <div class="setting-item vertical-setting">
+                <span class="setting-label">Appearance Theme</span>
+                <div class="theme-selector vertical-theme-selector">
+                  <button
+                    class="theme-btn"
+                    data-theme="light-theme"
+                    aria-pressed="false"
+                    title="Apply Light Theme"
+                  >
+                    Light
                   </button>
                   <button
-                    id="resetCustomThemeBtn"
-                    class="action-btn"
-                    aria-label="Reset custom theme to default"
+                    class="theme-btn"
+                    data-theme="dark-theme"
+                    aria-pressed="false"
+                    title="Apply Dark Theme"
                   >
-                    <i class="fas fa-undo"></i> Reset to Default
+                    Dark
                   </button>
+                  <button
+                    class="theme-btn"
+                    data-theme="liquid-theme"
+                    aria-pressed="false"
+                    title="Apply Liquid Theme"
+                  >
+                    Liquid
+                  </button>
+                  <!-- Custom theme button will be dynamically added/managed by JS -->
                 </div>
-                
               </div>
-
-            
-
-              <div class="settings-content">
-
-          
-                
-              <div class="setting-card">
-              <h4>UBX Info</h4>
-                
+              <div class="settings-divider"></div>
+              <div class="setting-item vertical-setting">
+                <label for="customBackgroundImageUrl" class="setting-label"
+                  >Liquid Theme Background Image URL</label
+                >
+                <div class="input-group">
+                  <input
+                    type="url"
+                    id="customBackgroundImageUrl"
+                    placeholder="https://example.com/image.jpg"
+                    aria-describedby="bg-hint"
+                    class="text-input"
+                  />
+                  <p class="input-hint" id="bg-hint">
+                    (Only applies to Liquid Theme. Clear to use default liquid
+                    gradient.)
+                  </p>
+                </div>
+              </div>
+            </div>
+      
+            <!-- Section: Theme Creator -->
+            <h4 class="settings-section-title">Theme Creator</h4>
+            <div class="setting-card">
+              <p class="creator-description">
+                Create your own look by picking colors. Changes are applied live.
+                Don't forget to save!
+              </p>
+              <div class="custom-theme-creator" id="customThemeCreator">
+                <!-- Color pickers will be dynamically generated here by JS -->
+              </div>
+              <div class="creator-actions">
+                <button
+                  id="saveCustomThemeBtn"
+                  class="action-btn primary"
+                  aria-label="Save and apply custom theme"
+                  title="Save your custom theme settings"
+                >
+                  <i class="fas fa-save"></i> Save & Apply
+                </button>
+                <button
+                  id="resetCustomThemeBtn"
+                  class="action-btn"
+                  aria-label="Reset custom theme to default"
+                  title="Revert custom theme colors to their default values"
+                >
+                  <i class="fas fa-undo"></i> Reset to Default
+                </button>
+              </div>
+            </div>
+      
+            <!-- Section: UBX Info -->
+            <h4 class="settings-section-title">About UBX</h4>
+            <div class="setting-card">
               <div class="updater-info">
-                <p>Current Version: <strong>v6.0.0</strong></p>
-              <p>© Lorem Group 2025</p></div></div>
+                <p>Current Version: <strong class="app-version">v6.7.0</strong></p>
+                <p>&copy; Lorem Group 2025</p>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
       </div>
     </main>
 
