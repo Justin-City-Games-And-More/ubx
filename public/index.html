@@ -32,6 +32,186 @@
 /* ===================================== */
 /* 0. ROOT VARIABLES & GLOBAL DEFAULTS   */
 /* ===================================== */
+/* All existing CSS from your request remains unchanged */
+.back-button{background:none;border:none;color:#fff;font-size:1.5em;cursor:pointer;padding:8px 12px;display:flex;align-items:center;justify-content:center;transition:color 0.2s ease,transform 0.2s ease;-webkit-tap-highlight-color:#fff0}.back-button:hover,.back-button:focus{color:#bbb;transform:scale(1.05);outline:none}:root{--glass-blur:28px;--glass-blur-light:14px;--glass-blur-heavy:48px;--glass-opacity:0.8;--glass-opacity-light:0.9;--glass-opacity-heavy:0.6;--glass-bg-base:255, 255, 255;--glass-bg-dark-base:20, 20, 30;--glass-border:rgba(255, 255, 255, 0.25);--glass-shadow:rgba(0, 0, 0, 0.12);--glass-shadow-heavy:rgba(0, 0, 0, 0.25);--glass-inset-shadow:rgba(255, 255, 255, 0.4);--glass-tint-blue:rgba(100, 150, 255, 0.15);--glass-tint-purple:rgba(150, 100, 255, 0.15);--glass-tint-pink:rgba(255, 100, 200, 0.15);--glass-tint-green:rgba(100, 255, 150, 0.15);--glass-transition:0.4s cubic-bezier(0.4, 0, 0.2, 1);--glass-transition-slow:0.8s cubic-bezier(0.4, 0, 0.2, 1);--glass-transition-fast:0.2s cubic-bezier(0.4, 0, 0.2, 1);--font-main:"Inter", sans-serif;--radius-small:8px;--radius-medium:12px;--radius-large:20px;--transition-speed-fast:0.18s;--transition-speed-normal:0.3s;--transition-easing:cubic-bezier(0.4, 0, 0.2, 1);--bg-color:#f8f9fa;--card-color:#ffffff;--sidebar-bg:rgba(255, 255, 255, 0.95);--text-primary:#212529;--text-secondary:#6c757d;--border-color:#e9ecef;--primary-color:#007bff;--primary-hover:#0069d9;--green-color:#28a745;--green-color-rgb:40, 167, 69;--shadow-color:rgba(0, 0, 0, 0.08);--highlight-color:rgba(0, 122, 255, 0.08);--spotlight-color:rgba(0, 122, 255, 0.12);--map-filter:none;--mouse-x:50%;--mouse-y:50%;--spotlight-size:250px;--spotlight-opacity:0.15;--parallax-strength:12px;--parallax-mouse-x:0;--parallax-mouse-y:0;--ripple-x:50%;--ripple-y:50%;--bottom-nav-height:80px;--bottom-nav-margin:0.5rem}.dark-theme{--bg-color:#1a1a2e;--card-color:#2a2a44;--sidebar-bg:rgba(42, 42, 68, 0.95);--text-primary:#e0e0f0;--text-secondary:#a0a0c0;--border-color:#3b3b5c;--primary-color:#bb86fc;--primary-hover:#9c27b0;--shadow-color:rgba(0, 0, 0, 0.4);--highlight-color:rgba(187, 134, 252, 0.12);--spotlight-color:rgba(187, 134, 252, 0.18);--map-filter:invert(0.9) hue-rotate(200deg) brightness(1.2) contrast(1.1)}.liquid-theme{--bg-color:transparent;--card-color:rgba(255, 255, 255, 0.12);--sidebar-bg:rgba(20, 20, 30, 0.6);--primary-color:#00e6e6;--primary-hover:#00b3b3;--text-primary:rgba(255, 255, 255, 0.98);--text-secondary:rgba(255, 255, 255, 0.7);--border-color:rgba(255, 255, 255, 0.15);--green-color:#00ffaa;--green-color-rgb:0, 255, 170;--shadow-color:rgba(0, 0, 0, 0.6);--highlight-color:rgba(0, 230, 230, 0.15);--spotlight-color:rgba(0, 230, 230, 0.2);--map-filter:invert(0.9) hue-rotate(180deg) brightness(1.5) contrast(1.2);background:linear-gradient(225deg,#1e7bff 0%,#00bcd4 50%,#1e7bff 100%);background-size:400% 400%;animation:liquid-gradient 18s ease-in-out infinite}*,*::before,*restore,::after{margin:0;padding:0;box-sizing:border-box}html{height:100%;scroll-behavior:smooth}body{min-height:100vh;width:100vw;font-family:var(--font-main);background-color:var(--bg-color);color:var(--text-primary);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden;transition:background-color var(--transition-speed-normal) var(--transition-easing),color var(--transition-speed-normal) var(--transition-easing);position:relative;transition:background-color var(--transition-speed-normal) var(--transition-easing),color var(--transition-speed-normal) var(--transition-easing),border-color var(--transition-speed-normal) var(--transition-easing),box-shadow var(--transition-speed-normal) var(--transition-easing)}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--card-color);border-radius:var(--radius-small);box-shadow:inset 0 0 4px rgb(0 0 0 / .05)}::-webkit-scrollbar-thumb{background-color:var(--border-color);border-radius:var(--radius-small);border:2px solid var(--card-color);transition:background-color var(--transition-speed-fast) var(--transition-easing)}::-webkit-scrollbar-thumb:hover{background-color:var(--primary-color)}:focus:not(:focus-visible){outline:none}:focus-visible{outline:2px solid var(--primary-color);outline-offset:3px;border-radius:var(--radius-small)}.liquid-glass{position:relative;background:rgba(var(--glass-bg-base),var(--glass-opacity));backdrop-filter:blur(var(--glass-blur)) saturate(180%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(180%);border:1px solid var(--glass-border);border-radius:var(--radius-large);box-shadow:0 15px 50px var(--glass-shadow-heavy),inset 0 1px 0 var(--glass-inset-shadow);transition:all var(--glass-transition-slow);overflow:hidden;transform:translateZ(0);will-change:transform,box-shadow}.liquid-glass-nav{backdrop-filter:blur(var(--glass-blur-light)) saturate(180%);-webkit-backdrop-filter:blur(var(--glass-blur-light)) saturate(180%);background-color:rgba(var(--glass-bg-base),var(--glass-opacity-light));border:1px solid rgb(255 255 255 / .3);box-shadow:0 5px 20px rgb(0 0 0 / .1)}.dark-theme .liquid-glass-nav{background-color:rgba(var(--glass-bg-dark-base),var(--glass-opacity-light));border:1px solid rgb(255 255 255 / .1)}.liquid-glass::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgb(255 255 255 / .15) 0%,#fff0 50%,rgb(0 0 0 / .08) 100%);pointer-events:none;opacity:0;transition:opacity var(--glass-transition-fast);z-index:1}.liquid-glass:hover::before{opacity:1}.liquid-glass-reactive{transform:translate3d(calc(var(--parallax-mouse-x) * var(--parallax-strength)),calc(var(--parallax-mouse-y) * var(--parallax-strength)),0);transition:transform var(--transition-speed-normal) var(--transition-easing);will-change:transform}.liquid-glass-ripple{position:relative;overflow:hidden}.liquid-glass-ripple::after{content:"";position:absolute;top:var(--ripple-y);left:var(--ripple-x);width:0;height:0;border-radius:50%;background:rgb(255 255 255 / .2);opacity:0;transform:translate(-50%,-50%);pointer-events:none;transition:width 0.5s ease-out,height 0.5s ease-out,opacity 0.5s ease-out}.liquid-glass-ripple:active::after{width:200%;height:200%;opacity:1;transition:none}.liquid-glass-ripple:not(:active)::after{width:0;height:0;opacity:0;transition:width 0.5s ease-out,height 0.5s ease-out,opacity 0.5s ease-out}#app-container{display:flex;flex-direction:column;position:absolute;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;margin:0;border-radius:0;box-shadow:none;overflow:hidden;z-index:1;padding-bottom:0}#tab-content-container{flex:1;position:relative;overflow:hidden}.tab-panel{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity 0.35s var(--transition-easing);display:flex;flex-direction:column}.tab-panel.active{opacity:1;visibility:visible;z-index:1}#bottom-nav{position:fixed;bottom:var(--bottom-nav-margin);left:50%;transform:translateX(-50%);width:calc(100% - (var(--bottom-nav-margin) * 2));max-width:800px;height:var(--bottom-nav-height);padding:0 1.5rem;border-radius:var(--radius-large);display:flex;justify-content:space-between;align-items:center;z-index:1000;box-sizing:border-box;border-bottom:none}#bottom-nav .app-title{font-size:1.75rem;font-weight:800;letter-spacing:-.8px;background:linear-gradient(90deg,var(--primary-color) 20%,var(--primary-hover) 80%);-webkit-background-clip:text;background-clip:text;color:#fff0;flex-shrink:0;margin-right:1.5rem}#bottom-nav nav{flex:1;display:flex;justify-content:center;align-items:center}#bottom-nav nav ul{display:flex;list-style:none;padding:0;margin:0;position:relative;gap:.75rem;flex-wrap:nowrap}#bottom-nav nav ul li{position:relative}#bottom-nav nav button[role="tab"]{background:#fff0;border:none;color:var(--text-secondary);font-weight:600;padding:1rem 1.2rem;cursor:pointer;transition:color var(--transition-speed-fast) var(--transition-easing),transform var(--transition-speed-fast) var(--transition-easing),background-color var(--transition-speed-fast) var(--transition-easing);font-family:var(--font-main);font-size:1.5rem;display:flex;align-items:center;justify-content:center;position:relative;border-radius:var(--radius-small);width:50px;height:50px}#bottom-nav nav button[role="tab"]:hover{color:var(--primary-color);transform:translateY(-2px);background-color:var(--highlight-color)}#bottom-nav nav button[role="tab"][aria-selected="true"]{color:var(--primary-color)}#tab-underline{position:absolute;bottom:0;height:3px;transition:left var(--transition-speed-normal) var(--transition-easing),width var(--transition-speed-normal) var(--transition-easing),background-color var(--transition-speed-normal) var(--transition-easing);border-radius:2px;z-index:1;opacity:1}.link-title{text-wrap:5px;font-size:small}#fullscreen-toggle-btn{background:none;border:none;color:var(--text-secondary);cursor:pointer;font-size:1.5rem;padding:.8rem 1rem;border-radius:var(--radius-small);transition:color var(--transition-speed-fast) var(--transition-easing),background-color var(--transition-speed-fast) var(--transition-easing),transform var(--transition-speed-fast) var(--transition-easing);flex-shrink:0;margin-left:1.5rem}#fullscreen-toggle-btn:hover{color:var(--primary-color);background-color:var(--highlight-color);transform:translateY(-2px) scale(1.05)}#fullscreen-toggle-btn:active{transform:translateY(0)}.client-container{width:100%;height:100%;display:flex;position:relative}.main-view{display:flex;width:100%;height:100%}.sidebar{background-color:var(--sidebar-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;flex-direction:column;padding:2rem 2.5rem;border-right:1px solid var(--border-color);box-shadow:inset -5px 0 15px rgb(0 0 0 / .08);height:100%;flex-shrink:0;overflow-y:auto;width:350px;animation:slideInLeft 0.8s var(--transition-easing) forwards}.content{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;padding:2.5rem;overflow-y:auto;animation:slideUp 0.8s var(--transition-easing) forwards}.header{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;margin-bottom:1.5rem}.header-title h2{margin:0;font-size:1.8rem;font-weight:700;color:var(--text-primary)}.header-title p{margin-top:.3rem;margin-bottom:0;font-size:.95rem;color:var(--text-secondary)}.status-container{display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:500;gap:1rem;margin-bottom:2rem}.status-indicator{width:16px;height:16px;background-color:var(--text-secondary);border-radius:50%;border:2px solid #fff0;transition:all var(--transition-speed-normal)}.status-indicator.connected{background-color:var(--green-color);border-color:rgba(var(--green-color-rgb),.5);box-shadow:0 0 0 0 rgba(var(--green-color-rgb),.7);animation:pulse 1.5s infinite}.quick-connect-btn{width:100%;padding:1.2rem;background-color:var(--primary-color);color:#fff;border:none;border-radius:var(--radius-medium);font-size:1.25rem;font-weight:700;cursor:pointer;box-shadow:0 8px 25px rgba(var(--primary-color),.35);transition:all var(--transition-speed-normal) var(--transition-easing);display:flex;align-items:center;justify-content:center;gap:.6rem}.quick-connect-btn:hover{background-color:var(--primary-hover);transform:translateY(-4px);box-shadow:0 10px 30px rgba(var(--primary-color),.45)}.quick-connect-btn:active{transform:translateY(0);box-shadow:0 5px 20px rgba(var(--primary-color),.3)}.server-area{width:100%;max-width:600px;height:100%;display:flex;flex-direction:column}.server-area h3{font-size:1.7rem;margin-bottom:1.5rem;flex-shrink:0;color:var(--text-primary)}.search-bar{position:relative;margin-bottom:1.8rem;flex-shrink:0}#serverSearch,#gameSearch{width:100%;padding:1rem 1.2rem 1rem 3.2rem;border:1px solid var(--border-color);border-radius:var(--radius-medium);font-size:1.05rem;background-color:var(--card-color);color:var(--text-primary);box-shadow:inset 0 1px 4px rgb(0 0 0 / .08);transition:border-color var(--transition-speed-fast) var(--transition-easing),box-shadow var(--transition-speed-fast) var(--transition-easing)}#serverSearch:focus,#gameSearch:focus{outline:none;border-color:var(--primary-color);box-shadow:0 0 0 4px var(--highlight-color),inset 0 1px 4px rgb(0 0 0 / .15)}.search-bar .fa-search{position:absolute;left:1.4rem;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:1.2rem;pointer-events:none}.server-list-container{flex:1;width:100%;overflow-y:auto;border-radius:var(--radius-medium);background-color:var(--card-color);box-shadow:0 8px 30px rgb(0 0 0 / .1);border:1px solid var(--border-color)}.server-item{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 2rem;border-bottom:1px solid var(--border-color);transition:background-color var(--transition-speed-fast) var(--transition-easing),border-color var(--transition-speed-fast) var(--transition-easing),transform var(--transition-speed-fast) var(--transition-easing);cursor:pointer}.server-item:last-child{border-bottom:none}.server-item:hover{background-color:var(--highlight-color);transform:translateX(4px)}.server-item.highlight{background-color:var(--highlight-color);border-left:5px solid var(--primary-color);padding-left:1.9rem}.server-name{font-weight:500;flex:1;min-width:0;margin-right:1.2rem;color:var(--text-primary)}.server-name-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-size:1.05rem}.connect-btn{padding:.7rem 1.2rem;font-size:1rem;font-weight:600;background-color:var(--primary-color);color:#fff;border:none;border-radius:var(--radius-small);cursor:pointer;box-shadow:0 3px 10px rgba(var(--primary-color),.2);transition:all var(--transition-speed-fast) var(--transition-easing)}.connect-btn:hover{background-color:var(--primary-hover);transform:translateY(-2px);box-shadow:0 5px 15px rgba(var(--primary-color),.3)}.connect-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(var(--primary-color),.2)}#bIframe,#gamesIframe,#chatIframe,.browser-tab-iframe{width:100%;height:100%;border:none;background-color:var(--bg-color);box-shadow:inset 0 0 10px rgb(0 0 0 / .05)}.labs-sidebar{justify-content:flex-start}.no-margin-bottom{margin-bottom:0}.sidebar-info-box{padding:1.2rem;border-radius:var(--radius-medium);text-align:center;color:var(--text-secondary);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background-color:var(--bg-color);border:1px solid var(--border-color);box-shadow:inset 0 0 8px rgb(0 0 0 / .05);margin-top:1.5rem}.sidebar-info-box i{font-size:3.5rem;margin-bottom:1.2rem;color:var(--primary-color);opacity:.8}.labs-article-area{max-width:900px}.article-list-container{padding:1.5rem 0;flex:1;overflow-y:auto}.article-item{padding:1.8rem;border-radius:var(--radius-medium);margin-bottom:1.5rem;background-color:var(--card-color);border:1px solid var(--border-color);border-left:4px solid #fff0;cursor:pointer;box-shadow:0 6px 25px rgb(0 0 0 / .12);transition:all var(--transition-speed-normal) var(--transition-easing);will-change:transform,box-shadow,border-color}.article-item:hover{border-left-color:var(--primary-color);border-color:var(--primary-color);background-color:var(--highlight-color);transform:translateY(-5px) scale(1.005);box-shadow:0 10px 30px var(--shadow-color)}.article-item.highlight{border-left-color:var(--primary-color);background-color:var(--highlight-color)}.article-title{font-size:1.4rem;font-weight:700;margin-bottom:.7rem;color:var(--text-primary);line-height:1.3}.article-excerpt{color:var(--text-secondary);font-size:1.05rem;margin-bottom:1.2rem;line-height:1.6}.article-meta{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--text-secondary);padding-top:.8rem;border-top:1px solid var(--border-color);margin-top:1rem}.article-tag{display:inline-block;background-color:var(--primary-color);color:#fff;padding:.35rem .9rem;border-radius:var(--radius-small);margin-right:.5rem;font-weight:500;font-size:.8rem;transition:all var(--transition-speed-fast) var(--transition-easing)}.article-tag:hover{background-color:var(--primary-hover);transform:scale(1.08)}.article-detail-view{width:100%;max-width:800px;padding:3rem;background-color:var(--card-color);border-radius:var(--radius-medium);border:1px solid var(--border-color);box-shadow:0 10px 35px rgb(0 0 0 / .15)}.article-detail-view h1{font-size:2.4rem;font-weight:700;margin-bottom:1.2rem;line-height:1.3;color:var(--text-primary)}.article-detail-view h2{font-size:1.6rem;font-weight:600;margin-top:2.5rem;margin-bottom:1rem;color:var(--text-primary)}.article-detail-view h3{font-size:1.35rem;font-weight:600;margin-top:2rem;margin-bottom:.8rem;color:var(--text-primary)}.article-detail-view p{font-size:1.05rem;line-height:1.8;margin-bottom:1.2rem;color:var(--text-primary)}.article-detail-view ol,.article-detail-view ul{margin-left:1.8rem;margin-bottom:1.2rem;color:var(--text-primary)}.article-detail-view li{font-size:1.05rem;line-height:1.7;margin-bottom:.6rem}.article-detail-view a{color:var(--primary-color);text-decoration:underline;transition:color var(--transition-speed-fast) var(--transition-easing)}.article-detail-view a:hover{color:var(--primary-hover);text-decoration:none}.article-detail-view hr{border:none;height:1px;background-color:var(--border-color);margin:2rem 0}.article-meta-detail{display:flex;align-items:center;gap:1.2rem;font-size:.95rem;color:var(--text-secondary);margin-bottom:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border-color)}.back-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.4rem;background-color:var(--border-color);color:var(--text-primary);border:none;border-radius:var(--radius-small);font-size:1rem;font-weight:600;cursor:pointer;margin-bottom:2.5rem;transition:all var(--transition-speed-normal) var(--transition-easing);box-shadow:0 2px 8px rgb(0 0 0 / .08)}.back-btn:hover{background-color:var(--primary-color);color:#fff;transform:translateX(-4px);box-shadow:0 4px 12px rgba(var(--primary-color),.2)}.settings-content{width:100%;padding:0;height:100%;overflow-y:auto;max-width:800px}.settings-content h3{font-size:1.6rem;margin-bottom:1.8rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border-color);color:var(--text-primary)}.settings-content h4{margin-bottom:1.4rem;font-weight:600;text-transform:uppercase;font-size:.95rem;letter-spacing:1.5px;margin-top:3rem;color:var(--text-secondary)}.settings-content h4:first-of-type{margin-top:0}.setting-card{background-color:var(--card-color);padding:2rem;border-radius:var(--radius-medium);border:1px solid var(--border-color);margin-top:1.5rem;box-shadow:0 8px 30px rgb(0 0 0 / .1)}.setting-item{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.8rem;padding:.8rem 0}.setting-item:last-child{margin-bottom:0}.vertical-setting{flex-direction:column;align-items:flex-start}.vertical-setting>span{margin-bottom:1.2rem;font-weight:500;font-size:1.05rem;color:var(--text-primary)}.theme-selector{display:flex;gap:.75rem;flex-wrap:wrap}.vertical-theme-selector{width:100%}.theme-btn{padding:.8rem 1.4rem;border:1px solid var(--border-color);background-color:#fff0;border-radius:var(--radius-small);font-weight:600;color:var(--text-secondary);cursor:pointer;transition:all var(--transition-speed-fast) var(--transition-easing);font-family:var(--font-main);box-shadow:0 2px 8px rgb(0 0 0 / .05)}.theme-btn:hover{border-color:var(--primary-color);color:var(--primary-color);transform:translateY(-2px);box-shadow:0 4px 12px rgba(var(--primary-color),.1)}.theme-btn.active{background-color:var(--primary-color);border-color:var(--primary-color);color:#fff;box-shadow:0 0 0 4px var(--highlight-color),0 4px 12px rgb(0 0 0 / .2);transform:translateY(-1px)}.theme-btn:active{transform:translateY(0)}.input-group{display:flex;flex-direction:column;width:100%}.input-group label{font-size:.95rem;color:var(--text-secondary);margin-bottom:.6rem;font-weight:500}.input-group input[type="text"],.input-group input[type="url"]{width:100%;padding:.85rem 1.2rem;border:1px solid var(--border-color);border-radius:var(--radius-small);font-size:1rem;background-color:var(--bg-color);color:var(--text-primary);box-shadow:inset 0 1px 4px rgb(0 0 0 / .05);transition:border-color var(--transition-speed-fast) var(--transition-easing),box-shadow var(--transition-speed-fast) var(--transition-easing)}.input-group input:focus{outline:none;border-color:var(--primary-color);box-shadow:0 0 0 4px var(--highlight-color),inset 0 1px 4px rgb(0 0 0 / .1)}.input-hint{font-size:.85rem;color:var(--text-secondary);margin-top:.6rem}.creator-description{font-size:.95rem;color:var(--text-secondary);margin-bottom:1.8rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border-color)}.custom-theme-creator{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.8rem;margin-bottom:2.2rem}.color-picker-group{display:flex;flex-direction:column}.color-picker-group label{font-size:.95rem;font-weight:500;color:var(--text-secondary);margin-bottom:.6rem}.color-picker-group input[type="color"]{width:100%;height:48px;border:1px solid var(--border-color);border-radius:var(--radius-small);padding:4px;cursor:pointer;background-color:var(--bg-color);box-shadow:inset 0 1px 4px rgb(0 0 0 / .05)}.color-picker-group input[type="color"]::-webkit-color-swatch-wrapper{padding:0}.color-picker-group input[type="color"]::-webkit-color-swatch{border:none;border-radius:4px}.creator-actions{display:flex;gap:1.2rem;margin-top:1.5rem}.action-btn{flex:1;padding:1rem;font-size:1.1rem;font-weight:600;border-radius:var(--radius-small);border:1px solid var(--border-color);background-color:#fff0;color:var(--text-secondary);cursor:pointer;box-shadow:0 4px 12px rgb(0 0 0 / .08);transition:all var(--transition-speed-normal) var(--transition-easing);display:flex;align-items:center;justify-content:center;gap:.6rem}.action-btn:hover{border-color:var(--primary-color);color:var(--text-primary);transform:translateY(-3px);box-shadow:0 6px 15px rgba(var(--primary-color),.15)}.action-btn.primary{background-color:var(--primary-color);color:#fff;border-color:var(--primary-color);box-shadow:0 6px 20px rgba(var(--primary-color),.3)}.action-btn.primary:hover{background-color:var(--primary-hover);color:#fff;box-shadow:0 8px 25px rgba(var(--primary-color),.4)}.action-btn:active{transform:translateY(0);box-shadow:0 3px 10px rgb(0 0 0 / .1)}.settings-divider{border:none;height:1px;background-color:var(--border-color);margin:2.5rem 0}.updater-info p{margin-bottom:.8rem;color:var(--text-secondary)}@keyframes liquid-gradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}@keyframes slideInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--green-color-rgb),.7)}70%{box-shadow:0 0 0 18px rgba(var(--green-color-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--green-color-rgb),0)}}@media (max-width:800px){#app-container{width:100vw;height:100vh;margin:0;border-radius:0;padding-bottom:0}#bottom-nav{bottom:var(--bottom-nav-margin);width:calc(100% - (var(--bottom-nav-margin) * 2));height:var(--bottom-nav-height);padding:0 .5rem}#bottom-nav .app-title{font-size:1.4rem;margin-right:.5rem}#bottom-nav nav ul{gap:.3rem}#bottom-nav nav button[role="tab"]{padding:.8rem .5rem;font-size:1.2rem;width:45px;height:45px}#fullscreen-toggle-btn{font-size:1.2rem;padding:.6rem .8rem;margin-left:.5rem}.sidebar{width:100%;border-right:none;border-bottom:1px solid var(--border-color);padding:1rem;max-height:50vh}}
+
+/* New CSS for the browser tabs and navigation */
+.browser-tab-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: var(--card-color);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 30px rgb(0 0 0 / .1);
+}
+
+.browser-nav-bar {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background-color: var(--sidebar-bg); /* Use sidebar-bg for a slightly different look */
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.browser-nav-button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-small);
+  transition: color var(--transition-speed-fast) var(--transition-easing),
+              background-color var(--transition-speed-fast) var(--transition-easing);
+}
+
+.browser-nav-button:hover {
+  color: var(--primary-color);
+  background-color: var(--highlight-color);
+}
+
+.browser-nav-button:disabled {
+  color: var(--text-secondary);
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: transparent;
+}
+
+.browser-url-input {
+  flex-grow: 1;
+  margin: 0 0.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-small);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-size: 1rem;
+  box-shadow: inset 0 1px 4px rgb(0 0 0 / .05);
+  transition: border-color var(--transition-speed-fast) var(--transition-easing),
+              box-shadow var(--transition-speed-fast) var(--transition-easing);
+}
+
+.browser-url-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px var(--highlight-color), inset 0 1px 4px rgb(0 0 0 / .1);
+}
+
+.browser-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--sidebar-bg);
+  -webkit-overflow-scrolling: touch; /* For smoother scrolling on iOS */
+}
+.browser-tabs::-webkit-scrollbar {
+  height: 6px;
+}
+.browser-tabs::-webkit-scrollbar-track {
+  background: var(--sidebar-bg);
+}
+.browser-tabs::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 3px;
+}
+.browser-tabs::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary-color);
+}
+
+
+.browser-tab {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  background-color: var(--card-color);
+  border-right: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  transition: background-color var(--transition-speed-fast) var(--transition-easing),
+              color var(--transition-speed-fast) var(--transition-easing);
+  position: relative;
+}
+
+.browser-tab.active {
+  background-color: var(--bg-color); /* Lighter background for active tab */
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--primary-color); /* Indicator for active tab */
+  margin-bottom: -1px; /* Overlap border for active tab */
+}
+
+.browser-tab:hover {
+  background-color: var(--highlight-color);
+  color: var(--primary-color);
+}
+
+.browser-tab-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px; /* Limit tab title width */
+  margin-right: 0.5rem;
+}
+
+.browser-tab-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  padding: 0.2rem;
+  border-radius: 50%;
+  transition: background-color var(--transition-speed-fast) var(--transition-easing),
+              color var(--transition-speed-fast) var(--transition-easing);
+}
+
+.browser-tab-close:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.new-tab-button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.6rem 0.8rem;
+  border-left: 1px solid var(--border-color);
+  transition: color var(--transition-speed-fast) var(--transition-easing),
+              background-color var(--transition-speed-fast) var(--transition-easing);
+}
+
+.new-tab-button:hover {
+  color: var(--primary-color);
+  background-color: var(--highlight-color);
+}
+
+.browser-iframe-container {
+  flex-grow: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.browser-tab-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden; /* Hidden by default */
+}
+
+.browser-tab-iframe.active {
+  visibility: visible; /* Show active iframe */
+}
 .back-button {
       background: none;
       border: none;
@@ -3658,7 +3838,320 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
-  
+  // This script assumes it's running in a modern browser environment
+// and interacts directly with the DOM.
+
+// ======================================================================
+// Helper Functions and Initial Setup (Partial - relevant elements)
+// ======================================================================
+
+// These elements should already exist in your HTML
+const elements = {
+  tabList: document.getElementById("tab-list"), // Assuming this is for your main app tabs
+  tabUnderline: document.getElementById("tab-underline"), // For main app tabs
+  tabContentContainer: document.getElementById("tab-content-container"), // For main app tabs
+  vpnTabContent: document.getElementById("vpn-tab"), // The section for the browser
+
+  // Browser-specific elements
+  browserTabsContainer: document.getElementById("browserTabs"),
+  browserIframeContainer: document.getElementById("browserIframeContainer"),
+  newTabButton: document.getElementById("newTabButton"),
+  urlInput: document.getElementById("urlInput"),
+  backButton: document.getElementById("backButton"),
+  forwardButton: document.getElementById("forwardButton"),
+  refreshButton: document.getElementById("refreshButton"),
+  homeButton: document.getElementById("homeButton"),
+};
+
+let activeTabId = "vpn-tab"; // Default active main tab
+let activeBrowserTabId = null; // Currently active browser tab ID
+let browserTabs = []; // Stores { id, url, iframeElement, tabElement }
+let tabCounter = 0; // Unique ID counter for browser tabs
+const defaultUrl = "https://link.servehttp.com/api"; // Updated default URL for new tabs
+
+// ======================================================================
+// Core Tab Switching Logic (Bottom Navigation - Interaction with browser tabs)
+// ======================================================================
+
+function updateTabUnderline(targetButton) {
+  if (targetButton) {
+    elements.tabUnderline.style.left = `${targetButton.offsetLeft}px`;
+    elements.tabUnderline.style.width = `${targetButton.offsetWidth}px`;
+    elements.tabUnderline.style.backgroundColor =
+      getComputedStyle(targetButton).color;
+    elements.tabUnderline.style.opacity = 1;
+  } else {
+    elements.tabUnderline.style.opacity = 0;
+  }
+}
+
+// Re-using the existing switchTab logic to integrate with the new browser tab system
+function switchTab(targetMainTabId) {
+  const allMainTabs =
+    elements.tabContentContainer.querySelectorAll(".tab-panel");
+  allMainTabs.forEach((tab) => tab.classList.remove("active"));
+  allMainTabs.forEach((tab) => (tab.hidden = true));
+
+  const targetMainTab = document.getElementById(targetMainTabId);
+  if (targetMainTab) {
+    targetMainTab.classList.add("active");
+    targetMainTab.hidden = false;
+  }
+
+  const tabButtons = elements.tabList.querySelectorAll("[role='tab']");
+  tabButtons.forEach((button) => {
+    const isSelected = button.dataset.tab === targetMainTabId;
+    button.setAttribute("aria-selected", isSelected);
+    button.setAttribute("tabindex", isSelected ? "0" : "-1");
+    if (isSelected) {
+      updateTabUnderline(button);
+    }
+  });
+
+  activeTabId = targetMainTabId; // Update the main active tab ID
+
+  // Specifically handle the browser tab when switching to it
+  if (targetMainTabId === "vpn-tab" && browserTabs.length === 0) {
+    createNewBrowserTab(defaultUrl);
+  } else if (targetMainTabId === "vpn-tab" && activeBrowserTabId === null && browserTabs.length > 0) {
+    // If returning to browser tab and no active browser tab, activate the first one
+    activateBrowserTab(browserTabs[0].id);
+  }
+}
+
+// Initial main tab setup
+document.addEventListener("DOMContentLoaded", () => {
+  const initialTabButton = elements.tabList.querySelector(
+    "[aria-selected='true']"
+  );
+  if (initialTabButton) {
+    updateTabUnderline(initialTabButton);
+    activeTabId = initialTabButton.dataset.tab; // Set initial active main tab
+  }
+
+  elements.tabList.addEventListener("click", (event) => {
+    const button = event.target.closest("[role='tab']");
+    if (button) {
+      const targetMainTabId = button.dataset.tab;
+      switchTab(targetMainTabId);
+    }
+  });
+
+  // Initialize the first browser tab if the browser tab is the active main tab on load
+  if (activeTabId === "vpn-tab") {
+    createNewBrowserTab(defaultUrl);
+  }
+});
+
+// ======================================================================
+// Browser Tab System
+// ======================================================================
+
+function createNewBrowserTab(url = "about:blank") {
+  tabCounter++;
+  const tabId = `browser-tab-${tabCounter}`;
+
+  // Create tab button
+  const tabButton = document.createElement("div");
+  tabButton.classList.add("browser-tab");
+  tabButton.dataset.tabId = tabId;
+  tabButton.innerHTML = `
+    <span class="browser-tab-title">New Tab</span>
+    <button class="browser-tab-close" title="Close Tab">
+      <i class="fas fa-times"></i>
+    </button>
+  `;
+  elements.browserTabsContainer.insertBefore(tabButton, elements.newTabButton);
+
+  // Create iframe
+  const iframe = document.createElement("iframe");
+  iframe.classList.add("browser-tab-iframe");
+  iframe.id = tabId;
+  iframe.src = url;
+  iframe.title = "Browser Tab";
+  iframe.loading = "lazy";
+  iframe.sandbox =
+    "allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation";
+  elements.browserIframeContainer.appendChild(iframe);
+
+  const newTab = {
+    id: tabId,
+    url: url,
+    iframeElement: iframe,
+    tabElement: tabButton,
+  };
+  browserTabs.push(newTab);
+
+  // Add event listeners for new tab button
+  tabButton.addEventListener("click", (event) => {
+    if (event.target.closest(".browser-tab-close")) {
+      closeBrowserTab(tabId);
+    } else {
+      activateBrowserTab(tabId);
+    }
+  });
+
+  // Add load listener for the iframe to update URL and title
+  iframe.addEventListener("load", () => {
+    if (activeBrowserTabId === tabId) { // Only update if this iframe is active
+      try {
+        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+        const title = iframeDoc.title || iframe.contentWindow.location.hostname;
+        tabButton.querySelector(".browser-tab-title").textContent = title;
+        elements.urlInput.value = iframe.contentWindow.location.href;
+      } catch (e) {
+        // Catch cross-origin errors for title/URL access
+        console.warn("Could not access iframe content due to cross-origin policy:", e);
+        tabButton.querySelector(".browser-tab-title").textContent = "Blocked";
+        elements.urlInput.value = url; // Keep input as the requested URL
+      }
+    }
+    updateNavigationButtons(iframe);
+  });
+
+  activateBrowserTab(tabId);
+  return newTab;
+}
+
+function activateBrowserTab(tabId) {
+  browserTabs.forEach((tab) => {
+    tab.tabElement.classList.remove("active");
+    tab.iframeElement.classList.remove("active");
+    tab.iframeElement.style.visibility = "hidden"; // More robust hiding
+  });
+
+  const targetTab = browserTabs.find((tab) => tab.id === tabId);
+  if (targetTab) {
+    targetTab.tabElement.classList.add("active");
+    targetTab.iframeElement.classList.add("active");
+    targetTab.iframeElement.style.visibility = "visible";
+    activeBrowserTabId = tabId;
+    // Update URL input and nav buttons for the newly activated tab
+    try {
+      elements.urlInput.value = targetTab.iframeElement.contentWindow.location.href;
+    } catch (e) {
+      elements.urlInput.value = targetTab.url; // Fallback for cross-origin
+    }
+    updateNavigationButtons(targetTab.iframeElement);
+  }
+}
+
+function closeBrowserTab(tabId) {
+  const index = browserTabs.findIndex((tab) => tab.id === tabId);
+  if (index !== -1) {
+    const tabToRemove = browserTabs[index];
+    tabToRemove.tabElement.remove();
+    tabToRemove.iframeElement.remove();
+    browserTabs.splice(index, 1);
+
+    if (activeBrowserTabId === tabId) {
+      // If closing the active tab, activate the next one or a new one
+      if (browserTabs.length > 0) {
+        // Activate the tab before the closed one, or the first if it was the first
+        activateBrowserTab(browserTabs[Math.max(0, index - 1)].id);
+      } else {
+        // If no tabs left, create a new one
+        activeBrowserTabId = null;
+        createNewBrowserTab(defaultUrl);
+      }
+    }
+  }
+}
+
+function navigateBrowserTab(url) {
+  const activeTab = browserTabs.find((tab) => tab.id === activeBrowserTabId);
+  if (activeTab && url) {
+    let sanitizedUrl = url.trim();
+    if (!sanitizedUrl.match(/^[a-zA-Z]+:\/\//)) {
+      // If no protocol, default to HTTPS
+      sanitizedUrl = "https://" + sanitizedUrl;
+    }
+    activeTab.iframeElement.src = sanitizedUrl;
+    activeTab.url = sanitizedUrl; // Update the stored URL for the tab
+    elements.urlInput.value = sanitizedUrl; // Update input immediately
+  }
+}
+
+function updateNavigationButtons(iframe) {
+  if (iframe && iframe.contentWindow) {
+    try {
+      // These properties might be blocked by cross-origin policies
+      elements.backButton.disabled = !iframe.contentWindow.history.length || iframe.contentWindow.history.state?.index === 0;
+      elements.forwardButton.disabled = iframe.contentWindow.history.state?.index === (iframe.contentWindow.history.length - 1);
+    } catch (e) {
+      // If cross-origin, disable buttons as we can't accurately check history
+      elements.backButton.disabled = true;
+      elements.forwardButton.disabled = true;
+    }
+  } else {
+    elements.backButton.disabled = true;
+    elements.forwardButton.disabled = true;
+  }
+}
+
+// Event Listeners for Browser Navigation
+elements.newTabButton.addEventListener("click", () =>
+  createNewBrowserTab("about:blank")
+);
+elements.urlInput.addEventListener("keypress", (event) => {
+  if (event.key === "Enter") {
+    navigateBrowserTab(elements.urlInput.value);
+  }
+});
+elements.backButton.addEventListener("click", () => {
+  const activeTab = browserTabs.find((tab) => tab.id === activeBrowserTabId);
+  if (activeTab && activeTab.iframeElement.contentWindow) {
+    try {
+      activeTab.iframeElement.contentWindow.history.back();
+    } catch (e) {
+      console.error("Could not navigate back:", e);
+    }
+  }
+});
+elements.forwardButton.addEventListener("click", () => {
+  const activeTab = browserTabs.find((tab) => tab.id === activeBrowserTabId);
+  if (activeTab && activeTab.iframeElement.contentWindow) {
+    try {
+      activeTab.iframeElement.contentWindow.history.forward();
+    } catch (e) {
+      console.error("Could not navigate forward:", e);
+    }
+  }
+});
+elements.refreshButton.addEventListener("click", () => {
+  const activeTab = browserTabs.find((tab) => tab.id === activeBrowserTabId);
+  if (activeTab && activeTab.iframeElement.contentWindow) {
+    try {
+      activeTab.iframeElement.contentWindow.location.reload();
+    } catch (e) {
+      // Fallback for cross-origin iframes, though it might not always work
+      activeTab.iframeElement.src = activeTab.iframeElement.src;
+      console.warn("Attempting refresh on potentially cross-origin iframe.");
+    }
+  }
+});
+elements.homeButton.addEventListener("click", () => {
+  navigateBrowserTab(defaultUrl);
+});
+
+// Update URL input and nav buttons when iframe navigation occurs (if same-origin)
+elements.browserIframeContainer.addEventListener(
+  "load",
+  (event) => {
+    const iframe = event.target;
+    const activeTab = browserTabs.find((tab) => tab.iframeElement === iframe);
+    if (activeTab && activeBrowserTabId === activeTab.id) {
+      try {
+        elements.urlInput.value = iframe.contentWindow.location.href;
+      } catch (e) {
+        // Cross-origin iframe, cannot get URL. Keep input as the last known URL or initial URL.
+        elements.urlInput.value = activeTab.url;
+      }
+      updateNavigationButtons(iframe);
+    }
+  },
+  true
+); // Use capture phase to catch iframe loads
   </script>
 
 
@@ -3682,23 +4175,44 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="tab-content-container">
         <!-- Web (Browser) Tab - Formerly VPN Tab -->
         <section
-          id="vpn-tab"
-          role="tabpanel"
-          aria-labelledby="tab-vpn-tab"
-          class="tab-panel active"
-        >
-          <!-- Removed fullscreen-controlsb as it's now integrated into the bottom nav -->
-          <!--<center><h1>Maintenance Break</h1>
-          <h2>Games still work</h2></center>-->
-          <iframe
-            id="bIframe"
-            src="https://gannon.portek.net.au/d"
-            title="UBX Web Browser"
-            loading="lazy"
-            sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation"
-          ></iframe>
-        </section>
-
+        id="vpn-tab"
+        role="tabpanel"
+        aria-labelledby="tab-vpn-tab"
+        class="tab-panel active"
+      >
+        <div class="browser-tab-container">
+          <div class="browser-nav-bar">
+            <button id="backButton" class="browser-nav-button" title="Back">
+              <i class="fas fa-arrow-left"></i>
+            </button>
+            <button id="forwardButton" class="browser-nav-button" title="Forward">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+            <button id="refreshButton" class="browser-nav-button" title="Refresh">
+              <i class="fas fa-redo-alt"></i>
+            </button>
+            <input
+              type="text"
+              id="urlInput"
+              class="browser-url-input"
+              placeholder="Enter URL"
+              value="https://link.servehttp.com/api"
+            />
+            <button id="homeButton" class="browser-nav-button" title="Home">
+              <i class="fas fa-home"></i>
+            </button>
+          </div>
+          <div class="browser-tabs" id="browserTabs">
+            <!-- Browser tabs will be dynamically added here -->
+            <button class="new-tab-button" id="newTabButton" title="New Tab">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div class="browser-iframe-container" id="browserIframeContainer">
+            <!-- Browser iframes will be dynamically added here -->
+          </div>
+        </div>
+      </section>
         <!-- Games Tab -->
         <section
           id="games-tab"
@@ -3862,22 +4376,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
       
             <!-- Section: Embedded Settings/Content -->
-            <h4 class="settings-section-title">Web Settings</h4>
-            <div class="setting-card">
-              <div class="setting-item vertical-setting">
-                <span class="setting-label">Browser Settings</span>
-                <iframe
-                  id="ubxSettingsIframe"
-                  src="https://gannon.portek.net.au/c"
-                  title="UBX Browser Settings"
-                  width="100%"
-                  height="600px"
-                  loading="lazy"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation"
-                  class="settings-iframe"
-                ></iframe>
-              </div>
-            </div>
+            
       
             <!-- Section: Customization -->
             <h4 class="settings-section-title">Customization</h4>
