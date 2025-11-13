@@ -1588,7 +1588,26 @@ body {
     max-height: 50vh; /* Limit sidebar height on mobile for internal sidebars (Labs) */
   }
 }
+.back-button {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 1.5em;
+      cursor: pointer;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease, transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
 
+    .back-button:hover,
+    .back-button:focus {
+      color: #bbbbbb;
+      transform: scale(1.05);
+      outline: none;
+    }
 /* ===================================== */
 /* 10. UTILITY CLASSES                   */
 /* ===================================== */
