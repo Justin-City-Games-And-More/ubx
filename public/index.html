@@ -591,9 +591,9 @@ body {
   left: 50%; /* Center horizontally */
   transform: translateX(-50%); /* Adjust for centering */
   width: calc(100% - (var(--bottom-nav-margin) * 2)); /* Full width with some side margin */
-  max-width: 800px; /* Constrain width to look good on large screens */
+  max-width: 520px; /* Constrain width to look good on large screens */
   height: var(--bottom-nav-height);
-  padding: 0 1.5rem; /* Horizontal padding */
+  padding: 0 0.5rem; /* Horizontal padding */
   border-radius: var(--radius-large);
   display: flex;
   justify-content: space-between; /* Space out title, nav, and fullscreen */
@@ -1614,6 +1614,7 @@ body {
 /* Styles already defined in CSS for dialogs and links within dialogs */
 /* #legal-modal-overlay .dialog-header etc. */
 /* These remain as they were for consistency */
+
       </style>
     <!-- Inter font is good, no change -->
     <link
@@ -3616,7 +3617,6 @@ body {
       // Initialize utilities
       const gamesFullscreen = new FullscreenHandler("gamesFullscreenBtn", "gamesIframe")
       const bFullscreen = new FullscreenHandler("bFullscreenBtn", "bIframe")
-      const chatFullscreen = new FullscreenHandler("chatFullscreenBtn", "chatIframe")
       
       
       // Initialize the contact form widget
@@ -3697,7 +3697,6 @@ body {
       if (
         activePanel.id === "vpn-tab" ||
         activePanel.id === "games-tab" ||
-        activePanel.id === "ai-tab" ||
         activePanel.id === "chat-tab"
       ) {
         elementToFullscreen = activePanel.querySelector("iframe");
@@ -3845,6 +3844,8 @@ const elements = {
   forwardButton: document.getElementById("forwardButton"),
   refreshButton: document.getElementById("refreshButton"),
   homeButton: document.getElementById("homeButton"),
+  aibtn: document.getElementById("aibtn"),
+
 };
 
 let activeTabId = "vpn-tab"; // Default active main tab
@@ -3852,6 +3853,7 @@ let activeBrowserTabId = null; // Currently active browser tab ID
 let browserTabs = []; // Stores { id, url, iframeElement, tabElement }
 let tabCounter = 0; // Unique ID counter for browser tabs
 const defaultUrl = "https://link.servehttp.com/api"; // Updated default URL for new tabs
+const aiUrl = "https://t3.chat"; // Updated default URL for new tabs
 
 // ======================================================================
 // Core Tab Switching Logic (Bottom Navigation - Interaction with browser tabs)
@@ -3931,7 +3933,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Browser Tab System
 // ======================================================================
 
-function createNewBrowserTab(url = "about:blank") {
+function createNewBrowserTab(url = "https://link.servehttp.com/api") {
   tabCounter++;
   const tabId = `browser-tab-${tabCounter}`;
 
@@ -3986,7 +3988,7 @@ function createNewBrowserTab(url = "about:blank") {
       } catch (e) {
         // Catch cross-origin errors for title/URL access
         console.warn("Could not access iframe content due to cross-origin policy:", e);
-        tabButton.querySelector(".browser-tab-title").textContent = "Blocked";
+        tabButton.querySelector(".browser-tab-title").textContent = "UBX";
         elements.urlInput.value = url; // Keep input as the requested URL
       }
     }
@@ -4075,7 +4077,7 @@ function updateNavigationButtons(iframe) {
 
 // Event Listeners for Browser Navigation
 elements.newTabButton.addEventListener("click", () =>
-  createNewBrowserTab("about:blank")
+  createNewBrowserTab("https://link.servehttp.com/api")
 );
 elements.urlInput.addEventListener("keypress", (event) => {
   if (event.key === "Enter") {
@@ -4116,6 +4118,9 @@ elements.refreshButton.addEventListener("click", () => {
 });
 elements.homeButton.addEventListener("click", () => {
   navigateBrowserTab(defaultUrl);
+});
+elements.aibtn.addEventListener("click", () => {
+  navigateBrowserTab(aiUrl);
 });
 
 // Update URL input and nav buttons when iframe navigation occurs (if same-origin)
@@ -4185,6 +4190,9 @@ elements.browserIframeContainer.addEventListener(
             <button id="homeButton" class="browser-nav-button" title="Home">
               <i class="fas fa-home"></i>
             </button>
+            <button id="aibtn" class="browser-nav-button" title="Home">
+              <i class="fas fa-robot"></i>
+            </button>
           </div>
           <div class="browser-tabs" id="browserTabs">
             <!-- Browser tabs will be dynamically added here -->
@@ -4252,21 +4260,7 @@ elements.browserIframeContainer.addEventListener(
             </div>
           </div>
         </section>
-<section
-          id="ai-tab"
-          role="tabpanel"
-          aria-labelledby="ai-chat-tab"
-          class="tab-panel"
-          hidden
-        >
-        <iframe
-        id="chatIframe"
-        src="https://t3.chat"
-        title="T3 Chat"
-        loading="lazy"
-        sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation"
-      ></iframe>
-      </section>
+
         <!-- Chat Tab -->
         <section
           id="chat-tab"
@@ -4520,19 +4514,7 @@ elements.browserIframeContainer.addEventListener(
               <!-- Removed 'Labs' text -->
             </button>
           </li>
-          <li role="presentation">
-            <button
-              role="tab"
-              id="tab-ai-tab"
-              data-tab="ai-tab"
-              aria-selected="false"
-              aria-controls="ai-tab"
-              tabindex="-1"
-            >
-              <i class="fa-solid fa-robot"></i>
-              <!-- Removed 'AI' text -->
-            </button>
-          </li>
+          
           <li role="presentation">
             <button
               role="tab"
