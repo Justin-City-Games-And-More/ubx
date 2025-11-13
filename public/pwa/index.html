@@ -4316,7 +4316,23 @@ elements.browserIframeContainer.addEventListener(
       
             <!-- Section: Embedded Settings/Content -->
            
-      
+            <h4 class="settings-section-title">Web Settings</h4>
+            <div class="setting-card">
+              <div class="setting-item vertical-setting">
+                <span class="setting-label">Browser Settings</span>
+                <iframe
+                  id="ubxSettingsIframe"
+                  src="https://link.servehttp.com/s"
+                  title="UBX Browser Settings"
+                  width="100%"
+                  height="600px"
+                  loading="lazy"
+                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation"
+                  class="settings-iframe"
+                ></iframe>
+              </div>
+            </div>
+
             <!-- Section: Customization -->
             <h4 class="settings-section-title">Customization</h4>
             <div class="setting-card">
@@ -4508,7 +4524,6 @@ elements.browserIframeContainer.addEventListener(
           </li>
         </ul>
         <!-- Added dynamic tab underline indicator -->
-        <div id="tab-underline" aria-hidden="true"></div>
       </nav>
       <button
         id="back-button"
