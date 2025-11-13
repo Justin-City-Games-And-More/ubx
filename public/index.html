@@ -3792,52 +3792,17 @@ function randRange(min, max) {
   return Math.floor(Math.random() * (max - min) + min);
 }
   
-document.addEventListener('DOMContentLoaded', () => {
-    const messages = [
-    'tiny.cc/ubx',
-    'v6 is PEAK!',
-    'Better than GMLY!'
 
-    ];
   
-    const el = document.getElementById('changey');
-    if (!el) {
-      console.error('No element with id "changey" found.');
-      return;
-    }
-  
-    let index = 0;
-    const INTERVAL_MS = 2114000000000;
-    let timerId = null;
-  
-    function showNext() {
-      index = (index + 1) % messages.length;
-      el.textContent = messages[index];
-    }
-  
-    function resetTimer() {
-      if (timerId !== null) clearInterval(timerId);
-      timerId = setInterval(showNext, INTERVAL_MS);
-    }
-  
-    el.textContent = messages[0];
-    timerId = setInterval(showNext, INTERVAL_MS);
-  
-    el.addEventListener('click', () => {
-      showNext();
-      resetTimer();
+  document.addEventListener('DOMContentLoaded', () => {
+  const backButton = document.getElementById('back-button');
+
+  if (backButton) {
+    backButton.addEventListener('click', () => {
+      window.history.back();
     });
-  
-    // Optional keyboard support
-    el.setAttribute('tabindex', '0');
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        showNext();
-        resetTimer();
-      }
-    });
-  });
+  }
+});
   // This script assumes it's running in a modern browser environment
 // and interacts directly with the DOM.
 
@@ -4494,9 +4459,7 @@ elements.browserIframeContainer.addEventListener(
 
     <!-- MOVED THE HEADER TO BE A FIXED BOTTOM NAVIGATION -->
     <header id="bottom-nav" class="liquid-glass-nav">
-      <div class="app-title">UBX
-      <p id="changey" class="link-title">tiny.cc/ubx</p>
-      </div>
+    
       <nav aria-label="Main application tabs">
         <ul role="tablist" id="tab-list">
           <li role="presentation">
@@ -4580,7 +4543,14 @@ elements.browserIframeContainer.addEventListener(
         </ul>
         <!-- Added dynamic tab underline indicator -->
       </nav>
-     
+      <button
+        id="back-button"
+        class="back-button"
+        aria-label="Go back"
+        title="Go Back"
+      >
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
       <button
         id="fullscreen-toggle-btn"
         class="fullscreen-button"

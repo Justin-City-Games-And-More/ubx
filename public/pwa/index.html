@@ -3735,52 +3735,8 @@ try {
 }
 
   
-document.addEventListener('DOMContentLoaded', () => {
-    const messages = [
-    'tiny.cc/ubx',
-    'v6 is PEAK!',
-    'Better than GMLY!'
-
-    ];
   
-    const el = document.getElementById('changey');
-    if (!el) {
-      console.error('No element with id "changey" found.');
-      return;
-    }
   
-    let index = 0;
-    const INTERVAL_MS = 2114000000000;
-    let timerId = null;
-  
-    function showNext() {
-      index = (index + 1) % messages.length;
-      el.textContent = messages[index];
-    }
-  
-    function resetTimer() {
-      if (timerId !== null) clearInterval(timerId);
-      timerId = setInterval(showNext, INTERVAL_MS);
-    }
-  
-    el.textContent = messages[0];
-    timerId = setInterval(showNext, INTERVAL_MS);
-  
-    el.addEventListener('click', () => {
-      showNext();
-      resetTimer();
-    });
-  
-    // Optional keyboard support
-    el.setAttribute('tabindex', '0');
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        showNext();
-        resetTimer();
-      }
-    });
-  });
   
   document.addEventListener('DOMContentLoaded', () => {
   const backButton = document.getElementById('back-button');
@@ -4439,9 +4395,7 @@ elements.browserIframeContainer.addEventListener(
 
     <!-- MOVED THE HEADER TO BE A FIXED BOTTOM NAVIGATION -->
     <header id="bottom-nav" class="liquid-glass-nav">
-      <div class="app-title">UBX
-      <p id="changey" class="link-title">tiny.cc/ubx</p>
-      </div>
+    
       <nav aria-label="Main application tabs">
         <ul role="tablist" id="tab-list">
           <li role="presentation">
