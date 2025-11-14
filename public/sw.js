@@ -1,2 +1,33 @@
-const CACHE_VERSION=6.0;const CACHE_NAME=`UBX-v${CACHE_VERSION}`;const urlsToCache=['/',];self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>{console.log('Opened cache and caching assets');return cache.addAll(urlsToCache)}))});self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(cacheNames=>{return Promise.all(cacheNames.map(cacheName=>{if(cacheName!==CACHE_NAME){console.log('Deleting old cache:',cacheName);return caches.delete(cacheName)}}))}))});self.addEventListener('fetch',event=>{event.respondWith(caches.match(event.request).then(cachedResponse=>{if(cachedResponse){console.log('Serving from cache:',event.request.url);return cachedResponse}
-return fetch(event.request).then(networkResponse=>{console.log('Fetching from network and caching:',event.request.url);const responseToCache=networkResponse.clone();caches.open(CACHE_NAME).then(cache=>{cache.put(event.request,responseToCache)});return networkResponse}).catch(error=>{console.error('Fetch failed; user is likely offline.',error)})}))})
+var cacheName = 'TIWcog';
+var filesToCache = [
+  '/sw.js',
+  '/uv/uv.bundle.js',
+  '/uv/uv.client.js',
+  '/uv/uv.handler.js',
+  '/uv/uv.sw.js',
+  '/scripts',
+  '/cloak.js',
+
+
+
+
+
+  
+];
+
+self.addEventListener('install', function(e) {
+  e.waitUntil(
+    caches.open(cacheName).then(function(cache) {
+      return cache.addAll(filesToCache);
+    })
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('fetch', function(e) {
+  e.respondWith(
+    caches.match(e.request).then(function(response) {
+      return response || fetch(e.request);
+    })
+  );
+});

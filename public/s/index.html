@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="https://www.gstatic.com/classroom/favicon.ico" type="image/x-icon">
+    <script>function redirectToMobileIfNecessary(){const userAgent=navigator.userAgent||navigator.vendor||window.opera;const isMobile=/android|iphone|ipad|ipod|blackberry|windows phone/i.test(userAgent)||(navigator.maxTouchPoints>0&&screen.width<=768);const isPWAStandalone=window.matchMedia('(display-mode: standalone)').matches;if(isMobile&&!isPWAStandalone&&window.location.pathname!=='/api/user/mobile'){console.log("Mobile redirect initiated.")}else{console.log("Mobile redirect skipped.");if(isPWAStandalone){console.log("Reason: PWA standalone mode detected.")}
+        if(window.location.pathname==='/api/user/mobile'){console.log("Reason: Already on mobile path.")}}}
+        redirectToMobileIfNecessary();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        ::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track{background:var(--background);border-radius:10px}::-webkit-scrollbar-thumb{background:var(--primary);border-radius:10px;border:3px solid var(--background)}::-webkit-scrollbar-thumb:hover{background:var(--primary-hover)}*{scrollbar-width:thin;scrollbar-color:var(--primary) var(--background)}body{scrollbar-face-color:var(--primary);scrollbar-track-color:var(--background)}
+      :root{--primary:grey;--primary-hover:#cc3a0b;--primary-light:rgba(233, 84, 32, 0.1);--background:#121212;--sidebar-bg:#1a1a1a;--surface:#242424;--surface-elevated:#2a2a2a;--card-background:var(--sidebar-bg);--text-primary:#ffffff;--text-secondary:#e0e0e0;--text-tertiary:#a0a0a0;--border:rgba(255, 255, 255, 0.1);--shadow:0 8px 24px rgba(0, 0, 0, 0.2);--transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);--sidebar-width:320px;--sidebar-width-collapsed:280px}*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background-color:var(--background);color:var(--text-primary);min-height:100vh;display:flex;flex-direction:column;overflow-y:auto;text-align:center}#particlebox{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1}.page-wrapper{display:flex;flex-direction:column;align-items:center;width:100%;padding:20px;z-index:1}.top-header{width:100%;max-width:1400px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding:0 10px}.dashboard-title{font-size:2.2em;color:var(--primary);font-weight:700;text-align:left}.settings-layout{display:flex;gap:20px;width:100%;max-width:1400px}.settings-main-content{flex:1;display:flex;flex-direction:column;gap:20px}.settings-sidebar{width:var(--sidebar-width);background-color:#fff0;border-radius:12px;padding:0;display:flex;flex-direction:column;gap:20px;height:fit-content}.settings-card{background-color:var(--card-background);border-radius:12px;padding:24px;border:1px solid var(--border);width:100%}.settings-card h1,.settings-card h2{font-size:1.5em;color:var(--primary);margin-bottom:20px;text-align:left}.settings-card .settings-label{text-align:left}table{border-collapse:collapse;width:100%;margin:20px 0;background-color:var(--surface);border-radius:8px;overflow:hidden;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{border:1px solid var(--border);padding:12px;text-align:center;white-space:nowrap}th{background-color:var(--sidebar-bg);font-weight:700;color:var(--primary)}tr:nth-child(even){background-color:rgb(255 255 255 / .05)}caption{caption-side:top;font-weight:700;font-size:1.2em;margin-bottom:10px;color:var(--text-secondary)}.custom-alert{background-color:var(--surface);color:var(--text-secondary);padding:1rem;border-radius:8px;margin:20px auto;border:1px solid var(--border);text-align:center;max-width:600px;width:100%}.logged-in-widget{position:relative;background-color:var(--surface);border-radius:50px;padding:8px 15px 8px 8px;display:flex;align-items:center;gap:10px;border:1px solid var(--border);box-shadow:var(--shadow);z-index:1000;cursor:pointer;transition:var(--transition)}.logged-in-widget:hover{background-color:var(--surface-elevated)}.user-avatar{width:32px;height:32px;background-color:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--background)}.user-info{display:flex;flex-direction:column;line-height:1.2;text-align:left}.username{font-weight:600;font-size:14px}.status{font-size:12px;color:var(--text-tertiary)}.status::before{content:"•";color:#06d6a0;margin-right:4px}.dropdown-menu{position:absolute;top:calc(100% + 10px);right:0;background-color:var(--surface-elevated);border-radius:8px;width:180px;padding:8px 0;border:1px solid var(--border);box-shadow:var(--shadow);display:none;z-index:1001}.logged-in-widget:hover .dropdown-menu{display:block}.dropdown-item{display:flex;align-items:center;gap:10px;padding:10px 15px;color:var(--text-secondary);text-decoration:none;transition:var(--transition)}.dropdown-item:hover{background-color:rgb(255 255 255 / .05)}.dropdown-item.logout{color:#ef476f}.dropdown-item i{width:16px;text-align:center}.sidebar-section{margin-bottom:20px}.sidebar-section:last-child{margin-bottom:0}.sidebar-section h3{color:var(--text-secondary);font-size:1.1em;margin-bottom:12px;text-align:left;font-weight:600}.sidebar-info p{font-size:.9em;color:var(--text-tertiary);margin-bottom:5px;text-align:left}.sidebar-info p strong{color:var(--text-secondary)}.settings-input{width:100%;background-color:var(--surface);border:1px solid var(--border);color:var(--text-primary);padding:12px 16px;border-radius:8px;font-size:16px;margin-bottom:16px;transition:var(--transition)}.settings-input:focus{outline:none;border-color:var(--primary)}.settings-select{width:100%;background-color:var(--surface);border:1px solid var(--border);color:var(--text-primary);padding:12px 16px;border-radius:8px;font-size:16px;margin-bottom:16px;cursor:pointer}.settings-button{background-color:var(--primary);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;transition:var(--transition);margin-right:10px;margin-bottom:10px;white-space:nowrap;display:block;width:100%;text-align:center}.settings-button:hover{background-color:var(--primary-hover)}.settings-button:last-child{margin-right:0}.settings-label{color:var(--text-secondary);margin-bottom:8px;display:block;text-align:left}.theme-selector-sidebar .theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:.8rem;margin-top:1rem}.theme-selector-sidebar .theme-option{background:var(--surface);border:2px solid #fff0;border-radius:8px;padding:.4rem;cursor:pointer;transition:all 0.2s ease;text-align:center}.theme-selector-sidebar .theme-option:hover{transform:translateY(-2px);border-color:var(--primary)}.theme-selector-sidebar .theme-option.active{border-color:var(--primary);background:var(--primary-light)}.theme-selector-sidebar .theme-preview{width:100%;height:50px;border-radius:6px;margin-bottom:.5rem}.theme-selector-sidebar .theme-option span{font-size:.8rem;color:var(--text-tertiary)}.theme-preview.space{background:linear-gradient(45deg,#000000,#1a1a1a);box-shadow:0 0 15px rgb(233 84 32 / .3)}.theme-preview.ocean{background:linear-gradient(45deg,#1440C2,#0066FF)}.theme-preview.cotton-candy{background:linear-gradient(45deg,#fab3ff,#e247ed)}.theme-preview.heavenly-light{background:linear-gradient(45deg,#000000,#333333);box-shadow:0 0 25px rgb(255 65 0 / .4)}.theme-preview[style*="fire and ice"]{background:linear-gradient(135deg,#ff4500 0%,#1e90ff 100%)}.theme-preview[style*="thanksgiving"]{background:linear-gradient(135deg,#856100 0%,#fc9003 100%)}.theme-preview[style*="beach"]{background:linear-gradient(135deg,#f5e6cc 0%,#00a8cc 100%)}.theme-preview[style*="wildfire"]{background:linear-gradient(135deg,#2a1a00 0%,#ff6600 100%)}.theme-preview[style*="rainforest"]{background:linear-gradient(135deg,#004d00 0%,#32cd32 100%)}.theme-preview[style*="patriotic"]{background:linear-gradient(135deg,#0a3161 0%,#b22234 100%)}.theme-preview[style*="sunshine"]{background:linear-gradient(135deg,#fffacd 0%,#ffcc00 100%)}.theme-preview[style*="halloween"]{background:linear-gradient(135deg,#1a1a1a 0%,#ff7518 100%)}.bare-server-config{margin-top:24px;padding-top:16px;border-top:1px solid var(--border)}.bare-server-config .settings-select,.bare-server-config .settings-input{margin-bottom:12px}.bare-server-config .settings-button{width:auto;margin-right:10px;display:inline-block}.bare-server-config .current-bare-status{margin-top:10px;font-size:.9em;color:var(--text-tertiary);text-align:left;word-break:break-all}.bare-server-config .status-message{margin-top:10px;font-size:.9em;color:#06d6a0;text-align:left}.bare-server-config .status-message.error{color:#ef476f}.hidden{display:none!important}hr{border-color:var(--border);margin:20px 0}@media (max-width:992px){.settings-layout{flex-direction:column}.settings-sidebar{width:100%;order:-1}.dashboard-title{font-size:1.8em}.settings-card{padding:20px}.settings-card h1,.settings-card h2{font-size:1.3em}.bare-server-config .settings-button{width:100%;margin-right:0;margin-bottom:10px}.theme-selector-sidebar .theme-grid{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}}@media (max-width:768px){body{padding:10px 0}.page-wrapper{padding:10px}.top-header{flex-direction:column;align-items:flex-start;gap:15px}.logged-in-widget{padding:6px 12px 6px 6px;top:10px;right:10px}.user-avatar{width:28px;height:28px;font-size:12px}.username{font-size:13px}.status{font-size:11px}.dropdown-menu{width:150px;padding:6px 0}.dropdown-item{padding:8px 10px;font-size:14px}}@media (max-width:480px){.settings-button{width:100%;margin-right:0}.theme-selector-sidebar .theme-grid{grid-template-columns:repeat(2,1fr)}}
+    .upload-modal{display:none;position:fixed;z-index:10000;left:0;top:0;width:100%;height:100%;background-color:rgb(0 0 0 / .8);backdrop-filter:blur(5px)}.upload-modal-content{background-color:var(--surface-elevated);margin:5% auto;padding:0;border:1px solid var(--border);border-radius:12px;width:90%;max-width:500px;box-shadow:var(--shadow);animation:modalSlideIn 0.3s ease-out}@keyframes modalSlideIn{from{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}.upload-modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}.upload-modal-header h3{margin:0;color:var(--text-primary);font-size:1.2em}.upload-modal-close{background:none;border:none;color:var(--text-tertiary);font-size:24px;cursor:pointer;padding:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:var(--transition)}.upload-modal-close:hover{background-color:var(--surface);color:var(--text-primary)}.upload-modal-body{padding:24px}.upload-tabs{display:flex;margin-bottom:20px;background-color:var(--surface);border-radius:8px;padding:4px}.upload-tab{flex:1;padding:10px 16px;background:none;border:none;color:var(--text-secondary);cursor:pointer;border-radius:6px;transition:var(--transition);font-size:14px;font-weight:500}.upload-tab.active{background-color:var(--primary);color:#fff}.upload-tab:hover:not(.active){background-color:var(--surface-elevated);color:var(--text-primary)}.upload-tab-content{display:none}.upload-tab-content.active{display:block}.upload-description{color:var(--text-tertiary);font-size:14px;margin-bottom:16px;line-height:1.4}.upload-file-input{width:100%;padding:12px;background-color:var(--surface);border:2px dashed var(--border);border-radius:8px;color:var(--text-primary);cursor:pointer;transition:var(--transition)}.upload-file-input:hover{border-color:var(--primary);background-color:var(--surface-elevated)}.upload-textarea{width:100%;min-height:120px;padding:12px;background-color:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-family:'Courier New',monospace;font-size:13px;resize:vertical;margin-bottom:16px}.upload-textarea:focus{outline:none;border-color:var(--primary)}.upload-textarea::placeholder{color:var(--text-tertiary)}.upload-button{background-color:var(--primary);color:#fff;border:none;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:var(--transition);width:100%}.upload-button:hover{background-color:var(--primary-hover)}.upload-button:disabled{opacity:.6;cursor:not-allowed}@media (max-width:768px){.upload-modal-content{margin:10% auto;width:95%}}
+    </style>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="/scripts/bg.js"></script> </head>
+<body>
+
+    <div id="particlebox"></div>
+
+    <div class="page-wrapper">
+        <header class="top-header">
+            <h1 class="dashboard-title">Web Settings</h1>
+            <div class="logged-in-widget">
+                <div class="user-avatar"></div>
+                <div class="user-info">
+                    <div class="username">You</div>
+                    <div class="status">Online</div>
+                </div>
+               
+            </div>
+        </header>
+
+        <div class="settings-layout">
+            
+      
+
+            <main class="settings-main-content">
+              
+
+                <div class="settings-card">
+                    <h1>Quick Actions</h1>
+                    
+                    <button id="rb" class="settings-button">Restart Proxy</button>
+                    <button id="data" class="settings-button" onclick="window.open('/api/user/download-data', '_self');">Download Data</button>
+                    <button id="set" class="settings-button" onclick="openUploadModal();">Upload Data</button>
+
+                    <input type="file" id="setinput" onchange="sc();" style="display:none;">
+                   
+
+                </div>
+                      
+                     
+                  
+                  
+                
+                <div class="settings-card">
+                    <h1>System Info</h1>
+                    <p><strong>Client:</strong> v7-REV900</p>
+                    <p><strong>Server:</strong> v3</p>
+                    <p><strong>Store:</strong> v3</p>
+                </div>
+            </main>
+        </div>
+    </div>
+   
+
+<div id="uploadModal" class="upload-modal">
+    <div class="upload-modal-content">
+        <div class="upload-modal-header">
+            <h3>Upload Data</h3>
+            <button class="upload-modal-close" onclick="closeUploadModal()">&times;</button>
+        </div>
+        <div class="upload-modal-body">
+            <div class="upload-tabs">
+                <button class="upload-tab active" onclick="switchUploadTab('file')">📁 Upload File</button>
+                <button class="upload-tab" onclick="switchUploadTab('text')">📝 Paste Text</button>
+            </div>
+            
+            <div id="fileUploadTab" class="upload-tab-content active">
+                <div class="upload-description">
+                    Select a JSON file containing your data to upload.
+                </div>
+                <input type="file" id="modalFileInput" class="upload-file-input" accept=".json,.txt" onchange="handleModalFileUpload(this);">
+            </div>
+            
+            <div id="textUploadTab" class="upload-tab-content">
+                <div class="upload-description">
+                    Paste your JSON data directly into the text area below.
+                </div>
+                <textarea id="uploadTextArea" class="upload-textarea" placeholder='Paste your JSON data here...
+Example:
+{
+  "cookies": [...],
+  "settings": {...}
+}'></textarea>
+                <button class="upload-button" onclick="handleTextUpload()">Upload Data</button>
+            </div>
+        </div>
+    </div>
+</div>
+    <script src="/uv/uv.bundle.js" defer></script>
+    <script src="/uv/uv.config.js" defer></script>
+    <script src="/uv/uv.handler.js" defer></script>
+    <script src="/uv/uv.sw.js" defer></script>
+    <script src="/register-sw.js" defer></script>
+    <script src="/search.js" defer></script>
+    <script src="/scripts/loadbutton.js" defer></script>
+   <script>
+        function openUploadModal() {
+        document.getElementById('uploadModal').style.display = 'block';
+        document.body.style.overflow = 'hidden'
+    }
+
+    function closeUploadModal() {
+        document.getElementById('uploadModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+        document.getElementById('modalFileInput').value = '';
+        document.getElementById('uploadTextArea').value = ''
+    }
+
+    function switchUploadTab(tabType) {
+        document.querySelectorAll('.upload-tab').forEach((tab) => {
+            tab.classList.remove('active')
+        });
+        document.querySelectorAll('.upload-tab-content').forEach((content) => {
+            content.classList.remove('active')
+        });
+        if (tabType === 'file') {
+            document.querySelector('.upload-tab:first-child').classList.add('active');
+            document.getElementById('fileUploadTab').classList.add('active')
+        } else {
+            document.querySelector('.upload-tab:last-child').classList.add('active');
+            document.getElementById('textUploadTab').classList.add('active')
+        }
+    }
+
+    function handleModalFileUpload(input) {
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function() {
+            try {
+                const filetext = reader.result;
+                processUploadedData(filetext)
+            } catch (error) {
+                alert('Error reading file: ' + error.message)
+            }
+        };
+        reader.readAsText(file)
+    }
+
+    function handleTextUpload() {
+        const textData = document.getElementById('uploadTextArea').value.trim();
+        if (!textData) {
+            alert('Please enter some data to upload.');
+            return
+        }
+        try {
+            JSON.parse(textData);
+            processUploadedData(textData)
+        } catch (error) {
+            alert('Invalid JSON format. Please check your data and try again.')
+        }
+    }
+    async function processUploadedData(dataString) {
+        try {
+            var ultraviolet = new Ultraviolet(this.config);
+            const db = await ultraviolet.cookie.db();
+            Promise.resolve(ultraviolet.cookie.setCookies(JSON.parse(dataString), db, ultraviolet.meta)).then(() => {
+                ultraviolet.cookie.db().then((db) => {
+                    ultraviolet.cookie.getCookies(db).then((cookies) => {
+                        ultraviolet.cookieStr = ultraviolet.cookie.serialize(cookies, ultraviolet.meta, !0)
+                    })
+                })
+            });
+            alert('Data uploaded successfully!');
+            closeUploadModal()
+        } catch (error) {
+            alert('Error processing data: ' + error.message)
+        }
+    }
+    window.onclick = function(event) {
+        const modal = document.getElementById('uploadModal');
+        if (event.target === modal) {
+            closeUploadModal()
+        }
+    };
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeUploadModal()
+        }
+    });
+
+    function get_cookie(cookie_name) {
+        const value = '; ' + document.cookie;
+        const parts = value.split('; ' + cookie_name + '=');
+        if (parts.length === 2) return parts.pop().split(';').shift();
+        return undefined
+    }
+    async function gc() {
+        var ultraviolet = new Ultraviolet(this.config);
+        const db = await ultraviolet.cookie.db();
+        const cookies = await ultraviolet.cookie.getCookies(db);
+        var element = document.createElement('a');
+        element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(JSON.stringify(cookies)));
+        element.setAttribute('download', 'save.gmly');
+        element.style.display = 'none';
+        document.body.appendChild(element);
+        element.click();
+        document.body.removeChild(element)
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const themeGrid = document.querySelector('.theme-grid');
+        if (themeGrid) {
+            themeGrid.addEventListener('click', function(event) {
+                const themeOption = event.target.closest('.theme-option');
+                if (!themeOption) return;
+                const selectedTheme = themeOption.dataset.theme;
+                document.querySelectorAll('.theme-option').forEach((opt) => opt.classList.remove('active'));
+                themeOption.classList.add('active');
+                document.cookie = `theme=${selectedTheme}; expires=Thu, 18 Dec 9013 12:00:00 UTC; path=/`;
+                if (window.applyTheme) {
+                    window.applyTheme(selectedTheme);
+                    window.open('/api/applied', '_self')
+                } else {
+                    console.error('window.applyTheme function is not defined.')
+                }
+                console.log(`Theme selected: ${selectedTheme}`)
+            })
+        }
+        const currentTheme = get_cookie('theme');
+        if (currentTheme) {
+            const activeOption = document.querySelector(`.theme-option[data-theme="${currentTheme}"]`);
+            if (activeOption) {
+                document.querySelectorAll('.theme-option').forEach((opt) => opt.classList.remove('active'));
+                activeOption.classList.add('active')
+            }
+        }
+        updateUserAvatar()
+    });
+
+    function updateUserAvatar() {
+        const usernameElement = document.querySelector('.logged-in-widget .username');
+        const avatarElement = document.querySelector('.logged-in-widget .user-avatar');
+        if (usernameElement && avatarElement) {
+            const username = usernameElement.textContent.trim();
+            if (username.length > 0) {
+                avatarElement.textContent = username.charAt(0).toUpperCase()
+            } else {
+                avatarElement.textContent = '?'
+            }
+        }
+    }
+    async function sc() {
+        var ultraviolet = new Ultraviolet(this.config);
+        const db = await ultraviolet.cookie.db();
+        var fileReader = new FileReader();
+        fileReader.onload = function() {
+            var filetext = fileReader.result;
+            Promise.resolve(ultraviolet.cookie.setCookies(JSON.parse(filetext), db, ultraviolet.meta)).then(() => {
+                ultraviolet.cookie.db().then((db) => {
+                    ultraviolet.cookie.getCookies(db).then((cookies) => {
+                        ultraviolet.cookieStr = ultraviolet.cookie.serialize(cookies, ultraviolet.meta, !0)
+                    })
+                })
+            });
+            alert('success!')
+        };
+        fileReader.readAsText(document.getElementById('setinput').files[0])
+    }
+    
+   
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const bareServerSelect = document.getElementById('bareServerSelect');
+        const customBareServerUrlInput = document.getElementById('customBareServerUrl');
+        const updateBareServerButton = document.getElementById('updateBareServer');
+        const bareServerStatusMessage = document.getElementById('bareServerStatus');
+        const currentBareServerSpan = document.getElementById('currentBareServer');
+        const predefinedBareServers = [ {
+            name: 'Spokane, Washington',
+            url: 'https://hotel.3beaches.co.za/ca/'
+        }, {
+            name: 'Spokane, Washington (Slow)',
+            url: 'https://cdn.bentnailfarms.com/ca/'
+        }, {
+            name: 'Omaha, Nebraska (40gbs)',
+            url: 'https://nebraska.us-central.ddns-ip.net/ca/'
+        }, {
+            name: 'Bring Your Own Server',
+            url: 'custom'
+        }, ];
+
+        function populateBareServerDropdown() {
+            bareServerSelect.innerHTML = '';
+            predefinedBareServers.forEach((server) => {
+                const option = document.createElement('option');
+                option.value = server.url;
+                option.textContent = server.name;
+                bareServerSelect.appendChild(option)
+            })
+        }
+
+        function displayCurrentBareServerInUI() {
+            let currentBare = 'Not set or UV not loaded.';
+            bareServerStatusMessage.textContent = '';
+            bareServerStatusMessage.classList.remove('error');
+            if (typeof localStorage !== 'undefined' && localStorage.getItem('bare')) {
+                currentBare = localStorage.getItem('bare')
+            } else if (typeof self.__uv$config !== 'undefined' && self.__uv$config.bare) {
+                currentBare = self.__uv$config.bare
+            } else {
+                bareServerStatusMessage.textContent = 'Error: Bare server not found in localStorage or UV config. Ensure UV scripts are loaded.';
+                bareServerStatusMessage.classList.add('error')
+            }
+            currentBareServerSpan.textContent = currentBare;
+            let foundMatch = !1;
+            for (let i = 0; i < predefinedBareServers.length; i++) {
+                if (predefinedBareServers[i].url === currentBare) {
+                    bareServerSelect.value = currentBare;
+                    customBareServerUrlInput.classList.add('hidden');
+                    customBareServerUrlInput.value = '';
+                    foundMatch = !0;
+                    break
+                }
+            }
+            if (!foundMatch && currentBare !== 'Not set or UV not loaded.') {
+                bareServerSelect.value = 'custom';
+                customBareServerUrlInput.classList.remove('hidden');
+                customBareServerUrlInput.value = currentBare
+            } else if (!foundMatch) {
+                bareServerSelect.value = predefinedBareServers[0].url;
+                customBareServerUrlInput.classList.add('hidden');
+                customBareServerUrlInput.value = ''
+            }
+        }
+        populateBareServerDropdown();
+        displayCurrentBareServerInUI();
+        bareServerSelect.addEventListener('change', () => {
+            if (bareServerSelect.value === 'custom') {
+                customBareServerUrlInput.classList.remove('hidden');
+                customBareServerUrlInput.focus();
+                customBareServerUrlInput.value = currentBareServerSpan.textContent !== 'Not set or UV not loaded.' && !predefinedBareServers.some((s) => s.url === currentBareServerSpan.textContent) ? currentBareServerSpan.textContent : ''
+            } else {
+                customBareServerUrlInput.classList.add('hidden')
+            }
+            bareServerStatusMessage.textContent = '';
+            bareServerStatusMessage.classList.remove('error')
+        });
+        updateBareServerButton.addEventListener('click', () => {
+            let newBareServerUrl;
+            if (bareServerSelect.value === 'custom') {
+                newBareServerUrl = customBareServerUrlInput.value.trim()
+            } else {
+                newBareServerUrl = bareServerSelect.value
+            }
+            if (newBareServerUrl === '') {
+                bareServerStatusMessage.textContent = 'Please select a Bare Server or enter a custom URL.';
+                bareServerStatusMessage.classList.add('error');
+                return
+            }
+            try {
+                const url = new URL(newBareServerUrl);
+                if (!url.pathname.endsWith('/') && !url.hash && !url.search) {
+                    newBareServerUrl += '/'
+                }
+            } catch (e) {
+                bareServerStatusMessage.textContent = 'Invalid URL format. Please enter a full, valid URL (e.g., https://example.com/path/).';
+                bareServerStatusMessage.classList.add('error');
+                return
+            }
+            if (typeof localStorage !== 'undefined') {
+                localStorage.setItem('bare', newBareServerUrl);
+                console.log('Bare server saved to localStorage:', newBareServerUrl);
+                bareServerStatusMessage.textContent = `Bare Server updated to ${newBareServerUrl}! Please refresh the page for changes to take full effect.`;
+                bareServerStatusMessage.classList.remove('error');
+                displayCurrentBareServerInUI()
+            } else {
+                bareServerStatusMessage.textContent = 'Error: localStorage is not available to save the bare server.';
+                bareServerStatusMessage.classList.add('error')
+            }
+        })
+    });
+   
+
+   
+
+</script>
+
+</body>
+</html>
