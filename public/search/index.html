@@ -3,26 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UBX</title>
+  <title>UBX - Next-Gen Home</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
   
   <style>
+    /* CSS Variables for a futuristic glass theme */
     :root {
-      --primary-color: #ff4800;
-      --primary-hover: #ff4800;
-      --accent-color: #ff4800;
-      --light-text: #f0f0f0;
-      --dark-text: #333;
-      --danger-color: #ff0000;
-      --danger-hover: #ff0000;
-      --panel-bg: rgba(30, 30, 45, 0.5);
-      --panel-border: rgba(255, 255, 255, 0.15);
-      --input-bg: rgba(0, 0, 0, 0.2);
-      --transition-speed: 0.3s;
+      --primary-color: #ff5722; /* Vibrant Orange-Red */
+      --primary-hover: #e64a19; /* Deeper hover */
+      --accent-color: #ffd700; /* Gold/Amber for highlights */
+      --light-text: #e0e0e0; /* Off-white for readability */
+      --dark-text: #2c2c2c;
+      --danger-color: #ef5350; /* Softer red */
+      --danger-hover: #e53935;
+      
+      /* Glass Panel specific */
+      --glass-bg-start: rgba(30, 30, 45, 0.2); /* Lighter for top-left glow */
+      --glass-bg-end: rgba(10, 10, 20, 0.6);   /* Darker for bottom-right depth */
+      --panel-border: rgba(255, 255, 255, 0.15); /* Subtle white border */
+      --panel-border-light: rgba(255, 255, 255, 0.25); /* Lighter border for hover */
+      --panel-shadow-light: 0 4px 15px rgba(0, 0, 0, 0.2);
+      --panel-shadow-deep: 0 10px 40px rgba(0, 0, 0, 0.5);
+      
+      --input-bg: rgba(0, 0, 0, 0.3);
+      --transition-speed: 0.4s;
+      --border-radius-sm: 10px;
+      --border-radius-md: 20px;
+      --border-radius-lg: 60px; /* More rounded */
+      
+      /* New for gradients & glow */
+      --bg-gradient-1: #1a1a2e; /* Dark Blue */
+      --bg-gradient-2: #16213e; /* Medium Blue */
+      --bg-gradient-3: #0f3460; /* Darker Blue */
+      --glow-color: var(--primary-color);
+      --focus-glow-color: rgba(255, 87, 34, 0.6); /* Translucent primary */
     }
 
+    /* Base Styles */
     * {
       margin: 0;
       padding: 0;
@@ -34,7 +53,7 @@
     }
 
     body {
-      font-family: 'Work Sans', Arial, sans-serif;
+      font-family: 'Space Grotesk', sans-serif; /* Modern, slightly geometric font */
       color: var(--light-text);
       display: flex;
       flex-direction: column;
@@ -42,180 +61,248 @@
       justify-content: center;
       min-height: 100vh;
       overflow-x: hidden;
-      
+      background: linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-3));
+      background-size: 400% 400%;
+      animation: gradientBackgroundShift 20s ease infinite alternate; /* Slower, smoother shift */
     }
 
- 
+    @keyframes gradientBackgroundShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
 
+    /* Glass Panel Utility Class - More complex gradient inside */
     .glass-panel {
-      background: var(--panel-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(145deg, var(--glass-bg-start), var(--glass-bg-end)); /* Internal gradient */
+      backdrop-filter: blur(20px); /* Increased blur */
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--panel-border);
-      border-radius: 15px;
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-      transition: all var(--transition-speed) cubic-bezier(0.25, 0.8, 0.25, 1);
+      border-radius: var(--border-radius-md);
+      box-shadow: var(--panel-shadow-light);
+      transition: all var(--transition-speed) cubic-bezier(0.2, 0.8, 0.2, 1); /* Bouncy transition */
     }
 
+    /* Header */
     .page-header {
       position: absolute;
-      top: 15px;
-      left: 15px;
-      right: 15px;
+      top: 25px;
+      left: 25px;
+      right: 25px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       z-index: 100;
+      gap: 20px;
     }
 
     .weather-time {
-      padding: 12px 18px;
-      font-size: 0.9em;
+      padding: 15px 25px; /* More padding */
+      font-size: 1em;
+      font-weight: 300; /* Lighter text for sleekness */
+      flex-shrink: 1;
+      min-width: 180px; /* Ensure space for content */
+      color: var(--light-text);
     }
 
     .settings-toggle {
-      background: var(--panel-bg);
+      background: linear-gradient(145deg, var(--glass-bg-start), var(--glass-bg-end));
       color: var(--light-text);
       border: 1px solid var(--panel-border);
-      width: 45px;
-      height: 45px;
+      width: 55px; /* Larger button */
+      height: 55px;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all var(--transition-speed) ease;
+      transition: all var(--transition-speed) cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: var(--panel-shadow-light);
+      flex-shrink: 0;
     }
 
-    .settings-toggle:hover {
-      background-color: var(--primary-color);
-      transform: scale(1.1) rotate(20deg);
-      border-color: transparent;
+    .settings-toggle:hover, .settings-toggle:focus {
+      background: linear-gradient(145deg, var(--primary-color) 20%, var(--primary-hover) 80%); /* Primary gradient on hover */
+      transform: scale(1.15) rotate(45deg); /* More dramatic transform */
+      border-color: var(--panel-border-light);
+      box-shadow: 0 0 20px var(--glow-color), var(--panel-shadow-deep); /* Intense glow */
     }
 
     .settings-toggle svg {
-      width: 24px;
-      height: 24px;
+      width: 28px; /* Larger icon */
+      height: 28px;
     }
 
+    /* Main Content */
     main {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px;
+      padding: 30px;
+      max-width: 1300px; /* Slightly wider main */
     }
 
     .search-container {
       text-align: center;
-      padding: 20px;
+      padding: 40px; /* More padding */
       width: 100%;
-      max-width: 650px;
+      max-width: 800px; /* Wider search container */
+      margin-bottom: 50px; /* More space */
+      position: relative;
+      overflow: hidden; /* For pseudo-element glow */
+      
+      /* Subtle border glow */
+      border: none; /* Remove default glass-panel border */
+      background: linear-gradient(145deg, var(--glass-bg-start), var(--glass-bg-end));
+    }
+    .search-container::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 2px solid transparent;
+        border-radius: var(--border-radius-md);
+        padding: 2px; /* How far the pseudo-element sits inside */
+        background: linear-gradient(145deg, var(--panel-border-light), var(--panel-border)) border-box;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+                mask-composite: exclude;
+        transition: all var(--transition-speed) ease;
+        pointer-events: none; /* Don't block interactions */
     }
 
     .search-container:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
+      transform: translateY(-10px); /* More pronounced lift */
+      box-shadow: var(--panel-shadow-deep);
+    }
+    .search-container:hover::before {
+        background: linear-gradient(145deg, var(--primary-color) 0%, var(--accent-color) 100%) border-box;
+        box-shadow: 0 0 30px var(--glow-color); /* Add glow */
     }
 
     .search-container h1 {
-      margin-bottom: 25px;
-      font-size: 3.5rem;
+      margin-bottom: 40px;
+      font-size: 4.5rem; /* Larger and bolder */
       font-weight: 700;
       color: white;
+      text-shadow: 0 0 15px rgba(255, 87, 34, 0.8), 0 0 5px rgba(255, 255, 255, 0.4); /* Dual shadow for depth and glow */
+      letter-spacing: -1px;
     }
 
     .search-row {
       display: flex;
-      gap: 10px;
+      gap: 20px;
     }
 
     .chat-input {
       flex: 1;
-      padding: 15px 25px;
-      font-size: 1rem;
-      border: 1px solid transparent;
-      border-radius: 50px;
+      padding: 18px 30px; /* More padding */
+      font-size: 1.2rem; /* Larger font */
+      border: 1px solid var(--panel-border); /* Subtle border */
+      border-radius: var(--border-radius-lg);
       background-color: var(--input-bg);
       color: var(--light-text);
-      transition: all var(--transition-speed) ease;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+      transition: all var(--transition-speed) cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.4); /* Deeper inset shadow */
+      caret-color: var(--accent-color); /* Accent caret */
+      font-weight: 300;
+    }
+
+    .chat-input::placeholder {
+        color: rgba(224, 224, 224, 0.5);
     }
 
     .chat-input:focus {
       outline: none;
       border-color: var(--accent-color);
-      box-shadow: 0 0 0 4px rgba(255, 60, 0, 0.596);
+      box-shadow: 0 0 0 5px var(--focus-glow-color), inset 0 3px 8px rgba(0, 0, 0, 0.5);
+      background-color: rgba(0, 0, 0, 0.4); /* Darken slightly on focus */
     }
 
     #splash {
-      margin-top: 20px;
-      font-size: 0.9em;
-      color: rgba(255, 255, 255, 0.7);
+      margin-top: 35px;
+      font-size: 1.1em;
+      color: rgba(224, 224, 224, 0.8);
       cursor: pointer;
-      transition: color var(--transition-speed) ease;
+      transition: color var(--transition-speed) ease, text-shadow var(--transition-speed) ease;
+      font-weight: 300;
     }
 
     #splash:hover {
       color: var(--accent-color);
+      text-shadow: 0 0 10px var(--accent-color);
     }
 
     .action-button {
-      padding: 0 15px;
-      height: 52px;
-      font-size: 1rem;
+      padding: 0 25px;
+      height: 60px; /* Taller button to match input */
+      font-size: 1.15rem;
       border: none;
-      border-radius: 50px;
-      background-color: var(--primary-color);
+      border-radius: var(--border-radius-lg);
+      background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
       color: var(--light-text);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all var(--transition-speed) ease;
+      transition: all var(--transition-speed) cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: var(--panel-shadow-light);
     }
 
-    .action-button:hover {
-      background-color: var(--primary-hover);
-      transform: scale(1.05);
+    .action-button:hover, .action-button:focus {
+      background: linear-gradient(45deg, var(--primary-hover), var(--primary-color)); /* Reverse gradient on hover */
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 0 25px var(--glow-color), var(--panel-shadow-deep);
     }
 
     .action-button svg {
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
     }
 
+    /* Bookmarks */
     #bookmarksContainer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-      margin-top: 30px;
-      max-width: 800px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Slightly wider minmax */
+      gap: 25px;
+      margin-top: 50px;
+      max-width: 1100px;
       width: 100%;
+      padding: 0 15px;
     }
 
     .bookmark {
-      padding: 12px 18px;
+      padding: 18px 25px; /* More padding */
       color: var(--light-text);
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 15px;
       position: relative;
+      font-size: 1.1em;
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      font-weight: 400;
+      line-height: 1.3; /* Better readability */
+      text-align: left;
     }
 
     .bookmark:hover {
-      transform: translateY(-5px);
-      background-color: var(--primary-color);
-      border-color: transparent;
+      transform: translateY(-8px) scale(1.02);
+      background: linear-gradient(145deg, var(--primary-color) 10%, var(--primary-hover) 90%);
+      border-color: var(--panel-border-light);
+      box-shadow: 0 0 20px var(--glow-color), var(--panel-shadow-deep);
     }
     
-    /* ADDED FOR FAVICON */
     .bookmark-favicon {
-        width: 16px;
-        height: 16px;
+        width: 24px; /* Larger favicon */
+        height: 24px;
         flex-shrink: 0;
+        object-fit: contain;
+        border-radius: 4px; /* More rounded favicons */
+        transition: transform var(--transition-speed) ease;
+    }
+    .bookmark:hover .bookmark-favicon {
+        transform: scale(1.1); /* Animate favicon on bookmark hover */
     }
 
     .bookmark .delete-bookmark {
@@ -223,18 +310,19 @@
       color: #fff;
       border: none;
       border-radius: 50%;
-      width: 24px;
-      height: 24px;
+      width: 30px; /* Larger delete button */
+      height: 30px;
       position: absolute;
-      top: -8px;
-      right: -8px;
+      top: -12px;
+      right: -12px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
       transform: scale(0.5);
-      transition: all var(--transition-speed) ease;
+      transition: all var(--transition-speed) ease-out;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     }
 
     .bookmark:hover .delete-bookmark {
@@ -244,146 +332,178 @@
 
     .delete-bookmark:hover {
       background-color: var(--danger-hover);
-      transform: scale(1.1);
+      transform: scale(1.2);
+      box-shadow: 0 0 15px var(--danger-color);
     }
 
     .delete-bookmark svg {
-      width: 14px;
-      height: 14px;
+      width: 18px; /* Larger delete icon */
+      height: 18px;
     }
 
+    /* Settings Panel */
     .settings-panel {
       width: 90%;
-      max-width: 380px;
+      max-width: 450px; /* Wider settings panel */
       position: fixed;
-      top: 80px;
-      right: 20px;
+      top: 100px;
+      right: 30px;
       z-index: 1000;
-      animation: fadeInDown 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      animation: fadeInDown var(--transition-speed) cubic-bezier(0.2, 0.8, 0.2, 1);
       overflow: hidden;
+      box-shadow: var(--panel-shadow-deep); /* Deeper shadow for modal feel */
     }
 
     @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-20px); }
+      from { opacity: 0; transform: translateY(-50px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .setting-header {
-      background-color: rgba(0, 0, 0, 0.2);
-      padding: 15px;
+      background-color: rgba(0, 0, 0, 0.4); /* Darker header */
+      padding: 20px;
       cursor: grab;
       user-select: none;
       text-align: center;
-    }
-
-    .setting-header:active {
-      cursor: grabbing;
+      border-top-left-radius: var(--border-radius-md);
+      border-top-right-radius: var(--border-radius-md);
+      border-bottom: 1px solid var(--panel-border);
     }
 
     .setting-header h2 {
       margin: 0;
       color: var(--light-text);
-      font-size: 1.5em;
-      font-weight: 500;
+      font-size: 1.7em;
+      font-weight: 600;
+      text-shadow: var(--panel-shadow-light);
     }
 
     .settings-content {
-      padding: 25px;
+      padding: 35px; /* More padding */
     }
 
     .setting-group {
-      margin-bottom: 25px;
+      margin-bottom: 35px;
     }
 
     .setting-group label {
       display: block;
-      margin-bottom: 10px;
-      font-size: 1.1em;
+      margin-bottom: 15px;
+      font-size: 1.2em;
       font-weight: 500;
       color: var(--light-text);
     }
 
     .setting-group input[type="text"],
     .setting-group input[type="url"],
-    .setting-group select,
-    .setting-group button {
+    .setting-group select {
       width: 100%;
-      padding: 12px;
-      font-size: 1em;
+      padding: 15px;
+      font-size: 1.05em;
       background-color: var(--input-bg);
       border: 1px solid var(--panel-border);
-      border-radius: 8px;
+      border-radius: var(--border-radius-sm);
       color: var(--light-text);
       transition: all var(--transition-speed) ease;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e0e0e0'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 20px;
+      caret-color: var(--accent-color);
+      font-weight: 300;
     }
 
     .setting-group button {
-      background-color: var(--primary-color);
+      width: 100%;
+      padding: 15px;
+      font-size: 1.1em;
+      background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
       cursor: pointer;
       font-weight: 500;
+      border: none;
+      border-radius: var(--border-radius-sm);
+      color: var(--light-text);
+      transition: all var(--transition-speed) ease;
+      box-shadow: var(--panel-shadow-light);
     }
 
-    .setting-group button:hover {
-        background-color: var(--primary-hover);
-        transform: scale(1.02);
+    .setting-group button:hover, .setting-group button:focus {
+        background: linear-gradient(45deg, var(--primary-hover), var(--primary-color));
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px var(--glow-color), 0 8px 25px rgba(0, 0, 0, 0.4);
     }
 
     .setting-group input[type="text"]:focus,
     .setting-group input[type="url"]:focus,
     .setting-group select:focus {
       outline: none;
-      border-color: var(--primary-color);
-      box-shadow: 0 0 0 3px rgba(106, 90, 249, 0.4);
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 4px var(--focus-glow-color), inset 0 2px 5px rgba(0, 0, 0, 0.3);
+      background-color: rgba(0, 0, 0, 0.4);
     }
 
     .setting-group .input-row {
       display: flex;
-      gap: 10px;
+      gap: 12px;
     }
 
     .location-status {
-        font-size: 0.8em;
-        color: rgba(255, 255, 255, 0.7);
-        margin-top: 10px;
+        font-size: 0.9em;
+        color: rgba(224, 224, 224, 0.7);
+        margin-top: 18px;
         text-align: center;
+        min-height: 1.3em;
     }
 
     .settings-content hr {
       border: none;
       height: 1px;
       background-color: var(--panel-border);
-      margin: 25px 0;
+      margin: 35px 0;
     }
 
+    /* Footer */
     .page-footer {
       position: absolute;
-      bottom: 15px;
+      bottom: 25px;
       text-align: center;
-      font-size: 0.8em;
-      color: rgba(255, 255, 255, 0.6);
-      padding: 0 10px;
+      font-size: 0.9em;
+      color: rgba(224, 224, 224, 0.6);
+      padding: 0 20px;
     }
 
+    /* Modal */
     .modal-overlay {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.8); /* Darker, more prominent overlay */
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 2000;
-      backdrop-filter: blur(5px);
-      animation: fadeIn 0.3s ease;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 0.3s ease forwards;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .modal-overlay.visible {
+        opacity: 1;
+        visibility: visible;
     }
 
     .modal-content {
-      padding: 30px;
+      padding: 40px; /* More padding */
       width: 90%;
-      max-width: 400px;
-      animation: slideIn 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      max-width: 480px; /* Wider modal */
+      animation: slideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      opacity: 0;
+      transform: translateY(-60px) scale(0.85); /* Start further up and smaller */
+      box-shadow: var(--panel-shadow-deep); /* Stronger shadow */
     }
 
     @keyframes fadeIn {
@@ -392,96 +512,188 @@
     }
 
     @keyframes slideIn {
-      from { transform: translateY(-30px) scale(0.95); opacity: 0; }
+      from { transform: translateY(-60px) scale(0.85); opacity: 0; }
       to { transform: translateY(0) scale(1); opacity: 1; }
     }
 
     .modal-content h2 {
-      margin-bottom: 20px;
+      margin-bottom: 30px;
       text-align: center;
+      font-size: 2em;
+      font-weight: 600;
+      color: var(--primary-color); /* Highlight modal heading */
+      text-shadow: 0 0 10px rgba(255, 87, 34, 0.6);
     }
 
     .modal-content label {
       display: block;
-      margin: 15px 0 5px;
+      margin: 20px 0 10px;
+      font-size: 1.1em;
+      font-weight: 400;
     }
 
     .modal-content input {
       width: 100%;
-      padding: 12px;
-      font-size: 1em;
+      padding: 15px;
+      font-size: 1.05em;
       background-color: var(--input-bg);
       border: 1px solid var(--panel-border);
-      border-radius: 8px;
+      border-radius: var(--border-radius-sm);
       color: var(--light-text);
+      transition: all var(--transition-speed) ease;
+      caret-color: var(--accent-color);
+      font-weight: 300;
+    }
+    .modal-content input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px var(--focus-glow-color), inset 0 1px 4px rgba(0, 0, 0, 0.3);
     }
 
     .modal-actions {
-      margin-top: 25px;
+      margin-top: 35px;
       display: flex;
       justify-content: flex-end;
-      gap: 10px;
+      gap: 15px;
     }
 
     .modal-actions button {
-      padding: 10px 20px;
-      border-radius: 8px;
+      padding: 13px 25px;
+      border-radius: var(--border-radius-sm);
       border: none;
       cursor: pointer;
-      font-size: 1em;
+      font-size: 1.05em;
       transition: all var(--transition-speed) ease;
+      box-shadow: var(--panel-shadow-light);
     }
 
     .modal-actions button[type="submit"] {
-      background-color: var(--primary-color);
+      background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
       color: var(--light-text);
+      font-weight: 500;
     }
 
     .modal-actions button[type="submit"]:hover {
-      background-color: var(--primary-hover);
+      background: linear-gradient(45deg, var(--primary-hover), var(--primary-color));
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 20px var(--glow-color), 0 8px 25px rgba(0, 0, 0, 0.4);
     }
 
     .modal-actions .cancel-btn {
-      background-color: var(--input-bg);
+      background-color: rgba(255, 255, 255, 0.15);
       color: var(--light-text);
     }
 
     .modal-actions .cancel-btn:hover {
-      background-color: rgba(255, 255, 255, 0.1);
+      background-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: var(--panel-shadow-deep);
     }
 
+    /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 40px;
       left: 50%;
       transform: translateX(-50%);
-      background-color: var(--primary-color);
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); /* Gradient for toast */
       color: var(--light-text);
-      padding: 12px 25px;
-      border-radius: 50px;
+      padding: 16px 30px;
+      border-radius: var(--border-radius-lg);
       z-index: 3000;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: opacity 0.5s ease-out, visibility 0.5s ease-out, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      font-size: 1.1em;
+      font-weight: 400;
+      letter-spacing: 0.5px;
     }
 
     .toast.show {
       opacity: 1;
       visibility: visible;
-      transform: translate(-50%, -20px);
+      transform: translate(-50%, -15px);
     }
 
     /* Mobile Responsiveness */
     @media (max-width: 768px) {
+      .page-header {
+          flex-direction: column;
+          align-items: center;
+          gap: 15px;
+          top: 15px;
+          left: 15px;
+          right: 15px;
+      }
+      .weather-time {
+          order: 2;
+          width: 100%;
+          text-align: center;
+          padding: 12px 20px;
+          font-size: 0.9em;
+      }
+      .settings-toggle {
+          order: 1;
+          margin-left: auto;
+          width: 48px;
+          height: 48px;
+      }
+      .settings-toggle svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .search-container {
+        padding: 30px;
+        margin-bottom: 40px;
+      }
       .search-container h1 {
-        font-size: 2.8rem;
+        font-size: 3rem;
+        margin-bottom: 30px;
+      }
+      .search-row {
+        flex-direction: column;
+        gap: 15px;
       }
       .chat-input {
-        padding: 12px 20px;
+        padding: 15px 25px;
+        height: 55px;
+        font-size: 1.05rem;
       }
       .action-button {
-        height: 48px;
+        height: 55px;
+        width: 100%;
+        padding: 0 20px;
+        font-size: 1.05rem;
+      }
+      #splash {
+          margin-top: 25px;
+          font-size: 0.95em;
+      }
+      #bookmarksContainer {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0;
+      }
+      .bookmark {
+          padding: 15px 20px;
+          gap: 12px;
+          font-size: 1em;
+      }
+      .bookmark-favicon {
+        width: 20px;
+        height: 20px;
+      }
+      .delete-bookmark {
+          width: 28px;
+          height: 28px;
+          top: -10px;
+          right: -10px;
+      }
+      .delete-bookmark svg {
+          width: 16px;
+          height: 16px;
       }
       .settings-panel {
         top: 15px;
@@ -490,18 +702,59 @@
         width: auto;
         max-width: none;
       }
+      .settings-content {
+          padding: 25px;
+      }
+      .setting-group {
+          margin-bottom: 25px;
+      }
+      .modal-content {
+          padding: 30px;
+      }
+      .modal-content h2 {
+        font-size: 1.6em;
+        margin-bottom: 25px;
+      }
+      .modal-actions {
+          gap: 10px;
+      }
+      .toast {
+          bottom: 25px;
+          padding: 14px 25px;
+          font-size: 1em;
+      }
+    }
+
+    @media (max-width: 480px) {
+        .search-container h1 {
+            font-size: 2.5rem;
+        }
+        .page-footer {
+            font-size: 0.8em;
+        }
+    }
+
+    /* Accessibility visually hidden class */
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
     }
   </style>
 </head>
 <body>
-  <div class="background-gradient"></div>
-
   <header class="page-header">
     <div id="weatherTime" class="weather-time glass-panel">
-      <div id="currentTime"></div>
-      <div id="currentWeather">Loading weather...</div>
+      <div id="currentTime" aria-live="polite"></div>
+      <div id="currentWeather" aria-live="polite">Loading weather...</div>
     </div>
-    <button class="settings-toggle" id="settingsBtn" title="Settings" aria-label="Open Settings">
+    <button class="settings-toggle" id="settingsBtn" title="Settings" aria-label="Open Settings" type="button">
       <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
     </button>
   </header>
@@ -509,57 +762,61 @@
   <main>
     <div class="search-container glass-panel">
       <h1>UBX</h1>
-      <form id="searchForm" class="search-row">
-        <input type="text" name="q" class="chat-input" placeholder="Search or enter URL..." id="searchInput" autocomplete="off" aria-label="Search">
+      <form id="searchForm" class="search-row" role="search">
+        <label for="searchInput" class="sr-only">Search or enter URL</label>
+        <input type="text" name="q" class="chat-input" placeholder="Search or enter URL..." id="searchInput" autocomplete="off" aria-label="Search or enter URL">
         <button id="addBookmarkBtn" type="button" class="action-button" title="Add Bookmark" aria-label="Add Bookmark">
           <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M17 3H7c-1.103 0-2 .897-2 2v16l7-4.666L19 21V5c0-1.103-.897-2-2-2zm0 15-5-3.334L7 18V5h10v13z"/></svg>
         </button>
       </form>
-      <p id="splash"></p>
+      <p id="splash" role="status" aria-live="polite"></p>
     </div>
-    <div id="bookmarksContainer"></div>
+    <section id="bookmarksContainer" aria-labelledby="bookmarksHeading">
+        <h2 id="bookmarksHeading" class="sr-only">Your Bookmarks</h2>
+    </section>
   </main>
   
-  <aside class="settings-panel glass-panel" id="settingsPanel" style="display: none;">
+  <aside class="settings-panel glass-panel" id="settingsPanel" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
     <div class="setting-header" id="dragHandle">
-      <h2>Settings</h2>
+      <h2 id="settingsHeading">Settings</h2>
     </div>
     <div class="settings-content">
       <div class="setting-group">
         <label for="searchEngine">Search Engine</label>
-        <select id="searchEngine">
+        <select id="searchEngine" aria-describedby="searchEngineHelp">
           <option value="https://duckduckgo.com/">DuckDuckGo</option>
           <option value="https://search.brave.com/search">Brave</option>
           <option value="https://www.google.com/search">Google</option>
           <option value="https://nortonsafe.search.ask.com/web">Norton Safe Search</option>
           <option value="https://www.bing.com/search">Bing</option>
         </select>
+        <p id="searchEngineHelp" class="sr-only">Select your preferred search engine.</p>
       </div>
       
       <div class="setting-group">
         <label for="customSearchEngine">Add Custom Search Engine</label>
         <div class="input-row">
-          <input type="text" id="customSearchEngine" placeholder="https://domain.com/search?q=" style="flex: 1;">
-          <button id="addCustomEngineBtn">Add</button>
+          <input type="text" id="customSearchEngine" placeholder="https://domain.com/search?q=" style="flex: 1;" aria-label="Custom search engine URL">
+          <button id="addCustomEngineBtn" type="button">Add</button>
         </div>
       </div>
-      <hr>
+      <hr aria-hidden="true">
       <div class="setting-group">
         <label>Weather Location</label>
-        <button id="getWeatherLocationBtn" style="width: 100%;">Use My Current Location</button>
-        <p class="location-status" id="locationStatus"></p>
+        <button id="getWeatherLocationBtn" type="button" style="width: 100%;">Use My Current Location</button>
+        <p class="location-status" id="locationStatus" aria-live="polite"></p>
       </div>
     </div>
   </aside>
 
-  <div id="bookmarkModal" class="modal-overlay" style="display: none;">
+  <div id="bookmarkModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bookmarkModalHeading">
     <div class="modal-content glass-panel">
       <form id="bookmarkForm">
-        <h2>Add Bookmark</h2>
+        <h2 id="bookmarkModalHeading">Add Bookmark</h2>
         <label for="bookmarkName">Name</label>
-        <input type="text" id="bookmarkName" required autocomplete="off">
+        <input type="text" id="bookmarkName" required autocomplete="off" aria-required="true">
         <label for="bookmarkUrl">URL</label>
-        <input type="url" id="bookmarkUrl" required autocomplete="off" placeholder="https://example.com">
+        <input type="url" id="bookmarkUrl" required autocomplete="off" placeholder="https://example.com" aria-required="true">
         <div class="modal-actions">
           <button type="button" class="cancel-btn">Cancel</button>
           <button type="submit">Save</button>
@@ -568,138 +825,154 @@
     </div>
   </div>
 
-  <div id="toast"></div>
+  <div id="toast" role="alert" aria-live="assertive"></div>
 
   <footer class="page-footer">
     <p>&copy; 2026 UBX</p>
   </footer>
 
-  <script>
+  <script type="module">
     document.addEventListener('DOMContentLoaded', () => {
-        // Initialize Core Components
+        initApp();
+    });
+
+    const DOM = {
+        currentTime: document.getElementById('currentTime'),
+        currentWeather: document.getElementById('currentWeather'),
+        settingsBtn: document.getElementById('settingsBtn'),
+        settingsPanel: document.getElementById('settingsPanel'),
+        searchForm: document.getElementById('searchForm'),
+        searchInput: document.getElementById('searchInput'),
+        splash: document.getElementById('splash'),
+        searchEngineSelect: document.getElementById('searchEngine'),
+        customSearchEngineInput: document.getElementById('customSearchEngine'),
+        addCustomEngineBtn: document.getElementById('addCustomEngineBtn'),
+        getWeatherLocationBtn: document.getElementById('getWeatherLocationBtn'),
+        locationStatus: document.getElementById('locationStatus'),
+        addBookmarkBtn: document.getElementById('addBookmarkBtn'),
+        bookmarkModal: document.getElementById('bookmarkModal'),
+        bookmarkForm: document.getElementById('bookmarkForm'),
+        bookmarkNameInput: document.getElementById('bookmarkName'),
+        bookmarkUrlInput: document.getElementById('bookmarkUrl'),
+        bookmarksContainer: document.getElementById('bookmarksContainer'),
+        toast: document.getElementById('toast'),
+        dragHandle: document.getElementById('dragHandle'),
+    };
+
+    const SETTINGS_KEY = 'SurfSettings';
+    const BOOKMARKS_KEY = 'SurfBookmarks';
+    const SPLASH_MESSAGES = ["Welcome to UBX v7!", "tiny.cc/ubx", "Try out Xmedia!"];
+    const DEFAULT_LAT = 41.2034; // La Vista, NE
+    const DEFAULT_LON = -96.1835;
+
+    // --- Core Application Initialization ---
+    function initApp() {
         loadSettings();
         updateTime();
-        setInterval(updateTime, 1000); // Update time every second
+        setInterval(updateTime, 1000);
         fetchWeather();
         renderBookmarks();
         initSplashText();
         initDraggablePanel();
-        
-        // Setup Event Listeners
         setupEventListeners();
+        registerServiceWorker(); // Call SW registration
+    }
 
-        // Register Service Worker (optional)
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/service-worker.js')
-                    .then(registration => console.log('ServiceWorker registered:', registration))
-                    .catch(error => console.log('ServiceWorker registration failed:', error));
-            });
-        }
-    });
-
+    // --- Event Listeners Setup ---
     function setupEventListeners() {
-        const searchForm = document.getElementById('searchForm');
-        const settingsBtn = document.getElementById('settingsBtn');
-        const searchEngineSelect = document.getElementById('searchEngine');
-        const addCustomEngineBtn = document.getElementById('addCustomEngineBtn');
-        const getWeatherLocationBtn = document.getElementById('getWeatherLocationBtn');
-        const addBookmarkBtn = document.getElementById('addBookmarkBtn');
-        const bookmarkModal = document.getElementById('bookmarkModal');
-        const bookmarkForm = document.getElementById('bookmarkForm');
-        
-        searchForm.addEventListener('submit', handleSearch);
-        settingsBtn.addEventListener('click', toggleSettings);
-        searchEngineSelect.addEventListener('change', updateSearchEngine);
-        addCustomEngineBtn.addEventListener('click', addCustomSearchEngine);
-        getWeatherLocationBtn.addEventListener('click', getWeatherByGeolocation);
+        DOM.searchForm.addEventListener('submit', handleSearch);
+        DOM.settingsBtn.addEventListener('click', toggleSettingsPanel);
+        DOM.searchEngineSelect.addEventListener('change', updateSearchEngine);
+        DOM.addCustomEngineBtn.addEventListener('click', addCustomSearchEngine);
+        DOM.getWeatherLocationBtn.addEventListener('click', getWeatherByGeolocation);
 
-        // Bookmark Modal Listeners
-        addBookmarkBtn.addEventListener('click', () => showBookmarkModal());
-        bookmarkModal.addEventListener('click', (e) => {
-            if (e.target === bookmarkModal) {
+        DOM.addBookmarkBtn.addEventListener('click', () => showBookmarkModal());
+        DOM.bookmarkModal.addEventListener('click', (e) => {
+            if (e.target === DOM.bookmarkModal) hideBookmarkModal();
+        });
+        DOM.bookmarkForm.querySelector('.cancel-btn').addEventListener('click', hideBookmarkModal);
+        DOM.bookmarkForm.addEventListener('submit', handleBookmarkSubmit);
+
+        // Close settings panel on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && DOM.settingsPanel.style.display === 'block') {
+                toggleSettingsPanel();
+            }
+            if (e.key === 'Escape' && DOM.bookmarkModal.classList.contains('visible')) {
                 hideBookmarkModal();
             }
         });
-        bookmarkModal.querySelector('.cancel-btn').addEventListener('click', hideBookmarkModal);
-        bookmarkForm.addEventListener('submit', handleBookmarkSubmit);
     }
-
 
     // --- UI & UX Functions ---
 
     function showToast(message) {
-        const toast = document.getElementById('toast');
-        toast.textContent = message;
-        toast.classList.add('show');
+        DOM.toast.textContent = message;
+        DOM.toast.classList.add('show');
         setTimeout(() => {
-            toast.classList.remove('show');
+            DOM.toast.classList.remove('show');
         }, 3000);
     }
 
+    let splashIntervalId;
     function initSplashText() {
-        const splashTexts = ["Welcome to UBX v7!",];
-        const splashElement = document.getElementById('splash');
         let currentIndex = 0;
-        let intervalId;
-
-        const updateSplashText = () => {
-            currentIndex = (currentIndex + 1) % splashTexts.length;
-            splashElement.textContent = splashTexts[currentIndex];
+        const updateSplash = () => {
+            DOM.splash.textContent = SPLASH_MESSAGES[currentIndex];
+            currentIndex = (currentIndex + 1) % SPLASH_MESSAGES.length;
         };
-        
-        splashElement.textContent = splashTexts[currentIndex];
-        intervalId = setInterval(updateSplashText, 3000);
+        updateSplash(); // Set initial text immediately
+        splashIntervalId = setInterval(updateSplash, 3000);
 
-        splashElement.addEventListener('click', () => {
-            clearInterval(intervalId);
-            updateSplashText();
-            intervalId = setInterval(updateSplashText, 3000);
+        DOM.splash.addEventListener('click', () => {
+            clearInterval(splashIntervalId);
+            updateSplash();
+            splashIntervalId = setInterval(updateSplash, 3000);
         });
     }
 
-    function toggleSettings() {
-        const panel = document.getElementById("settingsPanel");
-        const isVisible = panel.style.display === "block";
-        panel.style.display = isVisible ? "none" : "block";
+    function toggleSettingsPanel() {
+        const isVisible = DOM.settingsPanel.style.display === "block";
+        DOM.settingsPanel.style.display = isVisible ? "none" : "block";
+        DOM.settingsBtn.setAttribute('aria-expanded', !isVisible);
     }
-
 
     // --- Search Functionality ---
 
     function handleSearch(event) {
         event.preventDefault();
-        const input = document.getElementById('searchInput');
-        const query = input.value.trim();
+        const query = DOM.searchInput.value.trim();
         if (!query) return;
 
-        if (isUrl(query)) {
+        if (isValidUrl(query)) {
             let url = query;
             if (!url.startsWith('http://') && !url.startsWith('https://')) {
                 url = `https://${url}`;
             }
             window.location.href = url;
         } else {
-            const form = document.getElementById('searchForm');
-            const searchURL = new URL(form.action);
+            const searchEngine = DOM.searchEngineSelect.value;
+            const searchURL = new URL(searchEngine);
             searchURL.searchParams.set('q', query);
             window.location.href = searchURL.toString();
         }
     }
 
-    function isUrl(string) {
-        const urlPattern = /^(https?:\/\/)?((([a-z\d]([a-z\d-]*[a-z\d])*)\.)+[a-z]{2,}|((\d{1,3}\.){3}\d{1,3}))(:\d+)?(\/[-a-z\d%_.~+]*)*(\?[;&a-z\d%_.~+=-]*)?(#[-a-z\d_]*)?$/i;
-        return urlPattern.test(string);
+    function isValidUrl(string) {
+        try {
+            new URL(string.startsWith('http') ? string : `https://${string}`);
+            return true;
+        } catch (e) {
+            return false;
+        }
     }
-
 
     // --- Settings Management ---
 
     function saveSettings() {
-        const searchEngineSelect = document.getElementById("searchEngine");
         const settings = {
-            searchEngine: searchEngineSelect.value,
-            searchEngineOptions: Array.from(searchEngineSelect.options).map(opt => ({
+            searchEngine: DOM.searchEngineSelect.value,
+            searchEngineOptions: Array.from(DOM.searchEngineSelect.options).map(opt => ({
                 value: opt.value,
                 text: opt.text
             })),
@@ -708,99 +981,85 @@
                 longitude: localStorage.getItem('weatherLon')
             }
         };
-        localStorage.setItem('SurfSettings', JSON.stringify(settings));
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     }
 
     function loadSettings() {
-        const settingsJson = localStorage.getItem('SurfSettings');
-        const searchEngineSelect = document.getElementById("searchEngine");
-
+        const settingsJson = localStorage.getItem(SETTINGS_KEY);
         if (settingsJson) {
             const settings = JSON.parse(settingsJson);
-            const defaultOptions = Array.from(searchEngineSelect.options).map(opt => opt.value);
+            const defaultOptions = Array.from(DOM.searchEngineSelect.options).map(opt => opt.value);
 
-            if (settings.searchEngineOptions) {
-                settings.searchEngineOptions.forEach(option => {
-                    if (!defaultOptions.includes(option.value)) {
-                        searchEngineSelect.add(new Option(option.text, option.value));
-                    }
-                });
-            }
+            settings.searchEngineOptions?.forEach(option => {
+                if (!defaultOptions.includes(option.value)) {
+                    DOM.searchEngineSelect.add(new Option(option.text, option.value));
+                }
+            });
 
             if (settings.searchEngine) {
-                searchEngineSelect.value = settings.searchEngine;
+                DOM.searchEngineSelect.value = settings.searchEngine;
             }
 
             if (settings.weatherLocation) {
-                localStorage.setItem('weatherLat', settings.weatherLocation.latitude || '');
-                localStorage.setItem('weatherLon', settings.weatherLocation.longitude || '');
+                localStorage.setItem('weatherLat', settings.weatherLocation.latitude || DEFAULT_LAT);
+                localStorage.setItem('weatherLon', settings.weatherLocation.longitude || DEFAULT_LON);
             }
         }
-        
-        document.getElementById("searchForm").action = searchEngineSelect.value;
+        DOM.searchForm.action = DOM.searchEngineSelect.value;
     }
 
     function updateSearchEngine() {
-        const engineUrl = document.getElementById("searchEngine").value;
-        document.getElementById("searchForm").action = engineUrl;
+        DOM.searchForm.action = DOM.searchEngineSelect.value;
         saveSettings();
     }
 
     function addCustomSearchEngine() {
-        const input = document.getElementById("customSearchEngine");
-        const url = input.value.trim();
+        const url = DOM.customSearchEngineInput.value.trim();
         if (!url) {
             showToast("Please enter a URL.");
             return;
         }
         if (!url.includes('?q=')) {
-            showToast("URL must contain `?q=` for the query.");
+            showToast("URL must contain `?q=` for the query parameter.");
             return;
         }
 
-        const select = document.getElementById("searchEngine");
         let displayName = url;
         try {
             displayName = new URL(url).hostname.replace('www.', '');
-        } catch (e) { /* Use full URL as fallback */ }
+        } catch (e) { /* Fallback to full URL if invalid */ }
 
         const newOption = new Option(displayName, url);
-        select.add(newOption);
-        select.value = url;
-        input.value = "";
+        DOM.searchEngineSelect.add(newOption);
+        DOM.searchEngineSelect.value = url;
+        DOM.customSearchEngineInput.value = "";
         updateSearchEngine();
         showToast("Custom engine added!");
     }
 
-
     // --- Bookmarks Management ---
 
-    const saveBookmarks = (bookmarks) => localStorage.setItem('SurfBookmarks', JSON.stringify(bookmarks));
-    const loadBookmarks = () => JSON.parse(localStorage.getItem('SurfBookmarks') || '[]');
+    const saveBookmarks = (bookmarks) => localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks));
+    const loadBookmarks = () => JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
 
     function showBookmarkModal() {
-        const urlInput = document.getElementById('bookmarkUrl');
-        const nameInput = document.getElementById('bookmarkName');
-        const searchInputVal = document.getElementById('searchInput').value.trim();
-
-        urlInput.value = isUrl(searchInputVal) ? (searchInputVal.startsWith('http') ? searchInputVal : `https://${searchInputVal}`) : '';
-        nameInput.value = '';
-        document.getElementById('bookmarkModal').style.display = 'flex';
-        nameInput.focus();
+        const searchInputVal = DOM.searchInput.value.trim();
+        DOM.bookmarkUrlInput.value = isValidUrl(searchInputVal) ? (searchInputVal.startsWith('http') ? searchInputVal : `https://${searchInputVal}`) : '';
+        DOM.bookmarkNameInput.value = '';
+        DOM.bookmarkModal.classList.add('visible');
+        DOM.bookmarkNameInput.focus();
     }
 
     function hideBookmarkModal() {
-        document.getElementById('bookmarkModal').style.display = 'none';
+        DOM.bookmarkModal.classList.remove('visible');
     }
 
     function handleBookmarkSubmit(e) {
         e.preventDefault();
-        const urlInput = document.getElementById('bookmarkUrl');
-        const nameInput = document.getElementById('bookmarkName');
-        let url = urlInput.value.trim();
-        const name = nameInput.value.trim();
+        let url = DOM.bookmarkUrlInput.value.trim();
+        const name = DOM.bookmarkNameInput.value.trim();
 
-        if (!isUrl(url) || !name) {
+        if (!isValidUrl(url) || !name) {
             showToast('Please enter a valid name and URL.');
             return;
         }
@@ -814,57 +1073,52 @@
         saveBookmarks(bookmarks);
         renderBookmarks();
         hideBookmarkModal();
-        document.getElementById('searchInput').value = '';
+        DOM.searchInput.value = '';
         showToast("Bookmark added!");
     }
 
-    // MODIFIED FUNCTION
     function renderBookmarks() {
-        const container = document.getElementById('bookmarksContainer');
         const bookmarks = loadBookmarks();
-        container.innerHTML = '';
+        DOM.bookmarksContainer.innerHTML = '';
+
+        if (bookmarks.length === 0) {
+            DOM.bookmarksContainer.innerHTML = '<p style="text-align: center; color: rgba(224,224,224,0.7); margin-top: 20px; padding: 20px; font-weight: 300;">No bookmarks yet. Add some from the search bar!</p>';
+            return;
+        }
 
         bookmarks.forEach((bookmark, index) => {
             const bookmarkEl = document.createElement('a');
             bookmarkEl.href = bookmark.url;
             bookmarkEl.className = 'bookmark glass-panel';
-            bookmarkEl.target = "_self";
+            bookmarkEl.target = "_blank";
+            bookmarkEl.rel = "noopener noreferrer";
 
-            // Create and add the favicon
             const favicon = document.createElement('img');
             try {
-                // Use URL.origin to safely get the base domain (e.g., https://google.com)
-                const url = new URL(bookmark.url);
-                favicon.src = `${url.origin}/favicon.ico`;
+                const urlObj = new URL(bookmark.url);
+                favicon.src = `https://www.google.com/s2/favicons?domain=${urlObj.hostname}&sz=32`; // Request larger favicon
             } catch (e) {
-                // Hide the icon if the bookmark URL is somehow invalid
-                favicon.style.display = 'none';
+                favicon.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRo dD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyczQuNDggMTAgMTAgMTAgMTAtNC40OCAxMC0xMFMxNy41MiAyIDEyIDJ6bTAgMThjLTQuNDEgMC04LTMuNTktOC04czMuNTktOCA4LTggOCAzLjU5IDggOC0zLjU5IDgtOCg4em0tMi41LTguNUgxMnY1aC0xdjRoLTExLjV2MWgtMS41di0xaDEuNXYtM2gxdi0ydjFoMXYyLjVoMXY0aC0xdjRoLTF2NWgtMnYzaC0xdi0yaDEuNXYxLjVoLTF2MXYxLjVoLTF2MnYxLjV2MWgtMXY0aC0xdjRoLTF2NXoiLz4=';
             }
-            favicon.alt = ''; // Alt text is empty as the link text describes it
+            favicon.alt = '';
             favicon.className = 'bookmark-favicon';
 
-            // Provide a generic fallback icon if the site's favicon fails to load
-            favicon.onerror = function() {
-                this.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0wIDE4Yy00LjQxIDAtOC0zLjU5LTgtOHMzLjU5LTggOC04IDggMy41OSA4IDgtMy41OSA4LTggOHptLTIuNS04LjVIMTJ2NWgtMXYtNGgtMS41di0xaDEuNXYtM2gxdi0yaDF2MmgxLjV2MWgtMS41djNoLTF6Ii8+PC9zdmc+';
-            };
-
-            // Create a span for the text
             const nameSpan = document.createElement('span');
             nameSpan.textContent = bookmark.name;
 
-            // Append the new elements
             bookmarkEl.appendChild(favicon);
             bookmarkEl.appendChild(nameSpan);
 
             const deleteBtn = document.createElement('button');
             deleteBtn.className = 'delete-bookmark';
-            deleteBtn.title = 'Delete Bookmark';
+            deleteBtn.title = `Delete ${bookmark.name}`;
+            deleteBtn.setAttribute('aria-label', `Delete bookmark ${bookmark.name}`);
             deleteBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm4.207 12.793-1.414 1.414L12 13.414l-2.793 2.793-1.414-1.414L10.586 12 7.793 9.207l1.414-1.414L12 10.586l2.793-2.793 1.414 1.414L13.414 12l2.793 2.793z"/></svg>`;
             
             deleteBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                if (confirm('Are you sure you want to delete this bookmark?')) {
+                if (confirm(`Are you sure you want to delete "${bookmark.name}"?`)) {
                     const updatedBookmarks = loadBookmarks();
                     updatedBookmarks.splice(index, 1);
                     saveBookmarks(updatedBookmarks);
@@ -874,47 +1128,52 @@
             });
 
             bookmarkEl.appendChild(deleteBtn);
-            container.appendChild(bookmarkEl);
+            DOM.bookmarksContainer.appendChild(bookmarkEl);
         });
     }
-
 
     // --- Time & Weather ---
 
     function updateTime() {
-        const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        document.getElementById('currentTime').innerText = `Time: ${timeString}`;
+        const now = new Date();
+        const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hourCycle: 'h12' });
+        DOM.currentTime.innerText = `Time: ${timeString}`;
     }
 
     async function fetchWeather() {
-        let lat = localStorage.getItem('weatherLat') || 41.2034; // Default to La Vista, NE
-        let lon = localStorage.getItem('weatherLon') || -96.1835;
+        const lat = localStorage.getItem('weatherLat') || DEFAULT_LAT;
+        const lon = localStorage.getItem('weatherLon') || DEFAULT_LON;
         
-        const weatherElement = document.getElementById('currentWeather');
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+        const weatherApiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&temperature_unit=fahrenheit&forecast_days=1`;
 
         try {
-            const response = await fetch(url);
-            if (!response.ok) throw new Error('Weather data not available.');
+            DOM.currentWeather.innerText = 'Loading weather...';
+            const response = await fetch(weatherApiUrl);
+            if (!response.ok) {
+                if (response.status === 400) {
+                    throw new Error('Invalid weather coordinates or API request.');
+                }
+                throw new Error(`Weather API error: ${response.statusText}`);
+            }
             const data = await response.json();
             const { temperature, weathercode } = data.current_weather;
-            const tempF = (temperature * 9 / 5) + 32;
             const weatherText = getWeatherDescription(weathercode);
-            weatherElement.innerText = `${weatherText}, ${temperature.toFixed(0)}°C / ${tempF.toFixed(0)}°F`;
+            DOM.currentWeather.innerText = `${weatherText}, ${temperature.toFixed(0)}°F`;
         } catch (error) {
             console.error('Error fetching weather:', error);
-            weatherElement.innerText = 'Weather unavailable';
+            DOM.currentWeather.innerText = 'Weather unavailable';
+            showToast('Could not fetch weather.');
         }
     }
 
     function getWeatherByGeolocation() {
-        const statusEl = document.getElementById('locationStatus');
+        DOM.locationStatus.textContent = "Requesting location...";
         if (!navigator.geolocation) {
-            statusEl.textContent = "Geolocation is not supported by your browser.";
+            DOM.locationStatus.textContent = "Geolocation is not supported by your browser.";
+            showToast("Geolocation not supported.");
             return;
         }
         
-        statusEl.textContent = "Requesting location...";
         navigator.geolocation.getCurrentPosition(
             (position) => {
                 const { latitude, longitude } = position.coords;
@@ -922,45 +1181,65 @@
                 localStorage.setItem('weatherLon', longitude);
                 saveSettings();
                 fetchWeather();
-                statusEl.textContent = `Location updated!`;
+                DOM.locationStatus.textContent = `Location updated!`;
                 showToast("Weather location updated!");
             },
-            () => {
-                statusEl.textContent = "Unable to retrieve your location.";
-                showToast("Could not get location. Check browser permissions.");
+            (error) => {
+                console.error("Geolocation error:", error);
+                let message = "Unable to retrieve your location.";
+                if (error.code === error.PERMISSION_DENIED) {
+                    message = "Location access denied. Please allow it in browser settings.";
+                } else if (error.code === error.POSITION_UNAVAILABLE) {
+                    message = "Location information unavailable.";
+                } else if (error.code === error.TIMEOUT) {
+                    message = "The request to get user location timed out.";
+                }
+                DOM.locationStatus.textContent = message;
+                showToast(message);
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 60000
             }
         );
     }
 
     function getWeatherDescription(code) {
         const codes = {
-            0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Fog',
-            48: 'Rime fog', 51: 'Light drizzle', 53: 'Mod. drizzle', 55: 'Dense drizzle',
-            61: 'Slight rain', 63: 'Mod. rain', 65: 'Heavy rain', 71: 'Slight snow',
-            73: 'Mod. snow', 75: 'Heavy snow', 80: 'Rain showers', 81: 'Rain showers',
-            82: 'Violent showers', 85: 'Snow showers', 86: 'Snow showers', 95: 'Thunderstorm',
-            96: 'Thunderstorm', 99: 'Thunderstorm'
+            0: 'Clear sky',
+            1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
+            45: 'Fog', 48: 'Depositing rime fog',
+            51: 'Light drizzle', 53: 'Moderate drizzle', 55: 'Dense drizzle',
+            56: 'Light freezing drizzle', 57: 'Dense freezing drizzle',
+            61: 'Slight rain', 63: 'Moderate rain', 65: 'Heavy rain',
+            66: 'Light freezing rain', 67: 'Heavy freezing rain',
+            71: 'Slight snow fall', 73: 'Moderate snow fall', 75: 'Heavy snow fall',
+            77: 'Snow grains',
+            80: 'Slight rain showers', 81: 'Moderate rain showers', 82: 'Violent rain showers',
+            85: 'Slight snow showers', 86: 'Heavy snow showers',
+            95: 'Thunderstorm',
+            96: 'Thunderstorm with slight hail', 99: 'Thunderstorm with heavy hail'
         };
-        return codes[code] || 'Unknown';
+        return codes[code] || 'Unknown weather';
     }
-
 
     // --- Draggable Panel ---
 
     function initDraggablePanel() {
-        const panel = document.getElementById("settingsPanel");
-        const dragHandle = document.getElementById("dragHandle");
         let offsetX, offsetY, isDragging = false;
 
         const onDragStart = (e) => {
             isDragging = true;
-            const rect = panel.getBoundingClientRect();
+            const rect = DOM.settingsPanel.getBoundingClientRect();
             const clientX = e.clientX || e.touches[0].clientX;
             const clientY = e.clientY || e.touches[0].clientY;
             offsetX = clientX - rect.left;
             offsetY = clientY - rect.top;
-            dragHandle.style.cursor = "grabbing";
+            DOM.dragHandle.style.cursor = "grabbing";
             document.body.style.userSelect = 'none';
+            DOM.settingsPanel.style.transition = 'none';
+            DOM.settingsPanel.style.position = 'fixed';
         };
 
         const onDragMove = (e) => {
@@ -968,23 +1247,40 @@
             e.preventDefault();
             const clientX = e.clientX || e.touches[0].clientX;
             const clientY = e.clientY || e.touches[0].clientY;
-            panel.style.left = `${clientX - offsetX}px`;
-            panel.style.top = `${clientY - offsetY}px`;
+            
+            let newLeft = clientX - offsetX;
+            let newTop = clientY - offsetY;
+
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            const panelWidth = DOM.settingsPanel.offsetWidth;
+            const panelHeight = DOM.settingsPanel.offsetHeight;
+
+            newLeft = Math.max(0, Math.min(newLeft, viewportWidth - panelWidth));
+            newTop = Math.max(0, Math.min(newTop, viewportHeight - panelHeight));
+
+            DOM.settingsPanel.style.left = `${newLeft}px`;
+            DOM.settingsPanel.style.top = `${newTop}px`;
+            DOM.settingsPanel.style.right = 'auto';
+            DOM.settingsPanel.style.bottom = 'auto';
         };
 
         const onDragEnd = () => {
             isDragging = false;
-            dragHandle.style.cursor = "grab";
+            DOM.dragHandle.style.cursor = "grab";
             document.body.style.userSelect = '';
+            DOM.settingsPanel.style.transition = '';
         };
 
-        dragHandle.addEventListener("mousedown", onDragStart);
+        DOM.dragHandle.addEventListener("mousedown", onDragStart);
         document.addEventListener("mousemove", onDragMove);
         document.addEventListener("mouseup", onDragEnd);
-        dragHandle.addEventListener("touchstart", onDragStart, { passive: false });
+        DOM.dragHandle.addEventListener("touchstart", onDragStart, { passive: false });
         document.addEventListener("touchmove", onDragMove, { passive: false });
         document.addEventListener("touchend", onDragEnd);
     }
+
+  
   </script>
 </body>
 </html>
