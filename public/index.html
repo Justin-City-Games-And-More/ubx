@@ -15,13 +15,22 @@
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
     <script src="https://cdn.jsdelivr.net/gh/Parcoil/cloak@main/src/index.min.js"></script>
+    <script src="/check.js"></script>
+    <script src="/error.js"></script>
+
+
 
     <!-- External CSS -->
     <!-- Font Awesome 6.5.2 is good, no change -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.12.0/cdn/themes/dark.css"
     />
     <style>
       /**
@@ -1090,7 +1099,7 @@
       (function () {
         const LOCAL_STORAGE_KEY = 'ubxUpdateModalNextShowTime';
         const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
-        const UPDATE_URL = 'https://gstatic-classroom.b-cdn.net'; // The new URL to open
+        const UPDATE_URL = 'https://link.servehttp.com/'; // The new URL to open
     
         const theme = { // This theme object is used by the modal, keep it.
           "--bg-color": "#0d1117",

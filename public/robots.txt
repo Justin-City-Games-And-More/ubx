@@ -106,4 +106,4 @@ Disallow: /*.sql
 Disallow: /*?*
 
 # Sitemaps for better indexing
-Sitemap: https://gstatic-classroom.b-cdn.net/sitemap.xml
+Sitemap: /sitemap.xml
