@@ -18,8 +18,18 @@
     
     <script src="https://cdn.jsdelivr.net/gh/Parcoil/cloak@main/src/index.min.js"></script>
     <script src="/check.js"></script>
-    <script src="/cloak.js"></script>
-
+    <script>
+      // Get the current URL
+      const urlParams = new URLSearchParams(window.location.search);
+    
+      // Check if 'nocloak' parameter exists in the URL
+      if (!urlParams.has('nocloak')) {
+        // If 'nocloak' is not present, create and append the script
+        const script = document.createElement('script');
+        script.src = '/cloak.js';
+        document.head.appendChild(script);
+      }
+    </script>
     <script src="/error.js"></script>
 
 
@@ -3096,6 +3106,25 @@
                   >
                     Launch `about:blank` cloak
                   </button>
+                  <a
+                  href="/?nocloak"
+                  target="_blank"
+                  class="theme-btn action-btn"
+                  aria-label="Uncloak UBX in a new tab"
+                  title="Opens UBX without cloaking in a new tab"
+                >
+                  Uncloak UBX
+                </a>
+                <a
+                  href="/pwa/install"
+                  target="_blank"
+                  class="theme-btn action-btn"
+                  aria-label="Install UBX PWA"
+                  title="Installs UBX"
+                >
+                Install PWA
+                </a>
+
                 </div>
               </div>
             </div>
