@@ -7,728 +7,770 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-  
-  <style>   :root {
-    --primary-color: #ff5722;
-    --primary-hover: #e64a19;
-    --accent-color: #ffd700;
-    --light-text: #e0e0e0;
-    --dark-text: #2c2c2c;
-    --danger-color: #ef5350;
-    --danger-hover: #e53935;
-    --glass-bg-start: rgba(30, 30, 45, 0.4);
-    --glass-bg-end: rgba(10, 10, 20, 0.8);
-    --panel-border: rgba(255, 255, 255, 0.15);
-    --panel-border-light: rgba(255, 255, 255, 0.3);
-    --panel-shadow-light: 0 4px 15px rgba(0, 0, 0, 0.3);
-    --panel-shadow-deep: 0 12px 45px rgba(0, 0, 0, 0.6);
-    --input-bg: rgba(0, 0, 0, 0.4);
-    --transition-speed: 0.4s;
-    --border-radius-sm: 12px;
-    --border-radius-md: 24px;
-    --border-radius-lg: 60px;
-    --bg-gradient-1: #1a1a2e;
-    --bg-gradient-2: #16213e;
-    --bg-gradient-3: #0f3460;
-    --glow-color: var(--primary-color);
-    --focus-glow-color: rgba(255, 87, 34, 0.6)
-}
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box
-}
+  <style>
+    :root {
+      --primary-color: #ff5722;
+      --primary-hover: #e64a19;
+      --accent-color: #ffd700;
+      --light-text: #e0e0e0;
+      --dark-text: #2c2c2c;
+      --danger-color: #ef5350;
+      --danger-hover: #e53935;
+      --glass-bg-start: rgba(30, 30, 45, 0.4);
+      --glass-bg-end: rgba(10, 10, 20, 0.8);
+      --panel-border: rgba(255, 255, 255, 0.15);
+      --panel-border-light: rgba(255, 255, 255, 0.3);
+      --panel-shadow-light: 0 4px 15px rgba(0, 0, 0, 0.3);
+      --panel-shadow-deep: 0 12px 45px rgba(0, 0, 0, 0.6);
+      --input-bg: rgba(0, 0, 0, 0.4);
+      --transition-speed: 0.4s;
+      --border-radius-sm: 12px;
+      --border-radius-md: 24px;
+      --border-radius-lg: 60px;
+      --bg-gradient-1: #1a1a2e;
+      --bg-gradient-2: #16213e;
+      --bg-gradient-3: #0f3460;
+      --glow-color: var(--primary-color);
+      --focus-glow-color: rgba(255, 87, 34, 0.6);
+      --glass-bg-start: rgba(30, 30, 45, 0.2); /* Lighter for top-left glow */
+      --glass-bg-end: rgba(10, 10, 20, 0.6);   /* Darker for bottom-right depth */
+      --panel-border: rgba(255, 255, 255, 0.15); /* Subtle white border */
+      --panel-border-light: rgba(255, 255, 255, 0.25); /* Lighter border for hover */
+      --panel-shadow-light: 0 4px 15px rgba(0, 0, 0, 0.2);
+      --panel-shadow-deep: 0 10px 40px rgba(0, 0, 0, 0.5);
+      
+      --input-bg: rgba(0, 0, 0, 0.3);
+      --transition-speed: 0.4s;
+      --border-radius-sm: 10px;
+      --border-radius-md: 20px;
+      --border-radius-lg: 60px; /* More rounded */
+      
+      /* New for gradients & glow */
+      --bg-gradient-1: #1a1a2e; /* Dark Blue */
+      --bg-gradient-2: #16213e; /* Medium Blue */
+      --bg-gradient-3: #0f3460; /* Darker Blue */
+      --glow-color: var(--primary-color);
+      --focus-glow-color: rgba(255, 87, 34, 0.6); /* Translucent primary */
 
-html {
-    height: 100%
-}
-
-body {
-    font-family: 'Space Grotesk', sans-serif;
-    color: var(--light-text);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    overflow-x: hidden;
-    background-size: 400% 400%;
-    animation: gradientBackgroundShift 20s ease infinite alternate
-}
-
-@keyframes gradientBackgroundShift {
-    0% {
-        background-position: 0% 50%
     }
 
-    50% {
-        background-position: 100% 50%
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    100% {
-        background-position: 0% 50%
+    html {
+      height: 100%;
     }
-}
 
-.glass-panel {
-    background: linear-gradient(145deg, var(--glass-bg-start), var(--glass-bg-end));
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border: 1px solid var(--panel-border);
-    border-radius: var(--border-radius-md);
-    box-shadow: var(--panel-shadow-light);
-    transition: all var(--transition-speed) cubic-bezier(.2, .8, .2, 1)
-}
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--light-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-size: 400% 400%;
+      animation: gradientBackgroundShift 20s ease infinite alternate;
+    }
+
+    @keyframes gradientBackgroundShift {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Keyframe animations for modal and settings panel */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; visibility: visible; }
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-50px) scale(0.9); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    .glass-panel {
+      background: linear-gradient(145deg, var(--glass-bg-start), var(--glass-bg-end)); /* Internal gradient */
+      backdrop-filter: blur(20px); /* Increased blur */
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--border-radius-md);
+      box-shadow: var(--panel-shadow-light);
+      transition: all var(--transition-speed) cubic-bezier(0.2, 0.8, 0.2, 1); /* Bouncy transition */
+    }
 
-.page-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 25px;
-    z-index: 100;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
 
-.weather-time {
-    padding: 10px 15px;
-    font-size: 0.9em;
-    font-weight: 300;
-    color: var(--light-text);
-    border-radius: var(--border-radius-sm);
-    background: var(--input-bg);
-    border: 1px solid var(--panel-border)
-}
 
-.settings-toggle {
-    background: linear-gradient(145deg, var(--glass-bg-start), var(--glass-bg-end));
-    color: var(--light-text);
-    border: 1px solid var(--panel-border-light);
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all var(--transition-speed) cubic-bezier(.2, .8, .2, 1);
-    box-shadow: var(--panel-shadow-light);
-    flex-shrink: 0
-}
-
-.settings-toggle:hover,
-.settings-toggle:focus {
-    background: linear-gradient(145deg, var(--primary-color) 20%, var(--primary-hover) 80%);
-    transform: scale(1.1) rotate(45deg);
-    border-color: var(--accent-color);
-    box-shadow: 0 0 15px var(--glow-color)
-}
-
-.settings-toggle svg {
-    width: 24px;
-    height: 24px
-}
-
-main {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 100px 20px 30px;
-    max-width: 1300px
-}
-
-.search-container {
-    text-align: center;
-    padding: 40px 30px;
-    width: 100%;
-    max-width: 850px;
-    margin-bottom: 50px;
-    position: relative;
-    overflow: hidden;
-    border: none;
-    background: linear-gradient(145deg, var(--glass-bg-start), var(--glass-bg-end));
-    border-radius: var(--border-radius-md)
-}
-
-.search-container:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--panel-shadow-deep)
-}
-
-.search-container h1 {
-    margin-bottom: 30px;
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: #fff;
-    text-shadow: 0 0 10px var(--primary-color), 0 0 3px rgb(255 255 255 / .4);
-    letter-spacing: -1px
-}
-
-.search-row {
-    display: flex;
-    gap: 15px;
-    align-items: center
-}
-
-.chat-input {
-    flex: 1;
-    padding: 15px 25px;
-    font-size: 1.1rem;
-    border: 1px solid var(--panel-border);
-    border-radius: var(--border-radius-lg);
-    background-color: var(--input-bg);
-    color: var(--light-text);
-    transition: all var(--transition-speed) cubic-bezier(.2, .8, .2, 1);
-    box-shadow: inset 0 2px 6px rgb(0 0 0 / .5);
-    caret-color: var(--accent-color);
-    font-weight: 300
-}
-
-.chat-input::placeholder {
-    color: rgb(224 224 224 / .6)
-}
-
-.chat-input:focus {
-    outline: none;
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 4px var(--focus-glow-color), inset 0 2px 6px rgb(0 0 0 / .6);
-    background-color: rgb(0 0 0 / .5)
-}
-
-#splash {
-    margin-top: 20px;
-    font-size: 1em;
-    color: rgb(224 224 224 / .8);
-    cursor: pointer;
-    transition: color var(--transition-speed) ease, text-shadow var(--transition-speed) ease;
-    font-weight: 300;
-    min-height: 1.2em
-}
-
-#splash:hover {
-    color: var(--accent-color);
-    text-shadow: 0 0 8px var(--accent-color)
-}
-
-.action-button {
-    padding: 0 20px;
-    height: 50px;
-    font-size: 1.05rem;
-    border: none;
-    border-radius: var(--border-radius-lg);
-    background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
-    color: var(--light-text);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all var(--transition-speed) cubic-bezier(.2, .8, .2, 1);
-    box-shadow: var(--panel-shadow-light);
-    flex-shrink: 0
-}
-
-.action-button:hover,
-.action-button:focus {
-    background: linear-gradient(45deg, var(--primary-hover), var(--primary-color));
-    transform: scale(1.05);
-    box-shadow: 0 0 20px var(--glow-color), var(--panel-shadow-deep)
-}
-
-.action-button svg {
-    width: 24px;
-    height: 24px
-}
-
-#bookmarksContainer {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    margin-top: 30px;
-    max-width: 1100px;
-    width: 100%;
-    padding: 0
-}
-
-.bookmark {
-    padding: 15px 20px;
-    color: var(--light-text);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    position: relative;
-    font-size: 1.05em;
-    border-radius: var(--border-radius-md);
-    overflow: hidden;
-    font-weight: 400;
-    line-height: 1.4;
-    text-align: left
-}
-
-.bookmark:hover {
-    transform: translateY(-5px) scale(1.01);
-    background: linear-gradient(145deg, var(--primary-color) 15%, var(--primary-hover) 85%);
-    border-color: var(--panel-border-light);
-    box-shadow: 0 0 15px var(--glow-color), var(--panel-shadow-deep)
-}
-
-.bookmark-favicon {
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-    object-fit: contain;
-    border-radius: 3px;
-    transition: transform var(--transition-speed) ease
-}
-
-.bookmark:hover .bookmark-favicon {
-    transform: scale(1.05)
-}
-
-.bookmark .delete-bookmark {
-    background-color: var(--danger-color);
-    color: #fff;
-    border: none;
-    border-radius: 50%;
-    width: 28px;
-    height: 28px;
-    position: absolute;
-    top: -8px;
-    right: -8px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transform: scale(.6);
-    transition: all var(--transition-speed) ease-out;
-    box-shadow: 0 2px 8px rgb(0 0 0 / .5)
-}
-
-.bookmark:hover .delete-bookmark {
-    opacity: 1;
-    transform: scale(1)
-}
-
-.delete-bookmark:hover {
-    background-color: var(--danger-hover);
-    transform: scale(1.15);
-    box-shadow: 0 0 12px var(--danger-color)
-}
-
-.delete-bookmark svg {
-    width: 16px;
-    height: 16px
-}
-
-.settings-panel {
-    width: 90%;
-    max-width: 400px;
-    position: fixed;
-    top: 80px;
-    right: 20px;
-    z-index: 1000;
-    animation: fadeInDown var(--transition-speed) cubic-bezier(.2, .8, .2, 1);
-    overflow: hidden;
-    box-shadow: var(--panel-shadow-deep)
-}
-
-.settings-panel.mobile-full-screen {
-    top: 0;
-    right: 0;
-    left: 0;
-    bottom: 0;
-    max-width: none;
-    width: 100%;
-    border-radius: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start
-}
-
-.settings-panel.mobile-full-screen .settings-content {
-    overflow-y: auto;
-    flex-grow: 1;
-    padding-bottom: 100px
-}
-
-.settings-panel.mobile-full-screen .glass-panel {
-    border-radius: 0
-}
-
-.settings-panel.mobile-full-screen .setting-header {
-    position: sticky;
-    top: 0;
-    z-index: 10
-}
-
-.setting-header {
-    background-color: rgb(0 0 0 / .6);
-    padding: 18px 20px;
-    cursor: grab;
-    user-select: none;
-    text-align: center;
-    border-top-left-radius: var(--border-radius-md);
-    border-top-right-radius: var(--border-radius-md);
-    border-bottom: 1px solid var(--panel-border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative
-}
-
-.setting-header h2 {
-    margin: 0;
-    color: var(--light-text);
-    font-size: 1.6em;
-    font-weight: 600;
-    text-shadow: 0 0 5px var(--primary-color);
-    flex-grow: 1;
-    text-align: center
-}
-
-.close-settings-btn {
-    position: absolute;
-    right: 15px;
-    background: none;
-    border: none;
-    color: var(--light-text);
-    cursor: pointer;
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.3s ease, transform 0.3s ease
-}
-
-.close-settings-btn:hover {
-    color: var(--danger-color);
-    transform: rotate(90deg)
-}
-
-.close-settings-btn svg {
-    width: 24px;
-    height: 24px
-}
-
-.settings-content {
-    padding: 30px
-}
-
-.setting-group {
-    margin-bottom: 30px
-}
-
-.setting-group label {
-    display: block;
-    margin-bottom: 12px;
-    font-size: 1.1em;
-    font-weight: 500;
-    color: var(--light-text)
-}
-
-.setting-group input[type="text"],
-.setting-group input[type="url"],
-.setting-group select {
-    width: 100%;
-    padding: 12px 18px;
-    font-size: 1em;
-    background-color: var(--input-bg);
-    border: 1px solid var(--panel-border-light);
-    border-radius: var(--border-radius-sm);
-    color: var(--light-text);
-    transition: all var(--transition-speed) ease;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffd700'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 15px center;
-    background-size: 18px;
-    caret-color: var(--accent-color);
-    font-weight: 300
-}
-
-.setting-group button {
-    width: 100%;
-    padding: 13px;
-    font-size: 1em;
-    background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
-    cursor: pointer;
-    font-weight: 500;
-    border: none;
-    border-radius: var(--border-radius-sm);
-    color: var(--light-text);
-    transition: all var(--transition-speed) ease;
-    box-shadow: var(--panel-shadow-light)
-}
-
-.setting-group button:hover,
-.setting-group button:focus {
-    background: linear-gradient(45deg, var(--primary-hover), var(--primary-color));
-    transform: translateY(-1px);
-    box-shadow: 0 0 15px var(--glow-color)
-}
-
-.setting-group input[type="text"]:focus,
-.setting-group input[type="url"]:focus,
-.setting-group select:focus {
-    outline: none;
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 3px var(--focus-glow-color), inset 0 1px 4px rgb(0 0 0 / .4);
-    background-color: rgb(0 0 0 / .5)
-}
-
-.setting-group .input-row {
-    display: flex;
-    gap: 10px
-}
-
-.location-status {
-    font-size: .85em;
-    color: rgb(224 224 224 / .7);
-    margin-top: 15px;
-    text-align: center;
-    min-height: 1.2em
-}
-
-.settings-content hr {
-    border: none;
-    height: 1px;
-    background-color: var(--panel-border);
-    margin: 30px 0
-}
-
-.page-footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    text-align: center;
-    font-size: .8em;
-    color: rgb(224 224 224 / .5);
-    padding: 10px 20px;
-    backdrop-filter: blur(10px);
-    z-index: 90
-}
-
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgb(0 0 0 / .85);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2000;
-    backdrop-filter: blur(12px);
-    animation: fadeIn 0.3s ease forwards;
-    opacity: 0;
-    visibility: hidden
-}
-
-.modal-overlay.visible {
-    opacity: 1;
-    visibility: visible
-}
-
-.modal-content {
-    padding: 35px;
-    width: 90%;
-    max-width: 450px;
-    animation: slideIn 0.4s cubic-bezier(.2, .8, .2, 1) forwards;
-    opacity: 0;
-    transform: translateY(-50px) scale(.9);
-    box-shadow: var(--panel-shadow-deep)
-}
-
-.modal-content h2 {
-    margin-bottom: 25px;
-    text-align: center;
-    font-size: 1.8em;
-    font-weight: 600;
-    color: var(--primary-color);
-    text-shadow: 0 0 8px rgb(255 87 34 / .6)
-}
-
-.modal-content label {
-    display: block;
-    margin: 15px 0 8px;
-    font-size: 1.05em;
-    font-weight: 400
-}
-
-.modal-content input {
-    width: 100%;
-    padding: 14px;
-    font-size: 1em;
-    background-color: var(--input-bg);
-    border: 1px solid var(--panel-border-light);
-    border-radius: var(--border-radius-sm);
-    color: var(--light-text);
-    transition: all var(--transition-speed) ease;
-    caret-color: var(--accent-color);
-    font-weight: 300
-}
-
-.modal-content input:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px var(--focus-glow-color), inset 0 1px 4px rgb(0 0 0 / .4)
-}
-
-.modal-actions {
-    margin-top: 30px;
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px
-}
-
-.modal-actions button {
-    padding: 12px 20px;
-    border-radius: var(--border-radius-sm);
-    border: none;
-    cursor: pointer;
-    font-size: 1em;
-    transition: all var(--transition-speed) ease;
-    box-shadow: var(--panel-shadow-light)
-}
-
-.modal-actions button[type="submit"] {
-    background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
-    color: var(--light-text);
-    font-weight: 500
-}
-
-.modal-actions button[type="submit"]:hover {
-    background: linear-gradient(45deg, var(--primary-hover), var(--primary-color));
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 0 15px var(--glow-color)
-}
-
-.modal-actions .cancel-btn {
-    background-color: rgb(255 255 255 / .15);
-    color: var(--light-text)
-}
-
-.modal-actions .cancel-btn:hover {
-    background-color: rgb(255 255 255 / .25);
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: var(--panel-shadow-deep)
-}
-
-.toast {
-    position: fixed;
-    bottom: 65px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
-    color: var(--dark-text);
-    padding: 14px 25px;
-    border-radius: var(--border-radius-lg);
-    z-index: 3000;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.4s ease-out, visibility 0.4s ease-out, transform 0.4s cubic-bezier(.2, .8, .2, 1);
-    box-shadow: 0 6px 20px rgb(0 0 0 / .5);
-    font-size: 1em;
-    font-weight: 500;
-    letter-spacing: .5px
-}
-
-.toast.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, -10px)
-}
-
-@media (max-width:768px) {
     .page-header {
-        padding: 10px 15px
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 25px;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .weather-time {
-        font-size: .85em;
-        min-width: auto;
-        flex-shrink: 1
+      padding: 10px 15px;
+      font-size: 0.9em;
+      font-weight: 300;
+      color: var(--light-text);
+      border-radius: var(--border-radius-sm);
+      background: var(--input-bg);
+      border: 1px solid var(--panel-border);
     }
 
     .settings-toggle {
-        width: 40px;
-        height: 40px
+      background: linear-gradient(145deg, var(--glass-bg-start), var(--glass-bg-end));
+      color: var(--light-text);
+      border: 1px solid var(--panel-border-light);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-speed) cubic-bezier(.2, .8, .2, 1);
+      box-shadow: var(--panel-shadow-light);
+      flex-shrink: 0;
+    }
+
+    .settings-toggle:hover,
+    .settings-toggle:focus {
+      background: linear-gradient(145deg, var(--primary-color) 20%, var(--primary-hover) 80%);
+      transform: scale(1.1) rotate(45deg);
+      border-color: var(--accent-color);
+      box-shadow: 0 0 15px var(--glow-color);
     }
 
     .settings-toggle svg {
-        width: 20px;
-        height: 20px
+      width: 24px;
+      height: 24px;
     }
 
     main {
-        padding-top: 80px;
-        padding-left: 15px;
-        padding-right: 15px
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 100px 20px 30px;
+      max-width: 1300px;
     }
 
     .search-container {
-        padding: 30px 20px;
-        margin-bottom: 30px
+      text-align: center;
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 850px;
+      margin-bottom: 50px;
+      position: relative;
+      overflow: hidden;
+      border: none;
+      background: linear-gradient(145deg, var(--glass-bg-start), var(--glass-bg-end));
+      border-radius: var(--border-radius-md);
+    }
+
+    .search-container:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--panel-shadow-deep);
     }
 
     .search-container h1 {
-        font-size: 2.8rem;
-        margin-bottom: 25px
+      margin-bottom: 30px;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 0 10px var(--primary-color), 0 0 3px rgb(255 255 255 / .4);
+      letter-spacing: -1px;
     }
 
     .search-row {
-        gap: 10px
+      display: flex;
+      gap: 15px;
+      align-items: center;
     }
 
     .chat-input {
-        padding: 12px 20px;
-        height: 48px;
-        font-size: 1em
+      flex: 1;
+      padding: 15px 25px;
+      font-size: 1.1rem;
+      border: 1px solid var(--panel-border);
+      border-radius: var(--border-radius-lg);
+      background-color: var(--input-bg);
+      color: var(--light-text);
+      transition: all var(--transition-speed) cubic-bezier(.2, .8, .2, 1);
+      box-shadow: inset 0 2px 6px rgb(0 0 0 / .5);
+      caret-color: var(--accent-color);
+      font-weight: 300;
     }
 
-    .action-button {
-        height: 48px;
-        padding: 0 18px
+    .chat-input::placeholder {
+      color: rgb(224 224 224 / .6);
     }
 
-    .action-button svg {
-        width: 20px;
-        height: 20px
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 4px var(--focus-glow-color), inset 0 2px 6px rgb(0 0 0 / .6);
+      background-color: rgb(0 0 0 / .5);
     }
 
     #splash {
-        margin-top: 15px;
-        font-size: .9em
+      margin-top: 20px;
+      font-size: 1em;
+      color: rgb(224 224 224 / .8);
+      cursor: pointer;
+      transition: color var(--transition-speed) ease, text-shadow var(--transition-speed) ease;
+      font-weight: 300;
+      min-height: 1.2em;
+    }
+
+    #splash:hover {
+      color: var(--accent-color);
+      text-shadow: 0 0 8px var(--accent-color);
+    }
+
+    .action-button {
+      padding: 0 20px;
+      height: 50px;
+      font-size: 1.05rem;
+      border: none;
+      border-radius: var(--border-radius-lg);
+      background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
+      color: var(--light-text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-speed) cubic-bezier(.2, .8, .2, 1);
+      box-shadow: var(--panel-shadow-light);
+      flex-shrink: 0;
+    }
+
+    .action-button:hover,
+    .action-button:focus {
+      background: linear-gradient(45deg, var(--primary-hover), var(--primary-color));
+      transform: scale(1.05);
+      box-shadow: 0 0 20px var(--glow-color), var(--panel-shadow-deep);
+    }
+
+    .action-button svg {
+      width: 24px;
+      height: 24px;
     }
 
     #bookmarksContainer {
-        grid-template-columns: 1fr;
-        gap: 15px
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Further reduced min-width */
+      gap: 10px; /* Reduced gap */
+      margin-top: 30px;
+      max-width: 1100px;
+      width: 100%;
+      padding: 0;
     }
 
     .bookmark {
-        padding: 12px 18px;
-        gap: 10px;
-        font-size: .95em
+      padding: 10px 22px; /* Further reduced padding for smaller size */
+      color: var(--light-text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px; /* Further reduced gap */
+      position: relative;
+      font-size: 0.85em; /* Smaller font size */
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      font-weight: 400;
+      width: 15%;
+      line-height: 1.3; /* Adjusted line height */
+      text-align: left;
+    }
+
+    .bookmark:hover {
+      transform: translateY(-5px) scale(1.01);
+      background: linear-gradient(145deg, var(--primary-color) 15%, var(--primary-hover) 85%);
+      border-color: var(--panel-border-light);
+      box-shadow: 0 0 15px var(--glow-color), var(--panel-shadow-deep);
     }
 
     .bookmark-favicon {
-        width: 18px;
-        height: 18px
+      width: 16px; /* Smaller favicon */
+      height: 16px; /* Smaller favicon */
+      flex-shrink: 0;
+      object-fit: contain;
+      border-radius: 3px;
+      transition: transform var(--transition-speed) ease;
+    }
+
+    .bookmark:hover .bookmark-favicon {
+      transform: scale(1.05);
+    }
+
+    .bookmark .delete-bookmark {
+      background-color: var(--danger-color);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 22px; /* Slightly smaller delete button */
+      height: 22px; /* Slightly smaller delete button */
+      position: absolute;
+      top: 4px; /* Adjusted position to not be cut off */
+      right: 4px; /* Adjusted position to not be cut off */
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(.7); /* Adjusted scale for initial state */
+      transition: all var(--transition-speed) ease-out;
+      box-shadow: 0 2px 8px rgb(0 0 0 / .5);
+      z-index: 1; /* Ensure button is above other content if overlapping */
+    }
+
+    .bookmark:hover .delete-bookmark {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .delete-bookmark:hover {
+      background-color: var(--danger-hover);
+      transform: scale(1.15);
+      box-shadow: 0 0 12px var(--danger-color);
+    }
+
+    .delete-bookmark svg {
+      width: 12px; /* Smaller icon within button */
+      height: 12px; /* Smaller icon within button */
     }
 
     .settings-panel {
+      width: 90%;
+      max-width: 400px;
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      z-index: 1000;
+      animation: fadeInDown var(--transition-speed) cubic-bezier(.2, .8, .2, 1);
+      overflow: hidden;
+      box-shadow: var(--panel-shadow-deep);
+    }
+
+    .settings-panel.mobile-full-screen {
+      top: 0;
+      right: 0;
+      left: 0;
+      bottom: 0;
+      max-width: none;
+      width: 100%;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .settings-panel.mobile-full-screen .settings-content {
+      overflow-y: auto;
+      flex-grow: 1;
+      padding-bottom: 100px;
+    }
+
+    .settings-panel.mobile-full-screen .glass-panel {
+      border-radius: 0;
+    }
+
+    .settings-panel.mobile-full-screen .setting-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .setting-header {
+      background-color: rgb(0 0 0 / .6);
+      padding: 18px 20px;
+      cursor: grab;
+      user-select: none;
+      text-align: center;
+      border-top-left-radius: var(--border-radius-md);
+      border-top-right-radius: var(--border-radius-md);
+      border-bottom: 1px solid var(--panel-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .setting-header h2 {
+      margin: 0;
+      color: var(--light-text);
+      font-size: 1.6em;
+      font-weight: 600;
+      text-shadow: 0 0 5px var(--primary-color);
+      flex-grow: 1;
+      text-align: center;
+    }
+
+    .close-settings-btn {
+      position: absolute;
+      right: 15px;
+      background: none;
+      border: none;
+      color: var(--light-text);
+      cursor: pointer;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .close-settings-btn:hover {
+      color: var(--danger-color);
+      transform: rotate(90deg);
+    }
+
+    .close-settings-btn svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .settings-content {
+      padding: 30px;
+    }
+
+    .setting-group {
+      margin-bottom: 30px;
+    }
+
+    .setting-group label {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 1.1em;
+      font-weight: 500;
+      color: var(--light-text);
+    }
+
+    .setting-group input[type="text"],
+    .setting-group input[type="url"],
+    .setting-group select {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 1em;
+      background-color: var(--input-bg);
+      border: 1px solid var(--panel-border-light);
+      border-radius: var(--border-radius-sm);
+      color: var(--light-text);
+      transition: all var(--transition-speed) ease;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffd700'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 18px;
+      caret-color: var(--accent-color);
+      font-weight: 300;
+    }
+
+    .setting-group button {
+      width: 100%;
+      padding: 13px;
+      font-size: 1em;
+      background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
+      cursor: pointer;
+      font-weight: 500;
+      border: none;
+      border-radius: var(--border-radius-sm);
+      color: var(--light-text);
+      transition: all var(--transition-speed) ease;
+      box-shadow: var(--panel-shadow-light);
+    }
+
+    .setting-group button:hover,
+    .setting-group button:focus {
+      background: linear-gradient(45deg, var(--primary-hover), var(--primary-color));
+      transform: translateY(-1px);
+      box-shadow: 0 0 15px var(--glow-color);
+    }
+
+    .setting-group input[type="text"]:focus,
+    .setting-group input[type="url"]:focus,
+    .setting-group select:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px var(--focus-glow-color), inset 0 1px 4px rgb(0 0 0 / .4);
+      background-color: rgb(0 0 0 / .5);
+    }
+
+    .setting-group .input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .location-status {
+      font-size: .85em;
+      color: rgb(224 224 224 / .7);
+      margin-top: 15px;
+      text-align: center;
+      min-height: 1.2em;
+    }
+
+    .settings-content hr {
+      border: none;
+      height: 1px;
+      background-color: var(--panel-border);
+      margin: 30px 0;
+    }
+
+    .page-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: .8em;
+      color: rgb(224 224 224 / .5);
+      padding: 10px 20px;
+      backdrop-filter: blur(10px);
+      z-index: 90;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgb(0 0 0 / .85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease; /* Added transition for smooth hide/show */
+    }
+
+    .modal-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      padding: 35px;
+      width: 90%;
+      max-width: 450px;
+      animation: slideIn 0.4s cubic-bezier(.2, .8, .2, 1) forwards;
+      opacity: 0; /* Important: initial state for slideIn animation */
+      transform: translateY(-50px) scale(.9); /* Important: initial state for slideIn animation */
+      box-shadow: var(--panel-shadow-deep);
+    }
+
+    .modal-content h2 {
+      margin-bottom: 25px;
+      text-align: center;
+      font-size: 1.8em;
+      font-weight: 600;
+      color: var(--primary-color);
+      text-shadow: 0 0 8px rgb(255 87 34 / .6);
+    }
+
+    .modal-content label {
+      display: block;
+      margin: 15px 0 8px;
+      font-size: 1.05em;
+      font-weight: 400;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 14px;
+      font-size: 1em;
+      background-color: var(--input-bg);
+      border: 1px solid var(--panel-border-light);
+      border-radius: var(--border-radius-sm);
+      color: var(--light-text);
+      transition: all var(--transition-speed) ease;
+      caret-color: var(--accent-color);
+      font-weight: 300;
+    }
+
+    .modal-content input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px var(--focus-glow-color), inset 0 1px 4px rgb(0 0 0 / .4);
+    }
+
+    .modal-actions {
+      margin-top: 30px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .modal-actions button {
+      padding: 12px 20px;
+      border-radius: var(--border-radius-sm);
+      border: none;
+      cursor: pointer;
+      font-size: 1em;
+      transition: all var(--transition-speed) ease;
+      box-shadow: var(--panel-shadow-light);
+    }
+
+    .modal-actions button[type="submit"] {
+      background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
+      color: var(--light-text);
+      font-weight: 500;
+    }
+
+    .modal-actions button[type="submit"]:hover {
+      background: linear-gradient(45deg, var(--primary-hover), var(--primary-color));
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 15px var(--glow-color);
+    }
+
+    .modal-actions .cancel-btn {
+      background-color: rgb(255 255 255 / .15);
+      color: var(--light-text);
+    }
+
+    .modal-actions .cancel-btn:hover {
+      background-color: rgb(255 255 255 / .25);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: var(--panel-shadow-deep);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 65px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+      color: var(--dark-text);
+      padding: 14px 25px;
+      border-radius: var(--border-radius-lg);
+      z-index: 3000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease-out, visibility 0.4s ease-out, transform 0.4s cubic-bezier(.2, .8, .2, 1);
+      box-shadow: 0 6px 20px rgb(0 0 0 / .5);
+      font-size: 1em;
+      font-weight: 500;
+      letter-spacing: .5px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -10px);
+    }
+
+    @media (max-width:768px) {
+      .page-header {
+        padding: 10px 15px;
+      }
+
+      .weather-time {
+        font-size: .85em;
+        min-width: auto;
+        flex-shrink: 1;
+      }
+
+      .settings-toggle {
+        width: 40px;
+        height: 40px;
+      }
+
+      .settings-toggle svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      main {
+        padding-top: 80px;
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+      .search-container {
+        padding: 30px 20px;
+        margin-bottom: 30px;
+      }
+
+      .search-container h1 {
+        font-size: 2.8rem;
+        margin-bottom: 25px;
+      }
+
+      .search-row {
+        gap: 10px;
+      }
+
+      .chat-input {
+        padding: 12px 20px;
+        height: 48px;
+        font-size: 1em;
+      }
+
+      .action-button {
+        height: 48px;
+        padding: 0 18px;
+      }
+
+      .action-button svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      #splash {
+        margin-top: 15px;
+        font-size: .9em;
+      }
+
+      #bookmarksContainer {
+        grid-template-columns: 1fr;
+        gap: 10px; /* Adjusted for mobile as well */
+      }
+
+      .bookmark {
+        padding: 8px 12px; /* Adjusted for mobile as well */
+        gap: 8px; /* Adjusted for mobile as well */
+        font-size: .85em; /* Adjusted for mobile as well */
+      }
+
+      .bookmark-favicon {
+        width: 16px; /* Adjusted for mobile as well */
+        height: 16px; /* Adjusted for mobile as well */
+      }
+
+      .settings-panel {
         top: 0;
         right: 0;
         left: 0;
@@ -737,78 +779,79 @@ main {
         height: 100vh;
         border-radius: 0;
         animation: none;
-        display: none !important
-    }
+        display: none !important;
+      }
 
-    .settings-panel[style*="block"] {
-        display: flex !important
-    }
+      .settings-panel[style*="block"] {
+        display: flex !important;
+      }
 
-    .settings-panel .glass-panel {
-        border-radius: 0
-    }
+      .settings-panel .glass-panel {
+        border-radius: 0;
+      }
 
-    .settings-content {
+      .settings-content {
         padding: 20px;
         flex-grow: 1;
-        overflow-y: auto
-    }
+        overflow-y: auto;
+      }
 
-    .setting-header {
+      .setting-header {
         padding: 15px;
-        border-radius: 0
-    }
+        border-radius: 0;
+      }
 
-    .setting-header h2 {
-        font-size: 1.4em
-    }
+      .setting-header h2 {
+        font-size: 1.4em;
+      }
 
-    .close-settings-btn {
-        right: 10px
-    }
+      .close-settings-btn {
+        right: 10px;
+      }
 
-    .setting-group {
-        margin-bottom: 20px
-    }
+      .setting-group {
+        margin-bottom: 20px;
+      }
 
-    .modal-content {
-        padding: 25px
-    }
+      .modal-content {
+        padding: 25px;
+      }
 
-    .modal-content h2 {
+      .modal-content h2 {
         font-size: 1.5em;
-        margin-bottom: 20px
-    }
+        margin-bottom: 20px;
+      }
 
-    .modal-actions {
-        margin-top: 25px
-    }
+      .modal-actions {
+        margin-top: 25px;
+      }
 
-    .toast {
+      .toast {
         bottom: 55px;
         padding: 12px 20px;
         font-size: .9em;
-        max-width: 80%
+        max-width: 80%;
+      }
     }
-}
 
-@media (max-width:480px) {
-    .search-container h1 {
-        font-size: 2.2rem
+    @media (max-width:480px) {
+      .search-container h1 {
+        font-size: 2.2rem;
+      }
     }
-}
 
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0
-} </style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+  </style>
 </head>
 <body>
   <header class="page-header">
@@ -817,7 +860,7 @@ main {
       <div id="currentWeather" aria-live="polite">Loading weather...</div>
     </div>
     <button class="settings-toggle" id="settingsBtn" title="Settings" aria-label="Open Settings" type="button">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1-65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23-.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1-65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
     </button>
   </header>
 
@@ -837,7 +880,7 @@ main {
         <h2 id="bookmarksHeading" class="sr-only">Your Bookmarks</h2>
     </section>
   </main>
-  
+
   <aside class="settings-panel glass-panel" id="settingsPanel" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
     <div class="setting-header" id="dragHandle">
       <h2 id="settingsHeading">Settings</h2>
@@ -857,7 +900,7 @@ main {
         </select>
         <p id="searchEngineHelp" class="sr-only"></p>
       </div>
-      
+
       <div class="setting-group">
         <label for="customSearchEngine">Add Custom Search Engine</label>
         <div class="input-row">
@@ -897,74 +940,468 @@ main {
   </footer>
 
   <script type="module">
-    function registerServiceWorker() {
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/s.js')
-        .then(registration => {
-          console.log('ServiceWorker registration successful with scope: ', registration.scope);
-        })
-        .catch(err => {
-          console.error('ServiceWorker registration failed: ', err);
+    document.addEventListener('DOMContentLoaded', () => { initApp() });
+    const DOM = {
+      currentTime: document.getElementById('currentTime'),
+      currentWeather: document.getElementById('currentWeather'),
+      settingsBtn: document.getElementById('settingsBtn'),
+      settingsPanel: document.getElementById('settingsPanel'),
+      closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+      searchForm: document.getElementById('searchForm'),
+      searchInput: document.getElementById('searchInput'),
+      splash: document.getElementById('splash'),
+      searchEngineSelect: document.getElementById('searchEngine'),
+      customSearchEngineInput: document.getElementById('customSearchEngine'),
+      addCustomEngineBtn: document.getElementById('addCustomEngineBtn'),
+      getWeatherLocationBtn: document.getElementById('getWeatherLocationBtn'),
+      locationStatus: document.getElementById('locationStatus'),
+      addBookmarkBtn: document.getElementById('addBookmarkBtn'),
+      bookmarkModal: document.getElementById('bookmarkModal'),
+      bookmarkForm: document.getElementById('bookmarkForm'),
+      bookmarkNameInput: document.getElementById('bookmarkName'),
+      bookmarkUrlInput: document.getElementById('bookmarkUrl'),
+      bookmarksContainer: document.getElementById('bookmarksContainer'),
+      toast: document.getElementById('toast'),
+      dragHandle: document.getElementById('dragHandle'),
+    };
+    const SETTINGS_KEY = 'SurfSettings';
+    const BOOKMARKS_KEY = 'SurfBookmarks';
+    const SPLASH_MESSAGES = ["Welcome to UBX v7!", "tiny.cc/ubx", "Try out Xmedia!"];
+    const DEFAULT_LAT = 41.2034;
+    const DEFAULT_LON = -96.1835;
+
+    function initApp() {
+      loadSettings();
+      updateTime();
+      setInterval(updateTime, 1000);
+      fetchWeather();
+      renderBookmarks();
+      initSplashText();
+      initDraggablePanel();
+      setupEventListeners();
+    }
+
+    function setupEventListeners() {
+      DOM.searchForm.addEventListener('submit', handleSearch);
+      DOM.settingsBtn.addEventListener('click', toggleSettingsPanel);
+      DOM.closeSettingsBtn.addEventListener('click', toggleSettingsPanel);
+      DOM.searchEngineSelect.addEventListener('change', updateSearchEngine);
+      DOM.addCustomEngineBtn.addEventListener('click', addCustomSearchEngine);
+      DOM.getWeatherLocationBtn.addEventListener('click', getWeatherByGeolocation);
+      DOM.addBookmarkBtn.addEventListener('click', () => showBookmarkModal());
+      DOM.bookmarkModal.addEventListener('click', (e) => {
+        if (e.target === DOM.bookmarkModal) hideBookmarkModal();
+      });
+      DOM.bookmarkForm.querySelector('.cancel-btn').addEventListener('click', hideBookmarkModal);
+      DOM.bookmarkForm.addEventListener('submit', handleBookmarkSubmit);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && DOM.settingsPanel.style.display === 'block') {
+          toggleSettingsPanel()
+        }
+        if (e.key === 'Escape' && DOM.bookmarkModal.classList.contains('visible')) {
+          hideBookmarkModal()
+        }
+      })
+    }
+
+    function showToast(message) {
+      DOM.toast.textContent = message;
+      DOM.toast.classList.add('show');
+      setTimeout(() => {
+        DOM.toast.classList.remove('show')
+      }, 3000)
+    }
+
+    let splashIntervalId;
+
+    function initSplashText() {
+      let currentIndex = 0;
+      const updateSplash = () => {
+        DOM.splash.textContent = SPLASH_MESSAGES[currentIndex];
+        currentIndex = (currentIndex + 1) % SPLASH_MESSAGES.length
+      };
+      updateSplash();
+      splashIntervalId = setInterval(updateSplash, 3000);
+      DOM.splash.addEventListener('click', () => {
+        clearInterval(splashIntervalId);
+        updateSplash();
+        splashIntervalId = setInterval(updateSplash, 3000)
+      })
+    }
+
+    function toggleSettingsPanel() {
+      const isVisible = DOM.settingsPanel.style.display === "block";
+      DOM.settingsPanel.style.display = isVisible ? "none" : "block";
+      DOM.settingsBtn.setAttribute('aria-expanded', !isVisible);
+      if (!isVisible && window.innerWidth <= 768) {
+        DOM.settingsPanel.classList.add('mobile-full-screen');
+      } else {
+        DOM.settingsPanel.classList.remove('mobile-full-screen');
+      }
+    }
+
+    function handleSearch(event) {
+      event.preventDefault();
+      const query = DOM.searchInput.value.trim();
+      if (!query) return;
+      if (isValidUrl(query)) {
+        let url = query;
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+          url = `https://${url}`
+        }
+        window.location.href = url
+      } else {
+        const searchEngine = DOM.searchEngineSelect.value;
+        const searchURL = new URL(searchEngine);
+        searchURL.searchParams.set('q', query);
+        window.location.href = searchURL.toString()
+      }
+    }
+
+    function isValidUrl(string) {
+      try {
+        new URL(string.startsWith('http') ? string : `https://${string}`);
+        return !0
+      } catch (e) {
+        return !1
+      }
+    }
+
+    function saveSettings() {
+      const settings = {
+        searchEngine: DOM.searchEngineSelect.value,
+        searchEngineOptions: Array.from(DOM.searchEngineSelect.options).map(opt => ({ value: opt.value, text: opt.text })),
+        weatherLocation: { latitude: localStorage.getItem('weatherLat'), longitude: localStorage.getItem('weatherLon') }
+      };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
+    }
+
+    function loadSettings() {
+      const settingsJson = localStorage.getItem(SETTINGS_KEY);
+      if (settingsJson) {
+        const settings = JSON.parse(settingsJson);
+        const defaultOptions = Array.from(DOM.searchEngineSelect.options).map(opt => opt.value);
+        settings.searchEngineOptions?.forEach(option => {
+          if (!defaultOptions.includes(option.value)) {
+            DOM.searchEngineSelect.add(new Option(option.text, option.value))
+          }
         });
-    });
-  }
-}
-   document.addEventListener('DOMContentLoaded',()=>{initApp()});const DOM={currentTime:document.getElementById('currentTime'),currentWeather:document.getElementById('currentWeather'),settingsBtn:document.getElementById('settingsBtn'),settingsPanel:document.getElementById('settingsPanel'),closeSettingsBtn:document.getElementById('closeSettingsBtn'),searchForm:document.getElementById('searchForm'),searchInput:document.getElementById('searchInput'),splash:document.getElementById('splash'),searchEngineSelect:document.getElementById('searchEngine'),customSearchEngineInput:document.getElementById('customSearchEngine'),addCustomEngineBtn:document.getElementById('addCustomEngineBtn'),getWeatherLocationBtn:document.getElementById('getWeatherLocationBtn'),locationStatus:document.getElementById('locationStatus'),addBookmarkBtn:document.getElementById('addBookmarkBtn'),bookmarkModal:document.getElementById('bookmarkModal'),bookmarkForm:document.getElementById('bookmarkForm'),bookmarkNameInput:document.getElementById('bookmarkName'),bookmarkUrlInput:document.getElementById('bookmarkUrl'),bookmarksContainer:document.getElementById('bookmarksContainer'),toast:document.getElementById('toast'),dragHandle:document.getElementById('dragHandle'),};const SETTINGS_KEY='SurfSettings';const BOOKMARKS_KEY='SurfBookmarks';const SPLASH_MESSAGES=["Welcome to UBX v7!","tiny.cc/ubx","Try out Xmedia!"];const DEFAULT_LAT=41.2034;const DEFAULT_LON=-96.1835;function initApp(){loadSettings();updateTime();setInterval(updateTime,1000);fetchWeather();renderBookmarks();initSplashText();initDraggablePanel();setupEventListeners();registerServiceWorker()}
-function setupEventListeners(){DOM.searchForm.addEventListener('submit',handleSearch);DOM.settingsBtn.addEventListener('click',toggleSettingsPanel);DOM.closeSettingsBtn.addEventListener('click',toggleSettingsPanel);DOM.searchEngineSelect.addEventListener('change',updateSearchEngine);DOM.addCustomEngineBtn.addEventListener('click',addCustomSearchEngine);DOM.getWeatherLocationBtn.addEventListener('click',getWeatherByGeolocation);DOM.addBookmarkBtn.addEventListener('click',()=>showBookmarkModal());DOM.bookmarkModal.addEventListener('click',(e)=>{if(e.target===DOM.bookmarkModal)hideBookmarkModal();});DOM.bookmarkForm.querySelector('.cancel-btn').addEventListener('click',hideBookmarkModal);DOM.bookmarkForm.addEventListener('submit',handleBookmarkSubmit);document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&DOM.settingsPanel.style.display==='block'){toggleSettingsPanel()}
-if(e.key==='Escape'&&DOM.bookmarkModal.classList.contains('visible')){hideBookmarkModal()}})}
-function showToast(message){DOM.toast.textContent=message;DOM.toast.classList.add('show');setTimeout(()=>{DOM.toast.classList.remove('show')},3000)}
-let splashIntervalId;function initSplashText(){let currentIndex=0;const updateSplash=()=>{DOM.splash.textContent=SPLASH_MESSAGES[currentIndex];currentIndex=(currentIndex+1)%SPLASH_MESSAGES.length};updateSplash();splashIntervalId=setInterval(updateSplash,3000);DOM.splash.addEventListener('click',()=>{clearInterval(splashIntervalId);updateSplash();splashIntervalId=setInterval(updateSplash,3000)})}
-function toggleSettingsPanel(){const isVisible=DOM.settingsPanel.style.display==="block";DOM.settingsPanel.style.display=isVisible?"none":"block";DOM.settingsBtn.setAttribute('aria-expanded',!isVisible);
-    if (!isVisible && window.innerWidth <= 768) {
-      DOM.settingsPanel.classList.add('mobile-full-screen');
-    } else {
-      DOM.settingsPanel.classList.remove('mobile-full-screen');
+        if (settings.searchEngine) {
+          DOM.searchEngineSelect.value = settings.searchEngine
+        }
+        if (settings.weatherLocation) {
+          localStorage.setItem('weatherLat', settings.weatherLocation.latitude || DEFAULT_LAT);
+          localStorage.setItem('weatherLon', settings.weatherLocation.longitude || DEFAULT_LON)
+        }
+      }
+      DOM.searchForm.action = DOM.searchEngineSelect.value
     }
-}
-function handleSearch(event){event.preventDefault();const query=DOM.searchInput.value.trim();if(!query)return;if(isValidUrl(query)){let url=query;if(!url.startsWith('http://')&&!url.startsWith('https://')){url=`https://${url}`}
-window.location.href=url}else{const searchEngine=DOM.searchEngineSelect.value;const searchURL=new URL(searchEngine);searchURL.searchParams.set('q',query);window.location.href=searchURL.toString()}}
-function isValidUrl(string){try{new URL(string.startsWith('http')?string:`https://${string}`);return!0}catch(e){return!1}}
-function saveSettings(){const settings={searchEngine:DOM.searchEngineSelect.value,searchEngineOptions:Array.from(DOM.searchEngineSelect.options).map(opt=>({value:opt.value,text:opt.text})),weatherLocation:{latitude:localStorage.getItem('weatherLat'),longitude:localStorage.getItem('weatherLon')}};localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings))}
-function loadSettings(){const settingsJson=localStorage.getItem(SETTINGS_KEY);if(settingsJson){const settings=JSON.parse(settingsJson);const defaultOptions=Array.from(DOM.searchEngineSelect.options).map(opt=>opt.value);settings.searchEngineOptions?.forEach(option=>{if(!defaultOptions.includes(option.value)){DOM.searchEngineSelect.add(new Option(option.text,option.value))}});if(settings.searchEngine){DOM.searchEngineSelect.value=settings.searchEngine}
-if(settings.weatherLocation){localStorage.setItem('weatherLat',settings.weatherLocation.latitude||DEFAULT_LAT);localStorage.setItem('weatherLon',settings.weatherLocation.longitude||DEFAULT_LON)}}
-DOM.searchForm.action=DOM.searchEngineSelect.value}
-function updateSearchEngine(){DOM.searchForm.action=DOM.searchEngineSelect.value;saveSettings()}
-function addCustomSearchEngine(){const url=DOM.customSearchEngineInput.value.trim();if(!url){showToast("Please enter a URL.");return}
-if(!url.includes('?q=')){showToast("URL must contain `?q=` for the query parameter.");return}
-let displayName=url;try{displayName=new URL(url).hostname.replace('www.','')}catch(e){}
-const newOption=new Option(displayName,url);DOM.searchEngineSelect.add(newOption);DOM.searchEngineSelect.value=url;DOM.customSearchEngineInput.value="";updateSearchEngine();showToast("")}
-const saveBookmarks=(bookmarks)=>localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(bookmarks));const loadBookmarks=()=>JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]');function showBookmarkModal(){const searchInputVal=DOM.searchInput.value.trim();DOM.bookmarkUrlInput.value=isValidUrl(searchInputVal)?(searchInputVal.startsWith('http')?searchInputVal:`https://${searchInputVal}`):'';DOM.bookmarkNameInput.value='';DOM.bookmarkModal.classList.add('visible');DOM.bookmarkNameInput.focus()}
-function hideBookmarkModal(){DOM.bookmarkModal.classList.remove('visible')}
-function handleBookmarkSubmit(e){e.preventDefault();let url=DOM.bookmarkUrlInput.value.trim();const name=DOM.bookmarkNameInput.value.trim();if(!isValidUrl(url)||!name){showToast('');return}
-if(!url.startsWith('http')){url=`https://${url}`}
-const bookmarks=loadBookmarks();bookmarks.push({name,url});saveBookmarks(bookmarks);renderBookmarks();hideBookmarkModal();DOM.searchInput.value='';showToast("")}
-function renderBookmarks(){const bookmarks=loadBookmarks();DOM.bookmarksContainer.innerHTML='';if(bookmarks.length===0){DOM.bookmarksContainer.innerHTML='<p style="text-align: center; color: rgba(224,224,224,0.7); margin-top: 20px; padding: 20px; font-weight: 300;"></p>';return}
-bookmarks.forEach((bookmark,index)=>{const bookmarkEl=document.createElement('a');bookmarkEl.href=bookmark.url;bookmarkEl.className='bookmark glass-panel';bookmarkEl.target="_blank";bookmarkEl.rel="noopener noreferrer";const favicon=document.createElement('img');try{const urlObj=new URL(bookmark.url);favicon.src=`https://www.google.com/s2/favicons?domain=${urlObj.hostname}&sz=32`}catch(e){favicon.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRo dD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyczQuNDggMTAgMTAgMTAgMTAtNC40OCAxMC0xMFMxNy41MiAyIDEyIDJ6bTAgMThjLTQuNDEgMC04LTMuNTktOC04czMuNTktOCA4LTggOCAzLjU5IDggOC0zLjU5IDgtOCg4em0tMi41LTguNUgxMnY1aC0xdjRoLTExLjV2MWgtMS41di0xaDEuNXYtM2gxdi0ydjFoMXYyLjVoMXY0aC0xdjRoLTF2NWgtMnYzaC0xdi0yaDEuNXYxLjVoLTF2MXYxLjVoLTF2MnYxLjV2MWgtMXY0aC0xdjRoLTF2NXoiLz4='}
-favicon.alt='';favicon.className='bookmark-favicon';const nameSpan=document.createElement('span');nameSpan.textContent=bookmark.name;bookmarkEl.appendChild(favicon);bookmarkEl.appendChild(nameSpan);const deleteBtn=document.createElement('button');deleteBtn.className='delete-bookmark';deleteBtn.title=`Delete ${bookmark.name}`;deleteBtn.setAttribute('aria-label',`Delete bookmark ${bookmark.name}`);deleteBtn.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm4.207 12.793-1.414 1.414L12 13.414l-2.793 2.793-1.414-1.414L10.586 12 7.793 9.207l1.414-1.414L12 10.586l2.793-2.793 1.414 1.414L13.414 12l2.793 2.793z"/></svg>`;deleteBtn.addEventListener('click',(e)=>{e.preventDefault();e.stopPropagation();if(confirm(`Are you sure you want to delete "${bookmark.name}"?`)){const updatedBookmarks=loadBookmarks();updatedBookmarks.splice(index,1);saveBookmarks(updatedBookmarks);renderBookmarks();showToast('Bookmark deleted.')}});bookmarkEl.appendChild(deleteBtn);DOM.bookmarksContainer.appendChild(bookmarkEl)})}
-function updateTime(){const now=new Date();const timeString=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hourCycle:'h12'});DOM.currentTime.innerText=`Time: ${timeString}`}
-async function fetchWeather(){const lat=localStorage.getItem('weatherLat')||DEFAULT_LAT;const lon=localStorage.getItem('weatherLon')||DEFAULT_LON;const weatherApiUrl=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&temperature_unit=fahrenheit&forecast_days=1`;try{DOM.currentWeather.innerText='Loading weather...';const response=await fetch(weatherApiUrl);if(!response.ok){if(response.status===400){throw new Error('Invalid weather coordinates or API request.')}
-throw new Error(`Weather API error: ${response.statusText}`)}
-const data=await response.json();const{temperature,weathercode}=data.current_weather;const weatherText=getWeatherDescription(weathercode);DOM.currentWeather.innerText=`${weatherText}, ${temperature.toFixed(0)}°F`}catch(error){console.error('Error fetching weather:',error);DOM.currentWeather.innerText='Weather unavailable';showToast('')}}
-function getWeatherByGeolocation(){DOM.locationStatus.textContent="Requesting location...";if(!navigator.geolocation){DOM.locationStatus.textContent="Geolocation is not supported by your browser.";showToast("");return}
-navigator.geolocation.getCurrentPosition((position)=>{const{latitude,longitude}=position.coords;localStorage.setItem('weatherLat',latitude);localStorage.setItem('weatherLon',longitude);saveSettings();fetchWeather();DOM.locationStatus.textContent=``;showToast("")},(error)=>{console.error("Geolocation error:",error);let message="Unable to retrieve your location.";if(error.code===error.PERMISSION_DENIED){message="Location access denied. Please allow it in browser settings."}else if(error.code===error.POSITION_UNAVAILABLE){message="Location information unavailable."}else if(error.code===error.TIMEOUT){message="The request to get user location timed out."}
-DOM.locationStatus.textContent=message;showToast(message)},{enableHighAccuracy:!0,timeout:10000,maximumAge:60000})}
-function getWeatherDescription(code){const codes={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Depositing rime fog',51:'Light drizzle',53:'Moderate drizzle',55:'Dense drizzle',56:'Light freezing drizzle',57:'Dense freezing drizzle',61:'Slight rain',63:'Moderate rain',65:'Heavy rain',66:'Light freezing rain',67:'Heavy freezing rain',71:'Slight snow fall',73:'Moderate snow fall',75:'Heavy snow fall',77:'Snow grains',80:'Slight rain showers',81:'Moderate rain showers',82:'Violent rain showers',85:'Slight snow showers',86:'Heavy snow showers',95:'Thunderstorm',96:'Thunderstorm with slight hail',99:'Thunderstorm with heavy hail'};return codes[code]||'Unknown weather'}
-function initDraggablePanel(){let offsetX,offsetY,isDragging=!1;
-    // Only apply drag handle logic on non-mobile screens
-    if (window.innerWidth > 768) {
-        const onDragStart=(e)=>{isDragging=!0;const rect=DOM.settingsPanel.getBoundingClientRect();const clientX=e.clientX||e.touches[0].clientX;const clientY=e.clientY||e.touches[0].clientY;offsetX=clientX-rect.left;offsetY=clientY-rect.top;DOM.dragHandle.style.cursor="grabbing";document.body.style.userSelect='none';DOM.settingsPanel.style.transition='none';DOM.settingsPanel.style.position='fixed'};
-        const onDragMove=(e)=>{if(!isDragging)return;e.preventDefault();const clientX=e.clientX||e.touches[0].clientX;const clientY=e.clientY||e.touches[0].clientY;let newLeft=clientX-offsetX;let newTop=clientY-offsetY;const viewportWidth=window.innerWidth;const viewportHeight=window.innerHeight;const panelWidth=DOM.settingsPanel.offsetWidth;const panelHeight=DOM.settingsPanel.offsetHeight;newLeft=Math.max(0,Math.min(newLeft,viewportWidth-panelWidth));newTop=Math.max(0,Math.min(newTop,viewportHeight-panelHeight));DOM.settingsPanel.style.left=`${newLeft}px`;DOM.settingsPanel.style.top=`${newTop}px`;DOM.settingsPanel.style.right='auto';DOM.settingsPanel.style.bottom='auto'};
-        const onDragEnd=()=>{isDragging=!1;DOM.dragHandle.style.cursor="grab";document.body.style.userSelect='';DOM.settingsPanel.style.transition=''};
-        
-        DOM.dragHandle.addEventListener("mousedown",onDragStart);
-        document.addEventListener("mousemove",onDragMove);
-        document.addEventListener("mouseup",onDragEnd);
-        DOM.dragHandle.addEventListener("touchstart",onDragStart,{passive:!1});
-        document.addEventListener("touchmove",onDragMove,{passive:!1});
-        document.addEventListener("touchend",onDragEnd);
+
+    function updateSearchEngine() {
+      DOM.searchForm.action = DOM.searchEngineSelect.value;
+      saveSettings()
     }
-}
+
+    function addCustomSearchEngine() {
+      const url = DOM.customSearchEngineInput.value.trim();
+      if (!url) {
+        showToast("Please enter a URL.");
+        return
+      }
+      // Simplified URL check for custom engine - ensure it has '?q='
+      if (!url.includes('?q=')) {
+        showToast("URL must contain `?q=` for the query parameter.");
+        return;
+      }
+
+      let displayName = url;
+      try {
+        displayName = new URL(url).hostname.replace('www.', '') || url; // Fallback to full URL if hostname is empty
+      } catch (e) {
+        // If URL parsing fails, just use the entered URL as the display name
+        displayName = url;
+      }
+
+      const newOption = new Option(displayName, url);
+      DOM.searchEngineSelect.add(newOption);
+      DOM.searchEngineSelect.value = url;
+      DOM.customSearchEngineInput.value = "";
+      updateSearchEngine();
+      showToast("Custom search engine added!")
+    }
+
+    const saveBookmarks = (bookmarks) => localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks));
+    const loadBookmarks = () => JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
+
+    function showBookmarkModal() {
+      const searchInputVal = DOM.searchInput.value.trim();
+      // Reset form fields first
+      DOM.bookmarkNameInput.value = '';
+      DOM.bookmarkUrlInput.value = '';
+
+      // Pre-fill URL if a valid one is in the search bar
+      if (isValidUrl(searchInputVal)) {
+        // Corrected usage of searchInputVal to ensure it's the actual string value
+        DOM.bookmarkUrlInput.value = searchInputVal.startsWith('http') ? searchInputVal : `https://${searchInputVal}`;
+        // Attempt to extract a name from the URL, otherwise leave blank
+        try {
+          // A more robust way to get a default name
+          const urlObj = new URL(DOM.bookmarkUrlInput.value);
+          let defaultName = urlObj.hostname.replace('www.', '');
+          if (defaultName.includes('.')) {
+              defaultName = defaultName.substring(0, defaultName.lastIndexOf('.'));
+          }
+          DOM.bookmarkNameInput.value = defaultName;
+        } catch (e) {
+          DOM.bookmarkNameInput.value = ''; // If URL parsing fails, name remains blank
+        }
+      }
+      DOM.bookmarkModal.classList.add('visible');
+      // Set a small timeout to ensure modal is visible before focusing
+      setTimeout(() => {
+          DOM.bookmarkNameInput.focus();
+      }, 100);
+    }
+
+    function hideBookmarkModal() {
+      DOM.bookmarkModal.classList.remove('visible');
+      // Clear form inputs when hiding the modal to prevent stale data on next open
+      DOM.bookmarkNameInput.value = '';
+      DOM.bookmarkUrlInput.value = '';
+    }
+
+    function handleBookmarkSubmit(e) {
+      e.preventDefault();
+      let url = DOM.bookmarkUrlInput.value.trim();
+      const name = DOM.bookmarkNameInput.value.trim();
+
+      if (!name) {
+        showToast('Please enter a name for the bookmark.');
+        return;
+      }
+      if (!isValidUrl(url)) {
+        showToast('Please enter a valid URL (e.g., https://example.com).');
+        return;
+      }
+
+      // Ensure URL starts with http(s)://
+      if (!url.startsWith('http://') && !url.startsWith('https://')) {
+        url = `https://${url}`;
+      }
+
+      const bookmarks = loadBookmarks();
+      // Check for duplicates before adding
+      if (bookmarks.some(b => b.url === url)) {
+          showToast('Bookmark with this URL already exists!');
+          hideBookmarkModal();
+          return;
+      }
+
+      bookmarks.push({ name, url });
+      saveBookmarks(bookmarks);
+      renderBookmarks();
+      hideBookmarkModal();
+      DOM.searchInput.value = ''; // Clear search input after adding
+      showToast("Bookmark added successfully!");
+    }
+
+    function renderBookmarks() {
+      const bookmarks = loadBookmarks();
+      DOM.bookmarksContainer.innerHTML = ''; // Clear existing bookmarks
+
+      if (bookmarks.length === 0) {
+        DOM.bookmarksContainer.innerHTML = '<p style="text-align: center; color: rgba(224,224,224,0.7); margin-top: 20px; padding: 20px; font-weight: 300;">No bookmarks yet. Add one using the "+" button!</p>';
+        return;
+      }
+
+      bookmarks.forEach((bookmark, index) => {
+        const bookmarkEl = document.createElement('a');
+        bookmarkEl.href = bookmark.url;
+        bookmarkEl.className = 'bookmark glass-panel';
+        bookmarkEl.target = "_self"; // Changed to _self
+        bookmarkEl.rel = "noopener noreferrer"; // Still good practice for security, even for _self
+
+        const favicon = document.createElement('img');
+        try {
+          const urlObj = new URL(bookmark.url);
+          favicon.src = `https://www.google.com/s2/favicons?domain=${urlObj.hostname}&sz=32`;
+        } catch (e) {
+          // Fallback favicon for invalid or unparseable URLs
+          favicon.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRo dD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyczQuNDggMTAgMTAgMTAgMTAtNC40OCAxMC0xMFMxNy41MiAyIDEyIDJ6bTAgMThjLTQuNDEgMC04LTMuNTktOC04czMuNTktOCA4LTggOCAzLjU5IDggOC0zLjU5LTgtOCg4em0tMi41LTguNUgxMnY1aC0xdjRoLTExLjV2MWgtMS41di0xaDEuNXYtM2gxdi0ydjFoMXYyLjVoMXY0aC0xdjRoLTF2NXgtMnYzaC0xdi0yaDEuNXYxLjVoLTF2MXYxLjVoLTF2MnYxLjV2MWgtMXY0aC0xdjRoLTF2NXoiLz4=';
+        }
+        favicon.alt = '';
+        favicon.className = 'bookmark-favicon';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = bookmark.name;
+
+        bookmarkEl.appendChild(favicon);
+        bookmarkEl.appendChild(nameSpan);
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'delete-bookmark';
+        deleteBtn.title = `Delete ${bookmark.name}`;
+        deleteBtn.setAttribute('aria-label', `Delete bookmark ${bookmark.name}`);
+        deleteBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm4.207 12.793-1.414 1.414L12 13.414l-2.793 2.793-1.414-1.414L10.586 12 7.793 9.207l1.414-1.414L12 10.586l2.793-2.793 1.414 1.414L13.414 12l2.793 2.793z"/></svg>`;
+        deleteBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation(); // Prevent the bookmark link from being followed
+          if (confirm(`Are you sure you want to delete "${bookmark.name}"?`)) {
+            const updatedBookmarks = loadBookmarks();
+            updatedBookmarks.splice(index, 1); // Remove the bookmark at this index
+            saveBookmarks(updatedBookmarks);
+            renderBookmarks(); // Re-render to update the display
+            showToast('Bookmark deleted.')
+          }
+        });
+        bookmarkEl.appendChild(deleteBtn);
+        DOM.bookmarksContainer.appendChild(bookmarkEl);
+      });
+    }
+
+    function updateTime() {
+      const now = new Date();
+      const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hourCycle: 'h12' });
+      DOM.currentTime.innerText = `Time: ${timeString}`
+    }
+
+    async function fetchWeather() {
+      const lat = localStorage.getItem('weatherLat') || DEFAULT_LAT;
+      const lon = localStorage.getItem('weatherLon') || DEFAULT_LON;
+      const weatherApiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&temperature_unit=fahrenheit&forecast_days=1`;
+      try {
+        DOM.currentWeather.innerText = 'Loading weather...';
+        const response = await fetch(weatherApiUrl);
+        if (!response.ok) {
+          if (response.status === 400) {
+            throw new Error('Invalid weather coordinates or API request.')
+          }
+          throw new Error(`Weather API error: ${response.statusText}`)
+        }
+        const data = await response.json();
+        const { temperature, weathercode } = data.current_weather;
+        const weatherText = getWeatherDescription(weathercode);
+        DOM.currentWeather.innerText = `${weatherText}, ${temperature.toFixed(0)}°F`
+      } catch (error) {
+        console.error('Error fetching weather:', error);
+        DOM.currentWeather.innerText = 'Weather unavailable';
+        showToast('Failed to fetch weather.')
+      }
+    }
+
+    function getWeatherByGeolocation() {
+      DOM.locationStatus.textContent = "Requesting location...";
+      if (!navigator.geolocation) {
+        DOM.locationStatus.textContent = "Geolocation is not supported by your browser.";
+        showToast("Geolocation not supported.");
+        return
+      }
+      navigator.geolocation.getCurrentPosition((position) => {
+        const { latitude, longitude } = position.coords;
+        localStorage.setItem('weatherLat', latitude);
+        localStorage.setItem('weatherLon', longitude);
+        saveSettings();
+        fetchWeather();
+        DOM.locationStatus.textContent = ``;
+        showToast("Location updated!")
+      }, (error) => {
+        console.error("Geolocation error:", error);
+        let message = "Unable to retrieve your location.";
+        if (error.code === error.PERMISSION_DENIED) {
+          message = "Location access denied. Please allow it in browser settings."
+        } else if (error.code === error.POSITION_UNAVAILABLE) {
+          message = "Location information unavailable."
+        } else if (error.code === error.TIMEOUT) {
+          message = "The request to get user location timed out."
+        }
+        DOM.locationStatus.textContent = message;
+        showToast(message)
+      }, { enableHighAccuracy: !0, timeout: 10000, maximumAge: 60000 })
+    }
+
+    function getWeatherDescription(code) {
+      const codes = {
+        0: 'Clear sky',
+        1: 'Mainly clear',
+        2: 'Partly cloudy',
+        3: 'Overcast',
+        45: 'Fog',
+        48: 'Depositing rime fog',
+        51: 'Light drizzle',
+        53: 'Moderate drizzle',
+        55: 'Dense drizzle',
+        56: 'Light freezing drizzle',
+        57: 'Dense freezing drizzle',
+        61: 'Slight rain',
+        63: 'Moderate rain',
+        65: 'Heavy rain',
+        66: 'Light freezing rain',
+        67: 'Heavy freezing rain',
+        71: 'Slight snow fall',
+        73: 'Moderate snow fall',
+        75: 'Heavy snow fall',
+        77: 'Snow grains',
+        80: 'Slight rain showers',
+        81: 'Moderate rain showers',
+        82: 'Violent rain showers',
+        85: 'Slight snow showers',
+        86: 'Heavy snow showers',
+        95: 'Thunderstorm',
+        96: 'Thunderstorm with slight hail',
+        99: 'Thunderstorm with heavy hail'
+      };
+      return codes[code] || 'Unknown weather'
+    }
+
+    function initDraggablePanel() {
+      let offsetX, offsetY, isDragging = !1;
+      // Only apply drag handle logic on non-mobile screens
+      if (window.innerWidth > 768) {
+        const onDragStart = (e) => {
+          isDragging = !0;
+          const rect = DOM.settingsPanel.getBoundingClientRect();
+          const clientX = e.clientX || e.touches[0].clientX;
+          const clientY = e.clientY || e.touches[0].clientY;
+          offsetX = clientX - rect.left;
+          offsetY = clientY - rect.top;
+          DOM.dragHandle.style.cursor = "grabbing";
+          document.body.style.userSelect = 'none';
+          DOM.settingsPanel.style.transition = 'none';
+          DOM.settingsPanel.style.position = 'fixed'
+        };
+        const onDragMove = (e) => {
+          if (!isDragging) return;
+          e.preventDefault();
+          const clientX = e.clientX || e.touches[0].clientX;
+          const clientY = e.clientY || e.touches[0].clientY;
+          let newLeft = clientX - offsetX;
+          let newTop = clientY - offsetY;
+          const viewportWidth = window.innerWidth;
+          const viewportHeight = window.innerHeight;
+          const panelWidth = DOM.settingsPanel.offsetWidth;
+          const panelHeight = DOM.settingsPanel.offsetHeight;
+          newLeft = Math.max(0, Math.min(newLeft, viewportWidth - panelWidth));
+          newTop = Math.max(0, Math.min(newTop, viewportHeight - panelHeight));
+          DOM.settingsPanel.style.left = `${newLeft}px`;
+          DOM.settingsPanel.style.top = `${newTop}px`;
+          DOM.settingsPanel.style.right = 'auto';
+          DOM.settingsPanel.style.bottom = 'auto'
+        };
+        const onDragEnd = () => {
+          isDragging = !1;
+          DOM.dragHandle.style.cursor = "grab";
+          document.body.style.userSelect = '';
+          DOM.settingsPanel.style.transition = ''
+        };
+
+        DOM.dragHandle.addEventListener("mousedown", onDragStart);
+        document.addEventListener("mousemove", onDragMove);
+        document.addEventListener("mouseup", onDragEnd);
+        DOM.dragHandle.addEventListener("touchstart", onDragStart, { passive: !1 });
+        document.addEventListener("touchmove", onDragMove, { passive: !1 });
+        document.addEventListener("touchend", onDragEnd)
+      }
+    }
   </script>
 </body>
 </html>
