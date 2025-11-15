@@ -307,7 +307,7 @@
       border-radius: var(--border-radius-md);
       overflow: hidden;
       font-weight: 400;
-      width: 15%;
+      width: 15%; /* This width might be too restrictive on smaller screens, consider auto or max-content */
       line-height: 1.3; /* Adjusted line height */
       text-align: left;
     }
@@ -763,6 +763,7 @@
         padding: 8px 12px; /* Adjusted for mobile as well */
         gap: 8px; /* Adjusted for mobile as well */
         font-size: .85em; /* Adjusted for mobile as well */
+        width: auto; /* Allow full width on mobile */
       }
 
       .bookmark-favicon {
@@ -1044,17 +1045,21 @@
       event.preventDefault();
       const query = DOM.searchInput.value.trim();
       if (!query) return;
+
+      // Check if the query is a valid URL
       if (isValidUrl(query)) {
         let url = query;
+        // Prepend 'https://' if no protocol is specified
         if (!url.startsWith('http://') && !url.startsWith('https://')) {
-          url = `https://${url}`
+          url = `https://${url}`;
         }
-        window.location.href = url
+        window.location.href = url;
       } else {
+        // If it's not a valid URL, treat it as a search query
         const searchEngine = DOM.searchEngineSelect.value;
         const searchURL = new URL(searchEngine);
-        searchURL.searchParams.set('q', query);
-        window.location.href = searchURL.toString()
+        searchURL.searchParams.set('q', query); // Set the query parameter
+        window.location.href = searchURL.toString();
       }
     }
 
@@ -1094,11 +1099,13 @@
           localStorage.setItem('weatherLon', settings.weatherLocation.longitude || DEFAULT_LON)
         }
       }
-      DOM.searchForm.action = DOM.searchEngineSelect.value
+      // Removed this line as the searchForm action is now dynamic in handleSearch
+      // DOM.searchForm.action = DOM.searchEngineSelect.value
     }
 
     function updateSearchEngine() {
-      DOM.searchForm.action = DOM.searchEngineSelect.value;
+      // Removed this line as the searchForm action is now dynamic in handleSearch
+      // DOM.searchForm.action = DOM.searchEngineSelect.value;
       saveSettings()
     }
 
@@ -1210,7 +1217,7 @@
       DOM.bookmarksContainer.innerHTML = ''; // Clear existing bookmarks
 
       if (bookmarks.length === 0) {
-        DOM.bookmarksContainer.innerHTML = '<p style="text-align: center; color: rgba(224,224,224,0.7); margin-top: 20px; padding: 20px; font-weight: 300;"></p>';
+        DOM.bookmarksContainer.innerHTML = '<p style="text-align: center; color: rgba(224,224,224,0.7); margin-top: 20px; padding: 20px; font-weight: 300;">No bookmarks yet! Click the star icon to add one.</p>';
         return;
       }
 
