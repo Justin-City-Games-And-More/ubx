@@ -897,6 +897,19 @@ main {
   </footer>
 
   <script type="module">
+    function registerServiceWorker() {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/s.js')
+        .then(registration => {
+          console.log('ServiceWorker registration successful with scope: ', registration.scope);
+        })
+        .catch(err => {
+          console.error('ServiceWorker registration failed: ', err);
+        });
+    });
+  }
+}
    document.addEventListener('DOMContentLoaded',()=>{initApp()});const DOM={currentTime:document.getElementById('currentTime'),currentWeather:document.getElementById('currentWeather'),settingsBtn:document.getElementById('settingsBtn'),settingsPanel:document.getElementById('settingsPanel'),closeSettingsBtn:document.getElementById('closeSettingsBtn'),searchForm:document.getElementById('searchForm'),searchInput:document.getElementById('searchInput'),splash:document.getElementById('splash'),searchEngineSelect:document.getElementById('searchEngine'),customSearchEngineInput:document.getElementById('customSearchEngine'),addCustomEngineBtn:document.getElementById('addCustomEngineBtn'),getWeatherLocationBtn:document.getElementById('getWeatherLocationBtn'),locationStatus:document.getElementById('locationStatus'),addBookmarkBtn:document.getElementById('addBookmarkBtn'),bookmarkModal:document.getElementById('bookmarkModal'),bookmarkForm:document.getElementById('bookmarkForm'),bookmarkNameInput:document.getElementById('bookmarkName'),bookmarkUrlInput:document.getElementById('bookmarkUrl'),bookmarksContainer:document.getElementById('bookmarksContainer'),toast:document.getElementById('toast'),dragHandle:document.getElementById('dragHandle'),};const SETTINGS_KEY='SurfSettings';const BOOKMARKS_KEY='SurfBookmarks';const SPLASH_MESSAGES=["Welcome to UBX v7!","tiny.cc/ubx","Try out Xmedia!"];const DEFAULT_LAT=41.2034;const DEFAULT_LON=-96.1835;function initApp(){loadSettings();updateTime();setInterval(updateTime,1000);fetchWeather();renderBookmarks();initSplashText();initDraggablePanel();setupEventListeners();registerServiceWorker()}
 function setupEventListeners(){DOM.searchForm.addEventListener('submit',handleSearch);DOM.settingsBtn.addEventListener('click',toggleSettingsPanel);DOM.closeSettingsBtn.addEventListener('click',toggleSettingsPanel);DOM.searchEngineSelect.addEventListener('change',updateSearchEngine);DOM.addCustomEngineBtn.addEventListener('click',addCustomSearchEngine);DOM.getWeatherLocationBtn.addEventListener('click',getWeatherByGeolocation);DOM.addBookmarkBtn.addEventListener('click',()=>showBookmarkModal());DOM.bookmarkModal.addEventListener('click',(e)=>{if(e.target===DOM.bookmarkModal)hideBookmarkModal();});DOM.bookmarkForm.querySelector('.cancel-btn').addEventListener('click',hideBookmarkModal);DOM.bookmarkForm.addEventListener('submit',handleBookmarkSubmit);document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&DOM.settingsPanel.style.display==='block'){toggleSettingsPanel()}
 if(e.key==='Escape'&&DOM.bookmarkModal.classList.contains('visible')){hideBookmarkModal()}})}
