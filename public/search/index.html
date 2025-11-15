@@ -570,7 +570,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 2000;
+      z-index: 20000000;
       backdrop-filter: blur(12px);
       opacity: 0;
       visibility: hidden;
@@ -854,66 +854,62 @@
     }
   </style>
 </head>
+</head>
 <body>
+  <div class="background-gradient"></div>
+
   <header class="page-header">
-    <div id="weatherTime" class="weather-time">
-      <div id="currentTime" aria-live="polite"></div>
-      <div id="currentWeather" aria-live="polite">Loading weather...</div>
+    <div id="weatherTime" class="weather-time glass-panel">
+      <div id="currentTime"></div>
+      <div id="currentWeather">Loading weather...</div>
     </div>
-    <button class="settings-toggle" id="settingsBtn" title="Settings" aria-label="Open Settings" type="button">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23-.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1-65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+    <button class="settings-toggle" id="settingsBtn" title="Settings" aria-label="Open Settings">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
     </button>
   </header>
 
   <main>
     <div class="search-container glass-panel">
       <h1>UBX</h1>
-      <form id="searchForm" class="search-row" role="search">
-        <label for="searchInput" class="sr-only">Search or enter URL</label>
-        <input type="text" name="q" class="chat-input" placeholder="Search or enter URL..." id="searchInput" autocomplete="off" aria-label="Search or enter URL">
+      <form id="searchForm" class="search-row">
+        <input type="text" name="q" class="chat-input" placeholder="Search or enter URL..." id="searchInput" autocomplete="off" aria-label="Search">
         <button id="addBookmarkBtn" type="button" class="action-button" title="Add Bookmark" aria-label="Add Bookmark">
           <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M17 3H7c-1.103 0-2 .897-2 2v16l7-4.666L19 21V5c0-1.103-.897-2-2-2zm0 15-5-3.334L7 18V5h10v13z"/></svg>
         </button>
       </form>
-      <p id="splash" role="status" aria-live="polite"></p>
+      <p id="splash"></p>
     </div>
-    <section id="bookmarksContainer" aria-labelledby="bookmarksHeading">
-        <h2 id="bookmarksHeading" class="sr-only">Your Bookmarks</h2>
-    </section>
+    <div id="bookmarksContainer"></div>
   </main>
-
-  <aside class="settings-panel glass-panel" id="settingsPanel" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+  
+  <aside class="settings-panel glass-panel" id="settingsPanel" style="display: none;">
     <div class="setting-header" id="dragHandle">
-      <h2 id="settingsHeading">Settings</h2>
-      <button class="close-settings-btn" id="closeSettingsBtn" title="Close Settings" aria-label="Close Settings">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="m16.192 6.344-4.243 4.242-4.242-4.242-1.414 1.414 4.242 4.243-4.242 4.242 1.414 1.414 4.242-4.242 4.243 4.242 1.414-1.414-4.242-4.243 4.242-4.242z"/></svg>
-      </button>
+      <h2>Settings</h2>
     </div>
     <div class="settings-content">
       <div class="setting-group">
         <label for="searchEngine">Search Engine</label>
-        <select id="searchEngine" aria-describedby="searchEngineHelp">
+        <select id="searchEngine">
           <option value="https://duckduckgo.com/">DuckDuckGo</option>
           <option value="https://search.brave.com/search">Brave</option>
           <option value="https://www.google.com/search">Google</option>
           <option value="https://nortonsafe.search.ask.com/web">Norton Safe Search</option>
           <option value="https://www.bing.com/search">Bing</option>
         </select>
-        <p id="searchEngineHelp" class="sr-only"></p>
       </div>
-
+      
       <div class="setting-group">
         <label for="customSearchEngine">Add Custom Search Engine</label>
         <div class="input-row">
-          <input type="text" id="customSearchEngine" placeholder="https://domain.com/search?q=" style="flex: 1;" aria-label="Custom search engine URL">
-          <button id="addCustomEngineBtn" type="button">Add</button>
+          <input type="text" id="customSearchEngine" placeholder="https://domain.com/search?q=" style="flex: 1;">
+          <button id="addCustomEngineBtn">Add</button>
         </div>
       </div>
-      <hr aria-hidden="true">
+      <hr>
       <div class="setting-group">
         <label>Weather Location</label>
-        <button id="getWeatherLocationBtn" type="button" style="width: 100%;">Use My Current Location</button>
-        <p class="location-status" id="locationStatus" aria-live="polite"></p>
+        <button id="getWeatherLocationBtn" style="width: 100%;">Use My Current Location</button>
+        <p class="location-status" id="locationStatus"></p>
       </div>
     </div>
   </aside>
@@ -934,480 +930,423 @@
     </div>
   </div>
 
-  <div id="toast" role="alert" aria-live="assertive"></div>
+
+  <div id="toast"></div>
 
   <footer class="page-footer">
     <p>&copy; 2026 UBX</p>
   </footer>
 
-  <script type="module">
-    document.addEventListener('DOMContentLoaded', () => { initApp() });
-    const DOM = {
-      currentTime: document.getElementById('currentTime'),
-      currentWeather: document.getElementById('currentWeather'),
-      settingsBtn: document.getElementById('settingsBtn'),
-      settingsPanel: document.getElementById('settingsPanel'),
-      closeSettingsBtn: document.getElementById('closeSettingsBtn'),
-      searchForm: document.getElementById('searchForm'),
-      searchInput: document.getElementById('searchInput'),
-      splash: document.getElementById('splash'),
-      searchEngineSelect: document.getElementById('searchEngine'),
-      customSearchEngineInput: document.getElementById('customSearchEngine'),
-      addCustomEngineBtn: document.getElementById('addCustomEngineBtn'),
-      getWeatherLocationBtn: document.getElementById('getWeatherLocationBtn'),
-      locationStatus: document.getElementById('locationStatus'),
-      addBookmarkBtn: document.getElementById('addBookmarkBtn'),
-      bookmarkModal: document.getElementById('bookmarkModal'),
-      bookmarkForm: document.getElementById('bookmarkForm'),
-      bookmarkNameInput: document.getElementById('bookmarkName'),
-      bookmarkUrlInput: document.getElementById('bookmarkUrl'),
-      bookmarksContainer: document.getElementById('bookmarksContainer'),
-      toast: document.getElementById('toast'),
-      dragHandle: document.getElementById('dragHandle'),
-    };
-    const SETTINGS_KEY = 'SurfSettings';
-    const BOOKMARKS_KEY = 'SurfBookmarks';
-    const SPLASH_MESSAGES = ["Welcome to UBX v7!", "tiny.cc/ubx", "Try out Xmedia!"];
-    const DEFAULT_LAT = 41.2034;
-    const DEFAULT_LON = -96.1835;
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Initialize Core Components
+        loadSettings();
+        updateTime();
+        setInterval(updateTime, 1000); // Update time every second
+        fetchWeather();
+        renderBookmarks();
+        initSplashText();
+        initDraggablePanel();
+        
+        // Setup Event Listeners
+        setupEventListeners();
 
-    function initApp() {
-      loadSettings();
-      updateTime();
-      setInterval(updateTime, 1000);
-      fetchWeather();
-      renderBookmarks();
-      initSplashText();
-      initDraggablePanel();
-      setupEventListeners();
-    }
+        // Register Service Worker (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => console.log('ServiceWorker registered:', registration))
+                    .catch(error => console.log('ServiceWorker registration failed:', error));
+            });
+        }
+    });
 
     function setupEventListeners() {
-      DOM.searchForm.addEventListener('submit', handleSearch);
-      DOM.settingsBtn.addEventListener('click', toggleSettingsPanel);
-      DOM.closeSettingsBtn.addEventListener('click', toggleSettingsPanel);
-      DOM.searchEngineSelect.addEventListener('change', updateSearchEngine);
-      DOM.addCustomEngineBtn.addEventListener('click', addCustomSearchEngine);
-      DOM.getWeatherLocationBtn.addEventListener('click', getWeatherByGeolocation);
-      DOM.addBookmarkBtn.addEventListener('click', () => showBookmarkModal());
-      DOM.bookmarkModal.addEventListener('click', (e) => {
-        if (e.target === DOM.bookmarkModal) hideBookmarkModal();
-      });
-      DOM.bookmarkForm.querySelector('.cancel-btn').addEventListener('click', hideBookmarkModal);
-      DOM.bookmarkForm.addEventListener('submit', handleBookmarkSubmit);
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && DOM.settingsPanel.style.display === 'block') {
-          toggleSettingsPanel()
-        }
-        if (e.key === 'Escape' && DOM.bookmarkModal.classList.contains('visible')) {
-          hideBookmarkModal()
-        }
-      })
+        const searchForm = document.getElementById('searchForm');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const searchEngineSelect = document.getElementById('searchEngine');
+        const addCustomEngineBtn = document.getElementById('addCustomEngineBtn');
+        const getWeatherLocationBtn = document.getElementById('getWeatherLocationBtn');
+        const addBookmarkBtn = document.getElementById('addBookmarkBtn');
+        const bookmarkModal = document.getElementById('bookmarkModal');
+        const bookmarkForm = document.getElementById('bookmarkForm');
+        
+        searchForm.addEventListener('submit', handleSearch);
+        settingsBtn.addEventListener('click', toggleSettings);
+        searchEngineSelect.addEventListener('change', updateSearchEngine);
+        addCustomEngineBtn.addEventListener('click', addCustomSearchEngine);
+        getWeatherLocationBtn.addEventListener('click', getWeatherByGeolocation);
+
+        // Bookmark Modal Listeners
+        addBookmarkBtn.addEventListener('click', () => showBookmarkModal());
+        bookmarkModal.addEventListener('click', (e) => {
+            if (e.target === bookmarkModal) {
+                hideBookmarkModal();
+            }
+        });
+        bookmarkModal.querySelector('.cancel-btn').addEventListener('click', hideBookmarkModal);
+        bookmarkForm.addEventListener('submit', handleBookmarkSubmit);
     }
+
+
+    // --- UI & UX Functions ---
 
     function showToast(message) {
-      DOM.toast.textContent = message;
-      DOM.toast.classList.add('show');
-      setTimeout(() => {
-        DOM.toast.classList.remove('show')
-      }, 3000)
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
     }
-
-    let splashIntervalId;
 
     function initSplashText() {
-      let currentIndex = 0;
-      const updateSplash = () => {
-        DOM.splash.textContent = SPLASH_MESSAGES[currentIndex];
-        currentIndex = (currentIndex + 1) % SPLASH_MESSAGES.length
-      };
-      updateSplash();
-      splashIntervalId = setInterval(updateSplash, 3000);
-      DOM.splash.addEventListener('click', () => {
-        clearInterval(splashIntervalId);
-        updateSplash();
-        splashIntervalId = setInterval(updateSplash, 3000)
-      })
+        const splashTexts = ["Welcome to UBX v7!",];
+        const splashElement = document.getElementById('splash');
+        let currentIndex = 0;
+        let intervalId;
+
+        const updateSplashText = () => {
+            currentIndex = (currentIndex + 1) % splashTexts.length;
+            splashElement.textContent = splashTexts[currentIndex];
+        };
+        
+        splashElement.textContent = splashTexts[currentIndex];
+        intervalId = setInterval(updateSplashText, 3000);
+
+        splashElement.addEventListener('click', () => {
+            clearInterval(intervalId);
+            updateSplashText();
+            intervalId = setInterval(updateSplashText, 3000);
+        });
     }
 
-    function toggleSettingsPanel() {
-      const isVisible = DOM.settingsPanel.style.display === "block";
-      DOM.settingsPanel.style.display = isVisible ? "none" : "block";
-      DOM.settingsBtn.setAttribute('aria-expanded', !isVisible);
-      if (!isVisible && window.innerWidth <= 768) {
-        DOM.settingsPanel.classList.add('mobile-full-screen');
-      } else {
-        DOM.settingsPanel.classList.remove('mobile-full-screen');
-      }
+    function toggleSettings() {
+        const panel = document.getElementById("settingsPanel");
+        const isVisible = panel.style.display === "block";
+        panel.style.display = isVisible ? "none" : "block";
     }
+
+
+    // --- Search Functionality ---
 
     function handleSearch(event) {
-      event.preventDefault();
-      const query = DOM.searchInput.value.trim();
-      if (!query) return;
+        event.preventDefault();
+        const input = document.getElementById('searchInput');
+        const query = input.value.trim();
+        if (!query) return;
 
-      // Check if the query is a valid URL
-      if (isValidUrl(query)) {
-        let url = query;
-        // Prepend 'https://' if no protocol is specified
-        if (!url.startsWith('http://') && !url.startsWith('https://')) {
-          url = `https://${url}`;
+        if (isUrl(query)) {
+            let url = query;
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                url = `https://${url}`;
+            }
+            window.location.href = url;
+        } else {
+            const form = document.getElementById('searchForm');
+            const searchURL = new URL(form.action);
+            searchURL.searchParams.set('q', query);
+            window.location.href = searchURL.toString();
         }
-        window.location.href = url;
-      } else {
-        // If it's not a valid URL, treat it as a search query
-        const searchEngine = DOM.searchEngineSelect.value;
-        const searchURL = new URL(searchEngine);
-        searchURL.searchParams.set('q', query); // Set the query parameter
-        window.location.href = searchURL.toString();
-      }
     }
 
-    function isValidUrl(string) {
-      try {
-        new URL(string.startsWith('http') ? string : `https://${string}`);
-        return !0
-      } catch (e) {
-        return !1
-      }
+    function isUrl(string) {
+        const urlPattern = /^(https?:\/\/)?((([a-z\d]([a-z\d-]*[a-z\d])*)\.)+[a-z]{2,}|((\d{1,3}\.){3}\d{1,3}))(:\d+)?(\/[-a-z\d%_.~+]*)*(\?[;&a-z\d%_.~+=-]*)?(#[-a-z\d_]*)?$/i;
+        return urlPattern.test(string);
     }
+
+
+    // --- Settings Management ---
 
     function saveSettings() {
-      const settings = {
-        searchEngine: DOM.searchEngineSelect.value,
-        searchEngineOptions: Array.from(DOM.searchEngineSelect.options).map(opt => ({ value: opt.value, text: opt.text })),
-        weatherLocation: { latitude: localStorage.getItem('weatherLat'), longitude: localStorage.getItem('weatherLon') }
-      };
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
+        const searchEngineSelect = document.getElementById("searchEngine");
+        const settings = {
+            searchEngine: searchEngineSelect.value,
+            searchEngineOptions: Array.from(searchEngineSelect.options).map(opt => ({
+                value: opt.value,
+                text: opt.text
+            })),
+            weatherLocation: {
+                latitude: localStorage.getItem('weatherLat'),
+                longitude: localStorage.getItem('weatherLon')
+            }
+        };
+        localStorage.setItem('SurfSettings', JSON.stringify(settings));
     }
 
     function loadSettings() {
-      const settingsJson = localStorage.getItem(SETTINGS_KEY);
-      if (settingsJson) {
-        const settings = JSON.parse(settingsJson);
-        const defaultOptions = Array.from(DOM.searchEngineSelect.options).map(opt => opt.value);
-        settings.searchEngineOptions?.forEach(option => {
-          if (!defaultOptions.includes(option.value)) {
-            DOM.searchEngineSelect.add(new Option(option.text, option.value))
-          }
-        });
-        if (settings.searchEngine) {
-          DOM.searchEngineSelect.value = settings.searchEngine
+        const settingsJson = localStorage.getItem('SurfSettings');
+        const searchEngineSelect = document.getElementById("searchEngine");
+
+        if (settingsJson) {
+            const settings = JSON.parse(settingsJson);
+            const defaultOptions = Array.from(searchEngineSelect.options).map(opt => opt.value);
+
+            if (settings.searchEngineOptions) {
+                settings.searchEngineOptions.forEach(option => {
+                    if (!defaultOptions.includes(option.value)) {
+                        searchEngineSelect.add(new Option(option.text, option.value));
+                    }
+                });
+            }
+
+            if (settings.searchEngine) {
+                searchEngineSelect.value = settings.searchEngine;
+            }
+
+            if (settings.weatherLocation) {
+                localStorage.setItem('weatherLat', settings.weatherLocation.latitude || '');
+                localStorage.setItem('weatherLon', settings.weatherLocation.longitude || '');
+            }
         }
-        if (settings.weatherLocation) {
-          localStorage.setItem('weatherLat', settings.weatherLocation.latitude || DEFAULT_LAT);
-          localStorage.setItem('weatherLon', settings.weatherLocation.longitude || DEFAULT_LON)
-        }
-      }
-      // Removed this line as the searchForm action is now dynamic in handleSearch
-      // DOM.searchForm.action = DOM.searchEngineSelect.value
+        
+        document.getElementById("searchForm").action = searchEngineSelect.value;
     }
 
     function updateSearchEngine() {
-      // Removed this line as the searchForm action is now dynamic in handleSearch
-      // DOM.searchForm.action = DOM.searchEngineSelect.value;
-      saveSettings()
+        const engineUrl = document.getElementById("searchEngine").value;
+        document.getElementById("searchForm").action = engineUrl;
+        saveSettings();
     }
 
     function addCustomSearchEngine() {
-      const url = DOM.customSearchEngineInput.value.trim();
-      if (!url) {
-        showToast("Please enter a URL.");
-        return
-      }
-      // Simplified URL check for custom engine - ensure it has '?q='
-      if (!url.includes('?q=')) {
-        showToast("URL must contain `?q=` for the query parameter.");
-        return;
-      }
+        const input = document.getElementById("customSearchEngine");
+        const url = input.value.trim();
+        if (!url) {
+            showToast("Please enter a URL.");
+            return;
+        }
+        if (!url.includes('?q=')) {
+            showToast("URL must contain `?q=` for the query.");
+            return;
+        }
 
-      let displayName = url;
-      try {
-        displayName = new URL(url).hostname.replace('www.', '') || url; // Fallback to full URL if hostname is empty
-      } catch (e) {
-        // If URL parsing fails, just use the entered URL as the display name
-        displayName = url;
-      }
+        const select = document.getElementById("searchEngine");
+        let displayName = url;
+        try {
+            displayName = new URL(url).hostname.replace('www.', '');
+        } catch (e) { /* Use full URL as fallback */ }
 
-      const newOption = new Option(displayName, url);
-      DOM.searchEngineSelect.add(newOption);
-      DOM.searchEngineSelect.value = url;
-      DOM.customSearchEngineInput.value = "";
-      updateSearchEngine();
-      showToast("Custom search engine added!")
+        const newOption = new Option(displayName, url);
+        select.add(newOption);
+        select.value = url;
+        input.value = "";
+        updateSearchEngine();
+        showToast("Custom engine added!");
     }
 
-    const saveBookmarks = (bookmarks) => localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks));
-    const loadBookmarks = () => JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
+
+    // --- Bookmarks Management ---
+
+    const saveBookmarks = (bookmarks) => localStorage.setItem('SurfBookmarks', JSON.stringify(bookmarks));
+    const loadBookmarks = () => JSON.parse(localStorage.getItem('SurfBookmarks') || '[]');
 
     function showBookmarkModal() {
-      const searchInputVal = DOM.searchInput.value.trim();
-      // Reset form fields first
-      DOM.bookmarkNameInput.value = '';
-      DOM.bookmarkUrlInput.value = '';
+        const urlInput = document.getElementById('bookmarkUrl');
+        const nameInput = document.getElementById('bookmarkName');
+        const searchInputVal = document.getElementById('searchInput').value.trim();
 
-      // Pre-fill URL if a valid one is in the search bar
-      if (isValidUrl(searchInputVal)) {
-        // Corrected usage of searchInputVal to ensure it's the actual string value
-        DOM.bookmarkUrlInput.value = searchInputVal.startsWith('http') ? searchInputVal : `https://${searchInputVal}`;
-        // Attempt to extract a name from the URL, otherwise leave blank
-        try {
-          // A more robust way to get a default name
-          const urlObj = new URL(DOM.bookmarkUrlInput.value);
-          let defaultName = urlObj.hostname.replace('www.', '');
-          if (defaultName.includes('.')) {
-              defaultName = defaultName.substring(0, defaultName.lastIndexOf('.'));
-          }
-          DOM.bookmarkNameInput.value = defaultName;
-        } catch (e) {
-          DOM.bookmarkNameInput.value = ''; // If URL parsing fails, name remains blank
-        }
-      }
-      DOM.bookmarkModal.classList.add('visible');
-      // Set a small timeout to ensure modal is visible before focusing
-      setTimeout(() => {
-          DOM.bookmarkNameInput.focus();
-      }, 100);
+        urlInput.value = isUrl(searchInputVal) ? (searchInputVal.startsWith('http') ? searchInputVal : `https://${searchInputVal}`) : '';
+        nameInput.value = '';
+        document.getElementById('bookmarkModal').style.display = 'flex';
+        nameInput.focus();
     }
 
     function hideBookmarkModal() {
-      DOM.bookmarkModal.classList.remove('visible');
-      // Clear form inputs when hiding the modal to prevent stale data on next open
-      DOM.bookmarkNameInput.value = '';
-      DOM.bookmarkUrlInput.value = '';
+        document.getElementById('bookmarkModal').style.display = 'none';
     }
 
     function handleBookmarkSubmit(e) {
-      e.preventDefault();
-      let url = DOM.bookmarkUrlInput.value.trim();
-      const name = DOM.bookmarkNameInput.value.trim();
+        e.preventDefault();
+        const urlInput = document.getElementById('bookmarkUrl');
+        const nameInput = document.getElementById('bookmarkName');
+        let url = urlInput.value.trim();
+        const name = nameInput.value.trim();
 
-      if (!name) {
-        showToast('Please enter a name for the bookmark.');
-        return;
-      }
-      if (!isValidUrl(url)) {
-        showToast('Please enter a valid URL (e.g., https://example.com).');
-        return;
-      }
-
-      // Ensure URL starts with http(s)://
-      if (!url.startsWith('http://') && !url.startsWith('https://')) {
-        url = `https://${url}`;
-      }
-
-      const bookmarks = loadBookmarks();
-      // Check for duplicates before adding
-      if (bookmarks.some(b => b.url === url)) {
-          showToast('Bookmark with this URL already exists!');
-          hideBookmarkModal();
-          return;
-      }
-
-      bookmarks.push({ name, url });
-      saveBookmarks(bookmarks);
-      renderBookmarks();
-      hideBookmarkModal();
-      DOM.searchInput.value = ''; // Clear search input after adding
-      showToast("Bookmark added successfully!");
-    }
-
-    function renderBookmarks() {
-      const bookmarks = loadBookmarks();
-      DOM.bookmarksContainer.innerHTML = ''; // Clear existing bookmarks
-
-      if (bookmarks.length === 0) {
-        DOM.bookmarksContainer.innerHTML = '<p style="text-align: center; color: rgba(224,224,224,0.7); margin-top: 20px; padding: 20px; font-weight: 300;">No bookmarks yet! Click the star icon to add one.</p>';
-        return;
-      }
-
-      bookmarks.forEach((bookmark, index) => {
-        const bookmarkEl = document.createElement('a');
-        bookmarkEl.href = bookmark.url;
-        bookmarkEl.className = 'bookmark glass-panel';
-        bookmarkEl.target = "_self"; // Changed to _self
-        bookmarkEl.rel = "noopener noreferrer"; // Still good practice for security, even for _self
-
-        const favicon = document.createElement('img');
-        try {
-          const urlObj = new URL(bookmark.url);
-          favicon.src = `https://www.google.com/s2/favicons?domain=${urlObj.hostname}&sz=32`;
-        } catch (e) {
-          // Fallback favicon for invalid or unparseable URLs
-          favicon.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRo dD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyczQuNDggMTAgMTAgMTAgMTAtNC40OCAxMC0xMFMxNy41MiAyIDEyIDJ6bTAgMThjLTQuNDEgMC04LTMuNTktOC04czMuNTktOCA4LTggOCAzLjU5IDggOC0zLjU5LTgtOCg4em0tMi41LTguNUgxMnY1aC0xdjRoLTExLjV2MWgtMS41di0xaDEuNXYtM2gxdi0ydjFoMXYyLjVoMXY0aC0xdjRoLTF2NXgtMnYzaC0xdi0yaDEuNXYxLjVoLTF2MXYxLjVoLTF2MnYxLjV2MWgtMXY0aC0xdjRoLTF2NXoiLz4=';
+        if (!isUrl(url) || !name) {
+            showToast('Please enter a valid name and URL.');
+            return;
         }
-        favicon.alt = '';
-        favicon.className = 'bookmark-favicon';
+        
+        if (!url.startsWith('http')) {
+            url = `https://${url}`;
+        }
 
-        const nameSpan = document.createElement('span');
-        nameSpan.textContent = bookmark.name;
-
-        bookmarkEl.appendChild(favicon);
-        bookmarkEl.appendChild(nameSpan);
-
-        const deleteBtn = document.createElement('button');
-        deleteBtn.className = 'delete-bookmark';
-        deleteBtn.title = `Delete ${bookmark.name}`;
-        deleteBtn.setAttribute('aria-label', `Delete bookmark ${bookmark.name}`);
-        deleteBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm4.207 12.793-1.414 1.414L12 13.414l-2.793 2.793-1.414-1.414L10.586 12 7.793 9.207l1.414-1.414L12 10.586l2.793-2.793 1.414 1.414L13.414 12l2.793 2.793z"/></svg>`;
-        deleteBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation(); // Prevent the bookmark link from being followed
-          if (confirm(`Are you sure you want to delete "${bookmark.name}"?`)) {
-            const updatedBookmarks = loadBookmarks();
-            updatedBookmarks.splice(index, 1); // Remove the bookmark at this index
-            saveBookmarks(updatedBookmarks);
-            renderBookmarks(); // Re-render to update the display
-            showToast('Bookmark deleted.')
-          }
-        });
-        bookmarkEl.appendChild(deleteBtn);
-        DOM.bookmarksContainer.appendChild(bookmarkEl);
-      });
+        const bookmarks = loadBookmarks();
+        bookmarks.push({ name, url });
+        saveBookmarks(bookmarks);
+        renderBookmarks();
+        hideBookmarkModal();
+        document.getElementById('searchInput').value = '';
+        showToast("Bookmark added!");
     }
+
+    // MODIFIED FUNCTION
+    function renderBookmarks() {
+        const container = document.getElementById('bookmarksContainer');
+        const bookmarks = loadBookmarks();
+        container.innerHTML = '';
+
+        bookmarks.forEach((bookmark, index) => {
+            const bookmarkEl = document.createElement('a');
+            bookmarkEl.href = bookmark.url;
+            bookmarkEl.className = 'bookmark glass-panel';
+            bookmarkEl.target = "_self";
+
+            // Create and add the favicon
+            const favicon = document.createElement('img');
+            try {
+                // Use URL.origin to safely get the base domain (e.g., https://google.com)
+                const url = new URL(bookmark.url);
+                favicon.src = `${url.origin}/favicon.ico`;
+            } catch (e) {
+                // Hide the icon if the bookmark URL is somehow invalid
+                favicon.style.display = 'none';
+            }
+            favicon.alt = ''; // Alt text is empty as the link text describes it
+            favicon.className = 'bookmark-favicon';
+
+            // Provide a generic fallback icon if the site's favicon fails to load
+            favicon.onerror = function() {
+                this.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0wIDE4Yy00LjQxIDAtOC0zLjU5LTgtOHMzLjU5LTggOC04IDggMy41OSA4IDgtMy41OSA4LTggOHptLTIuNS04LjVIMTJ2NWgtMXYtNGgtMS41di0xaDEuNXYtM2gxdi0yaDF2MmgxLjV2MWgtMS41djNoLTF6Ii8+PC9zdmc+';
+            };
+
+            // Create a span for the text
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = bookmark.name;
+
+            // Append the new elements
+            bookmarkEl.appendChild(favicon);
+            bookmarkEl.appendChild(nameSpan);
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'delete-bookmark';
+            deleteBtn.title = 'Delete Bookmark';
+            deleteBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm4.207 12.793-1.414 1.414L12 13.414l-2.793 2.793-1.414-1.414L10.586 12 7.793 9.207l1.414-1.414L12 10.586l2.793-2.793 1.414 1.414L13.414 12l2.793 2.793z"/></svg>`;
+            
+            deleteBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (confirm('Are you sure you want to delete this bookmark?')) {
+                    const updatedBookmarks = loadBookmarks();
+                    updatedBookmarks.splice(index, 1);
+                    saveBookmarks(updatedBookmarks);
+                    renderBookmarks();
+                    showToast('Bookmark deleted.');
+                }
+            });
+
+            bookmarkEl.appendChild(deleteBtn);
+            container.appendChild(bookmarkEl);
+        });
+    }
+
+
+    // --- Time & Weather ---
 
     function updateTime() {
-      const now = new Date();
-      const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hourCycle: 'h12' });
-      DOM.currentTime.innerText = `Time: ${timeString}`
+        const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('currentTime').innerText = `Time: ${timeString}`;
     }
 
     async function fetchWeather() {
-      const lat = localStorage.getItem('weatherLat') || DEFAULT_LAT;
-      const lon = localStorage.getItem('weatherLon') || DEFAULT_LON;
-      const weatherApiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&temperature_unit=fahrenheit&forecast_days=1`;
-      try {
-        DOM.currentWeather.innerText = 'Loading weather...';
-        const response = await fetch(weatherApiUrl);
-        if (!response.ok) {
-          if (response.status === 400) {
-            throw new Error('Invalid weather coordinates or API request.')
-          }
-          throw new Error(`Weather API error: ${response.statusText}`)
+        let lat = localStorage.getItem('weatherLat') || 41.2034; // Default to La Vista, NE
+        let lon = localStorage.getItem('weatherLon') || -96.1835;
+        
+        const weatherElement = document.getElementById('currentWeather');
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+
+        try {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error('Weather data not available.');
+            const data = await response.json();
+            const { temperature, weathercode } = data.current_weather;
+            const tempF = (temperature * 9 / 5) + 32;
+            const weatherText = getWeatherDescription(weathercode);
+            weatherElement.innerText = `${weatherText}, ${temperature.toFixed(0)}°C / ${tempF.toFixed(0)}°F`;
+        } catch (error) {
+            console.error('Error fetching weather:', error);
+            weatherElement.innerText = 'Weather unavailable';
         }
-        const data = await response.json();
-        const { temperature, weathercode } = data.current_weather;
-        const weatherText = getWeatherDescription(weathercode);
-        DOM.currentWeather.innerText = `${weatherText}, ${temperature.toFixed(0)}°F`
-      } catch (error) {
-        console.error('Error fetching weather:', error);
-        DOM.currentWeather.innerText = 'Weather unavailable';
-        showToast('Failed to fetch weather.')
-      }
     }
 
     function getWeatherByGeolocation() {
-      DOM.locationStatus.textContent = "Requesting location...";
-      if (!navigator.geolocation) {
-        DOM.locationStatus.textContent = "Geolocation is not supported by your browser.";
-        showToast("Geolocation not supported.");
-        return
-      }
-      navigator.geolocation.getCurrentPosition((position) => {
-        const { latitude, longitude } = position.coords;
-        localStorage.setItem('weatherLat', latitude);
-        localStorage.setItem('weatherLon', longitude);
-        saveSettings();
-        fetchWeather();
-        DOM.locationStatus.textContent = ``;
-        showToast("Location updated!")
-      }, (error) => {
-        console.error("Geolocation error:", error);
-        let message = "Unable to retrieve your location.";
-        if (error.code === error.PERMISSION_DENIED) {
-          message = "Location access denied. Please allow it in browser settings."
-        } else if (error.code === error.POSITION_UNAVAILABLE) {
-          message = "Location information unavailable."
-        } else if (error.code === error.TIMEOUT) {
-          message = "The request to get user location timed out."
+        const statusEl = document.getElementById('locationStatus');
+        if (!navigator.geolocation) {
+            statusEl.textContent = "Geolocation is not supported by your browser.";
+            return;
         }
-        DOM.locationStatus.textContent = message;
-        showToast(message)
-      }, { enableHighAccuracy: !0, timeout: 10000, maximumAge: 60000 })
+        
+        statusEl.textContent = "Requesting location...";
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                const { latitude, longitude } = position.coords;
+                localStorage.setItem('weatherLat', latitude);
+                localStorage.setItem('weatherLon', longitude);
+                saveSettings();
+                fetchWeather();
+                statusEl.textContent = `Location updated!`;
+                showToast("Weather location updated!");
+            },
+            () => {
+                statusEl.textContent = "Unable to retrieve your location.";
+                showToast("Could not get location. Check browser permissions.");
+            }
+        );
     }
 
     function getWeatherDescription(code) {
-      const codes = {
-        0: 'Clear sky',
-        1: 'Mainly clear',
-        2: 'Partly cloudy',
-        3: 'Overcast',
-        45: 'Fog',
-        48: 'Depositing rime fog',
-        51: 'Light drizzle',
-        53: 'Moderate drizzle',
-        55: 'Dense drizzle',
-        56: 'Light freezing drizzle',
-        57: 'Dense freezing drizzle',
-        61: 'Slight rain',
-        63: 'Moderate rain',
-        65: 'Heavy rain',
-        66: 'Light freezing rain',
-        67: 'Heavy freezing rain',
-        71: 'Slight snow fall',
-        73: 'Moderate snow fall',
-        75: 'Heavy snow fall',
-        77: 'Snow grains',
-        80: 'Slight rain showers',
-        81: 'Moderate rain showers',
-        82: 'Violent rain showers',
-        85: 'Slight snow showers',
-        86: 'Heavy snow showers',
-        95: 'Thunderstorm',
-        96: 'Thunderstorm with slight hail',
-        99: 'Thunderstorm with heavy hail'
-      };
-      return codes[code] || 'Unknown weather'
+        const codes = {
+            0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Fog',
+            48: 'Rime fog', 51: 'Light drizzle', 53: 'Mod. drizzle', 55: 'Dense drizzle',
+            61: 'Slight rain', 63: 'Mod. rain', 65: 'Heavy rain', 71: 'Slight snow',
+            73: 'Mod. snow', 75: 'Heavy snow', 80: 'Rain showers', 81: 'Rain showers',
+            82: 'Violent showers', 85: 'Snow showers', 86: 'Snow showers', 95: 'Thunderstorm',
+            96: 'Thunderstorm', 99: 'Thunderstorm'
+        };
+        return codes[code] || 'Unknown';
     }
 
+
+    // --- Draggable Panel ---
+
     function initDraggablePanel() {
-      let offsetX, offsetY, isDragging = !1;
-      // Only apply drag handle logic on non-mobile screens
-      if (window.innerWidth > 768) {
+        const panel = document.getElementById("settingsPanel");
+        const dragHandle = document.getElementById("dragHandle");
+        let offsetX, offsetY, isDragging = false;
+
         const onDragStart = (e) => {
-          isDragging = !0;
-          const rect = DOM.settingsPanel.getBoundingClientRect();
-          const clientX = e.clientX || e.touches[0].clientX;
-          const clientY = e.clientY || e.touches[0].clientY;
-          offsetX = clientX - rect.left;
-          offsetY = clientY - rect.top;
-          DOM.dragHandle.style.cursor = "grabbing";
-          document.body.style.userSelect = 'none';
-          DOM.settingsPanel.style.transition = 'none';
-          DOM.settingsPanel.style.position = 'fixed'
-        };
-        const onDragMove = (e) => {
-          if (!isDragging) return;
-          e.preventDefault();
-          const clientX = e.clientX || e.touches[0].clientX;
-          const clientY = e.clientY || e.touches[0].clientY;
-          let newLeft = clientX - offsetX;
-          let newTop = clientY - offsetY;
-          const viewportWidth = window.innerWidth;
-          const viewportHeight = window.innerHeight;
-          const panelWidth = DOM.settingsPanel.offsetWidth;
-          const panelHeight = DOM.settingsPanel.offsetHeight;
-          newLeft = Math.max(0, Math.min(newLeft, viewportWidth - panelWidth));
-          newTop = Math.max(0, Math.min(newTop, viewportHeight - panelHeight));
-          DOM.settingsPanel.style.left = `${newLeft}px`;
-          DOM.settingsPanel.style.top = `${newTop}px`;
-          DOM.settingsPanel.style.right = 'auto';
-          DOM.settingsPanel.style.bottom = 'auto'
-        };
-        const onDragEnd = () => {
-          isDragging = !1;
-          DOM.dragHandle.style.cursor = "grab";
-          document.body.style.userSelect = '';
-          DOM.settingsPanel.style.transition = ''
+            isDragging = true;
+            const rect = panel.getBoundingClientRect();
+            const clientX = e.clientX || e.touches[0].clientX;
+            const clientY = e.clientY || e.touches[0].clientY;
+            offsetX = clientX - rect.left;
+            offsetY = clientY - rect.top;
+            dragHandle.style.cursor = "grabbing";
+            document.body.style.userSelect = 'none';
         };
 
-        DOM.dragHandle.addEventListener("mousedown", onDragStart);
+        const onDragMove = (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            const clientX = e.clientX || e.touches[0].clientX;
+            const clientY = e.clientY || e.touches[0].clientY;
+            panel.style.left = `${clientX - offsetX}px`;
+            panel.style.top = `${clientY - offsetY}px`;
+        };
+
+        const onDragEnd = () => {
+            isDragging = false;
+            dragHandle.style.cursor = "grab";
+            document.body.style.userSelect = '';
+        };
+
+        dragHandle.addEventListener("mousedown", onDragStart);
         document.addEventListener("mousemove", onDragMove);
         document.addEventListener("mouseup", onDragEnd);
-        DOM.dragHandle.addEventListener("touchstart", onDragStart, { passive: !1 });
-        document.addEventListener("touchmove", onDragMove, { passive: !1 });
-        document.addEventListener("touchend", onDragEnd)
-      }
+        dragHandle.addEventListener("touchstart", onDragStart, { passive: false });
+        document.addEventListener("touchmove", onDragMove, { passive: false });
+        document.addEventListener("touchend", onDragEnd);
     }
   </script>
 </body>
