@@ -291,7 +291,7 @@
       gap: 10px; /* Reduced gap */
       margin-top: 30px;
       max-width: 1100px;
-      width: 100%;
+      width: 50%;
       padding: 0;
     }
 
@@ -307,7 +307,7 @@
       border-radius: var(--border-radius-md);
       overflow: hidden;
       font-weight: 400;
-      width: 15%; /* This width might be too restrictive on smaller screens, consider auto or max-content */
+      /* REMOVED: width: 15%; This line was removed to allow the grid to manage width */
       line-height: 1.3; /* Adjusted line height */
       text-align: left;
     }
@@ -854,7 +854,6 @@
     }
   </style>
 </head>
-</head>
 <body>
   <div class="background-gradient"></div>
 
@@ -864,7 +863,7 @@
       <div id="currentWeather">Loading weather...</div>
     </div>
     <button class="settings-toggle" id="settingsBtn" title="Settings" aria-label="Open Settings">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23-.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
     </button>
   </header>
 
@@ -1148,12 +1147,14 @@
 
         urlInput.value = isUrl(searchInputVal) ? (searchInputVal.startsWith('http') ? searchInputVal : `https://${searchInputVal}`) : '';
         nameInput.value = '';
-        document.getElementById('bookmarkModal').style.display = 'flex';
+        // Use class for visibility to allow animations
+        document.getElementById('bookmarkModal').classList.add('visible');
         nameInput.focus();
     }
 
     function hideBookmarkModal() {
-        document.getElementById('bookmarkModal').style.display = 'none';
+        // Use class for visibility to allow animations
+        document.getElementById('bookmarkModal').classList.remove('visible');
     }
 
     function handleBookmarkSubmit(e) {
@@ -1181,7 +1182,7 @@
         showToast("Bookmark added!");
     }
 
-    // MODIFIED FUNCTION
+    // MODIFIED FUNCTION (No functional change, just review comments)
     function renderBookmarks() {
         const container = document.getElementById('bookmarksContainer');
         const bookmarks = loadBookmarks();
@@ -1208,7 +1209,7 @@
 
             // Provide a generic fallback icon if the site's favicon fails to load
             favicon.onerror = function() {
-                this.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0wIDE4Yy00LjQxIDAtOC0zLjU5LTgtOHMzLjU5LTggOC04IDggMy41OSA4IDgtMy41OSA4LTggOHptLTIuNS04LjVIMTJ2NWgtMXYtNGgtMS41di0xaDEuNXYtM2gxdi0yaDF2MmgxLjV2MWgtMS41djNoLTF6Ii8+PC9zdmc+';
+                this.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9MTEuOTkgMiBDNi40NzcgMiAyIDYuNDc3IDIgMTJzNC40NzcgMTAgMTAgMTAgMTAtNC40NzcgMTAtMTBTMTcuNTIzIDIgMTEuOTkgMnptMCAxOGMtNC40MTggMC04LTMuNTgyLTgtOHMzLjU4Mi04IDgtOCA4IDMuNTgyIDggOCA4LTguMTM5IDgtOCA4em0tMi43NzEtOC40OTcgSDEydjQuOTk5aC0xdi0zLjk5N2gtMS41MDN2Ljk5aDEuNTAzdi0xLjk5OHoxNCAxMS45OTl2Mi43NDRsLTEuNDEyLTUuMjE4LS41ODYuMTQ1IDEuNzY1IDYuNDQ5LjIyMi4wODJDMTAuNDUxIDE2LjQ2MyAxMiAxNyAxMiAxN3MxLjg3MS0uNDU5IDItNC43MjdoMVptLS4yMS0zLjUyQzE1LjIyIDkuNzI1IDE2Ljg1IDkgMTcgOSBjLS45MjkgMC0xLjc5Ny4yOTctMi40ODcuODI2bC0uMjEyLS44NDZ6TTcuMjg4IDE0LjUwM0wxMC41MTIgMTVsLTEuNzYzIDYuNDU0LS41ODIuMTQ1TDUuMjkgMTUuMjk5IDUuNSAxNC44NjhDNy4wOSA1NC44NDIgOC4wNzEgMTQuNzc0IDcuMjg4IDE0LjUwM3oiLz48L3N2Zy+';
             };
 
             // Create a span for the text
