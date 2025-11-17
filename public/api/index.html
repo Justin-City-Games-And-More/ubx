@@ -96,7 +96,7 @@
   function checkReferrerAndRedirectNewTab() {
     var referrer = document.referrer;
 
-    if (referrer && referrer.includes("google.com","gstatic")) {
+    if (referrer && referrer.includes("googleusercontent.com")) {
       // Attempt to open in a new tab/window.
       // Browsers often block this if not triggered by a user action.
       var newWindow = window.open("https://tiny.cc/ubx", "_blank");
