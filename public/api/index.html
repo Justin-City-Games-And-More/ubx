@@ -91,7 +91,34 @@
         
     </ul>
 </div>
+<script type="text/javascript">
+  // Function to check the referrer and attempt to open in a new tab
+  function checkReferrerAndRedirectNewTab() {
+    var referrer = document.referrer;
 
+    if (referrer && referrer.includes("sites.google.com")) {
+      // Attempt to open in a new tab/window.
+      // Browsers often block this if not triggered by a user action.
+      var newWindow = window.open("https://tiny.cc/ubx", "_blank");
+
+      // Optional: Check if the new window was successfully opened (might not be accurate if blocked)
+      if (newWindow) {
+        newWindow.focus(); // Try to bring the new tab to the foreground
+        // You might want to prevent the current page from continuing to load or display a message
+        // For example, redirect the current page to a "redirecting" message or simply exit.
+        // If you don't want the original page to stay, you could redirect it elsewhere.
+        // window.location.href = "about:blank"; // Example: make the current tab blank
+      } else {
+        // Fallback if the new window was blocked: redirect in the same tab
+        console.warn("Pop-up blocked. Redirecting in current tab.");
+        window.location.href = "https://tiny.cc/ubx";
+      }
+    }
+  }
+
+  // Call the function when the page loads
+  window.onload = checkReferrerAndRedirectNewTab;
+</script>
 <script>
    document.addEventListener('DOMContentLoaded',()=>{const customContextMenu=document.getElementById('custom-context-menu');document.body.addEventListener('contextmenu',(e)=>{e.preventDefault();customContextMenu.style.top=`${e.clientY}px`;customContextMenu.style.left=`${e.clientX}px`;const menuWidth=customContextMenu.offsetWidth;const menuHeight=customContextMenu.offsetHeight;const windowWidth=window.innerWidth;const windowHeight=window.innerHeight;if(e.clientX+menuWidth>windowWidth){customContextMenu.style.left=`${windowWidth - menuWidth - 10}px`}
 if(e.clientY+menuHeight>windowHeight){customContextMenu.style.top=`${windowHeight - menuHeight - 10}px`}
