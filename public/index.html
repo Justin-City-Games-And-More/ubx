@@ -106,6 +106,9 @@
         --ripple-y: 50%;
         --browser-nav-height: 55px; /* New: Height for the unified nav bar */
         --browser-tab-bar-height: 40px; /* Height for the browser's own tabs */
+        /* Root variables for collapsed/expanded sidebar width */
+        --sidebar-width-collapsed: 60px; /* Default width when collapsed */
+        --sidebar-width-expanded: 240px; /* Width on hover/expanded */
       }
     /* ===================================== */
       /* VERTICAL TABS MODE (New Addition)     */
@@ -118,7 +121,8 @@
           "nav nav"
           "tabs content";
         grid-template-rows: var(--browser-nav-height) 1fr;
-        grid-template-columns: 240px 1fr; /* Width of the vertical tab sidebar */
+        grid-template-columns: var(--sidebar-width-collapsed) 1fr; /* Default collapsed width */
+        transition: grid-template-columns var(--transition-speed-normal) var(--transition-easing);
       }
 
       /* Navigation spans the full top width */
@@ -137,9 +141,30 @@
         border-bottom: none;
         border-right: 1px solid var(--border-color);
         background-color: var(--sidebar-bg);
-        overflow-y: auto;
+        overflow-y: hidden; /* Hide scrollbar when collapsed */
         overflow-x: hidden;
         padding: 0.5rem 0;
+        position: relative; /* For absolute positioning of new tab button */
+        transition: width var(--transition-speed-normal) var(--transition-easing);
+      }
+
+      /* Expanded state on hover for the tab container */
+      .browser-ui-wrapper.vertical-layout .browser-tabs-container:hover {
+        width: var(--sidebar-width-expanded); /* Expand the tabs container width */
+        overflow-y: auto; /* Show scrollbar on hover */
+      }
+
+      /* Adjust grid-template-columns on hover for the entire wrapper */
+      /* This allows the content area to shrink as the sidebar expands */
+      .browser-ui-wrapper.vertical-layout .browser-tabs-container:hover {
+        grid-column: 1 / span 1; /* Keep it in the first column */
+        /* You might need to adjust the grid-template-columns of the parent on hover,
+           but modifying the `width` of the `tabs-container` itself is more direct
+           for only expanding that specific element.
+           If the content area isn't shrinking correctly, you may need a more complex grid solution
+           or a JS-based width adjustment for the content area.
+           For now, the `width: var(--sidebar-width-expanded)` on `tabs-container:hover`
+           is the direct approach to expand *only* the sidebar. */
       }
 
       /* Adjust individual tabs for vertical layout */
@@ -151,6 +176,13 @@
         padding: 0.8rem 1rem;
         margin-bottom: 2px;
         border-radius: 0;
+        justify-content: flex-start; /* Align icon/title to start */
+        white-space: nowrap; /* Prevent text wrapping */
+        overflow: hidden; /* Hide overflowing text */
+        text-overflow: ellipsis; /* Add ellipsis for hidden text */
+        display: flex; /* Ensure flex for icon/title arrangement */
+        align-items: center;
+        gap: 0.5rem; /* Space between icon and title */
       }
 
       /* Active state for vertical tabs */
@@ -165,9 +197,40 @@
         background-color: var(--highlight-color);
       }
 
+      /* Always show globe icon in vertical collapsed mode */
+      .browser-ui-wrapper.vertical-layout .browser-tab-icon {
+        opacity: 1;
+        transform: translateX(0);
+        transition: none;
+        font-size: 1.1em; /* Make icon a bit larger */
+        color: var(--text-secondary); /* Default icon color */
+      }
+      .browser-ui-wrapper.vertical-layout .browser-tab.active .browser-tab-icon {
+        color: var(--primary-color); /* Active tab icon color */
+      }
+
+
+      .browser-ui-wrapper.vertical-layout .browser-tab-title,
+      .browser-ui-wrapper.vertical-layout .browser-tab-close {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-10px);
+        transition: opacity var(--transition-speed-fast) ease-out, transform var(--transition-speed-fast) ease-out;
+      }
+
+      .browser-ui-wrapper.vertical-layout .browser-tabs-container:hover .browser-tab-title,
+      .browser-ui-wrapper.vertical-layout .browser-tabs-container:hover .browser-tab-close {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(0);
+        transition: opacity var(--transition-speed-normal) var(--transition-easing) 0.1s, transform var(--transition-speed-normal) var(--transition-easing) 0.1s;
+      }
+
       /* Move new tab button to the bottom of the stack */
       .browser-ui-wrapper.vertical-layout .new-tab-btn {
         width: 100%;
+        position: absolute; /* Place at the bottom */
+        bottom: 0;
         border-left: none;
         border-top: 1px solid var(--border-color);
         text-align: center;
@@ -183,6 +246,11 @@
         .browser-ui-wrapper.vertical-layout {
           display: flex;
           flex-direction: column;
+          /* Reset grid columns when not in vertical-layout */
+          grid-template-columns: 1fr;
+          /* Ensure hover doesn't activate */
+          --sidebar-width-collapsed: 0;
+          --sidebar-width-expanded: 0;
         }
         .browser-ui-wrapper.vertical-layout .browser-tabs-container {
           flex-direction: row;
@@ -190,6 +258,27 @@
           height: var(--browser-tab-bar-height);
           border-right: none;
           border-bottom: 1px solid var(--border-color);
+          /* Reset absolute positioning for mobile */
+          position: static;
+          overflow-y: auto; /* Allow horizontal scrolling */
+        }
+        .browser-ui-wrapper.vertical-layout .browser-tab-icon {
+            opacity: 0; /* Hide icon on mobile horizontal tabs to save space */
+            width: 0; /* Collapse its space */
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .browser-ui-wrapper.vertical-layout .browser-tab-title,
+        .browser-ui-wrapper.vertical-layout .browser-tab-close {
+          opacity: 1; /* Show content on mobile regardless of hover */
+          pointer-events: auto;
+          transform: translateX(0);
+          transition: none; /* No transition on mobile */
+        }
+        .browser-ui-wrapper.vertical-layout .new-tab-btn {
+          position: static; /* Reset position for mobile */
+          border-top: none; /* No top border if part of horizontal flow */
+          border-left: 1px solid var(--border-color); /* Add left border for separation */
         }
       }
       
@@ -240,8 +329,8 @@
         --bg-color: #1a1a2e;
         --card-color: #2a2a44;
         --sidebar-bg: rgba(42, 42, 68, 0.95);
-        --text-primary: #e0e0f0;
-        --text-secondary: #a0a0c0;
+        --text-primary: #f0f6fc;
+        --text-secondary: #8b949e;
         --border-color: #3b3b5c;
         --primary-color: #bb86fc;
         --primary-hover: #9c27b0;
@@ -1158,6 +1247,10 @@
       /* ===================================== */
     
       @media (max-width: 800px) {
+        .browser-ui-wrapper.vertical-layout .new-tab-btn,
+        .browser-ui-wrapper.vertical-layout .browser-tab-icon {
+          display: none; /* Hide icon and new tab button on small screens */
+        }
         #app-container {
           width: 100vw;
           height: 100vh;
@@ -1242,7 +1335,7 @@
       (function () {
         const LOCAL_STORAGE_KEY = 'ubxUpdateModalNextShowTime';
         const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
-        const UPDATE_URL = 'https://link.servehttp.com/'; // The new URL to open
+        const UPDATE_URL = '/'; // The new URL to open
     
         const theme = { // This theme object is used by the modal, keep it.
           "--bg-color": "#0d1117",
@@ -2649,6 +2742,7 @@
           tabButton.classList.add("browser-tab");
           tabButton.dataset.tabId = tabId;
           tabButton.innerHTML = `
+            <i class="fas fa-globe browser-tab-icon"></i>
             <span class="browser-tab-title">Loading...</span>
             <button class="browser-tab-close" title="Close Tab">
               <i class="fas fa-times"></i>
@@ -3020,6 +3114,7 @@
     if (isVertical) {
       browserUiWrapper.classList.add('vertical-layout');
       if (verticalTabsToggle) verticalTabsToggle.checked = true;
+      document.documentElement.style.setProperty('--sidebar-width-collapsed', '60px'); // Ensure this is set
     }
 
     // 2. Attach Listener
@@ -3419,3 +3514,4 @@
    
   
   </body>
+</html>
