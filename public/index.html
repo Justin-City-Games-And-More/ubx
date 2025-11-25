@@ -107,7 +107,135 @@
         --browser-nav-height: 55px; /* New: Height for the unified nav bar */
         --browser-tab-bar-height: 40px; /* Height for the browser's own tabs */
       }
-    
+    /* ===================================== */
+      /* VERTICAL TABS MODE (New Addition)     */
+      /* ===================================== */
+      
+      /* When vertical mode is active, switch from Flex to Grid */
+      .browser-ui-wrapper.vertical-layout {
+        display: grid;
+        grid-template-areas:
+          "nav nav"
+          "tabs content";
+        grid-template-rows: var(--browser-nav-height) 1fr;
+        grid-template-columns: 240px 1fr; /* Width of the vertical tab sidebar */
+      }
+
+      /* Navigation spans the full top width */
+      .browser-ui-wrapper.vertical-layout .unified-nav-bar {
+        grid-area: nav;
+        width: 100%;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      /* Tabs move to the left side */
+      .browser-ui-wrapper.vertical-layout .browser-tabs-container {
+        grid-area: tabs;
+        flex-direction: column; /* Stack tabs vertically */
+        width: 100%;
+        height: 100%;
+        border-bottom: none;
+        border-right: 1px solid var(--border-color);
+        background-color: var(--sidebar-bg);
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 0.5rem 0;
+      }
+
+      /* Adjust individual tabs for vertical layout */
+      .browser-ui-wrapper.vertical-layout .browser-tab {
+        width: 100%;
+        max-width: none; /* Remove width limit */
+        border-right: none;
+        border-bottom: 1px solid transparent; /* Cleaner look */
+        padding: 0.8rem 1rem;
+        margin-bottom: 2px;
+        border-radius: 0;
+      }
+
+      /* Active state for vertical tabs */
+      .browser-ui-wrapper.vertical-layout .browser-tab.active {
+        background-color: var(--highlight-color);
+        border-bottom: 1px solid transparent;
+        border-left: 3px solid var(--primary-color); /* Indicator on left */
+        margin-bottom: 2px;
+      }
+
+      .browser-ui-wrapper.vertical-layout .browser-tab:hover {
+        background-color: var(--highlight-color);
+      }
+
+      /* Move new tab button to the bottom of the stack */
+      .browser-ui-wrapper.vertical-layout .new-tab-btn {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+        text-align: center;
+        padding: 1rem;
+      }
+
+      .browser-ui-wrapper.vertical-layout .browser-iframe-view {
+        grid-area: content;
+      }
+
+      /* Disable vertical tabs on mobile to save space */
+      @media (max-width: 800px) {
+        .browser-ui-wrapper.vertical-layout {
+          display: flex;
+          flex-direction: column;
+        }
+        .browser-ui-wrapper.vertical-layout .browser-tabs-container {
+          flex-direction: row;
+          width: 100%;
+          height: var(--browser-tab-bar-height);
+          border-right: none;
+          border-bottom: 1px solid var(--border-color);
+        }
+      }
+      
+      /* Toggle Switch Styles for Settings */
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--border-color);
+        transition: .4s;
+        border-radius: 34px;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+      }
+      input:checked + .slider {
+        background-color: var(--primary-color);
+      }
+      input:focus + .slider {
+        box-shadow: 0 0 1px var(--primary-color);
+      }
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
       .dark-theme {
         --bg-color: #1a1a2e;
         --card-color: #2a2a44;
@@ -2878,7 +3006,38 @@
         const themeCreator = new ThemeCreator(themeManager)
     
         const browserManager = new BrowserManager(); // This now controls app panels
-    
+    // ===============================================
+    // PASTE YOUR VERTICAL TABS LOGIC HERE
+    // ===============================================
+
+    // --- Vertical Tabs Logic ---
+    const verticalTabsToggle = document.getElementById('verticalTabsToggle');
+    const browserUiWrapper = document.querySelector('.browser-ui-wrapper');
+    const VERTICAL_TABS_KEY = 'ubx_vertical_tabs_enabled';
+
+    // 1. Load saved state
+    const isVertical = localStorage.getItem(VERTICAL_TABS_KEY) === 'true';
+    if (isVertical) {
+      browserUiWrapper.classList.add('vertical-layout');
+      if (verticalTabsToggle) verticalTabsToggle.checked = true;
+    }
+
+    // 2. Attach Listener
+    if (verticalTabsToggle) {
+      verticalTabsToggle.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          browserUiWrapper.classList.add('vertical-layout');
+          localStorage.setItem(VERTICAL_TABS_KEY, 'true');
+        } else {
+          browserUiWrapper.classList.remove('vertical-layout');
+          localStorage.setItem(VERTICAL_TABS_KEY, 'false');
+        }
+      });
+    }
+
+    // ===============================================
+    // END PASTE
+    // ===============================================
         const gamesFullscreen = new FullscreenHandler("gamesFullscreenBtn", "gamesIframe")
         const bFullscreen = new FullscreenHandler("bFullscreenBtn", "bIframe")
     
@@ -3151,6 +3310,15 @@
             <!-- Section: Customization -->
             <h4 class="settings-section-title">Customization</h4>
             <div class="setting-card">
+                  <!-- Vertical Tabs Toggle -->
+              <div class="setting-item">
+                <span class="setting-label">Vertical Tabs</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="verticalTabsToggle">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
               <div class="setting-item vertical-setting">
                 <span class="setting-label">Appearance Theme</span>
                 <div class="theme-selector vertical-theme-selector">
