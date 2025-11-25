@@ -11,9 +11,8 @@ class UBXNewsDialog {
         title: "UBX News!",
         storageKey: "hideUBXNewsDialog", // Unique key for this standalone dialog
         content: `
-          <h2>Welcome to UBX v7.0.0!</h2>
-          <p>We're thrilled to announce a major update. UBX v7.0.0 has been released, bringing a completely modernized interface and enhanced performance to stop censorship and provide you with seamless, free browsing.</p>
-          <p>Our team has worked hard to revamp the entire site, focusing on a cleaner design, smoother navigation, and even more robust anti-censorship capabilities.</p>
+          <h2>Welcome to UBX v7.2.0!</h2>
+          <p>This new UBX Version fixes MANY bugs and will add new features!</p>
           <p>Thank you for being a part of the UBX community! We hope you enjoy the new experience.</p>
           <p>Best regards,<br>The UBX Team</p>
         `,
