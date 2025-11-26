@@ -3,25 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Removed jQuery as it's no longer used by the refactored code -->
     <title>Home</title>
 
     <!-- Modern Favicon -->
-    <link
-      rel="icon"
-      href="https://www.gstatic.com/classroom/favicon.ico"
-    />
+    <link rel="icon" href="https://www.gstatic.com/classroom/favicon.ico" />
 
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
+
     <script src="https://cdn.jsdelivr.net/gh/Parcoil/cloak@main/src/index.min.js"></script>
     <script src="/check.js"></script>
     <script>
       // Get the current URL
       const urlParams = new URLSearchParams(window.location.search);
-    
+
       // Check if 'nocloak' parameter exists in the URL
       if (!urlParams.has('nocloak')) {
         // If 'nocloak' is not present, create and append the script
@@ -31,8 +27,6 @@
       }
     </script>
     <script src="/error.js"></script>
-
-
 
     <!-- External CSS -->
     <!-- Font Awesome 6.5.2 is good, no change -->
@@ -50,7 +44,7 @@
        * Pure CSS implementation with modern features
        * MODERNIZED BROWSER & MERGED NAVIGATION
        */
-    
+
       /* ===================================== */
       /* 0. ROOT VARIABLES & GLOBAL DEFAULTS   */
       /* ===================================== */
@@ -74,7 +68,7 @@
         --glass-transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         --glass-transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         --glass-transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        --font-main: "Inter", sans-serif;
+        --font-main: 'Inter', sans-serif;
         --radius-small: 8px;
         --radius-medium: 12px;
         --radius-large: 20px;
@@ -109,20 +103,28 @@
         /* Root variables for collapsed/expanded sidebar width */
         --sidebar-width-collapsed: 60px; /* Default width when collapsed */
         --sidebar-width-expanded: 240px; /* Width on hover/expanded */
+
+        /* Tab Group Colors */
+        --group-color-red: #ff4d4f;
+        --group-color-green: #52c41a;
+        --group-color-blue: #1890ff;
+        --group-color-yellow: #fadb14;
+        --group-color-purple: #722ed1;
       }
-    /* ===================================== */
+      /* ===================================== */
       /* VERTICAL TABS MODE (New Addition)     */
       /* ===================================== */
-      
+
       /* When vertical mode is active, switch from Flex to Grid */
       .browser-ui-wrapper.vertical-layout {
         display: grid;
         grid-template-areas:
-          "nav nav"
-          "tabs content";
+          'nav nav'
+          'tabs content';
         grid-template-rows: var(--browser-nav-height) 1fr;
         grid-template-columns: var(--sidebar-width-collapsed) 1fr; /* Default collapsed width */
-        transition: grid-template-columns var(--transition-speed-normal) var(--transition-easing);
+        transition: grid-template-columns var(--transition-speed-normal)
+          var(--transition-easing);
       }
 
       /* Navigation spans the full top width */
@@ -145,7 +147,8 @@
         overflow-x: hidden;
         padding: 0.5rem 0;
         position: relative; /* For absolute positioning of new tab button */
-        transition: width var(--transition-speed-normal) var(--transition-easing);
+        transition: width var(--transition-speed-normal)
+          var(--transition-easing);
       }
 
       /* Expanded state on hover for the tab container */
@@ -209,32 +212,139 @@
         color: var(--primary-color); /* Active tab icon color */
       }
 
-
       .browser-ui-wrapper.vertical-layout .browser-tab-title,
       .browser-ui-wrapper.vertical-layout .browser-tab-close {
         opacity: 0;
         pointer-events: none;
         transform: translateX(-10px);
-        transition: opacity var(--transition-speed-fast) ease-out, transform var(--transition-speed-fast) ease-out;
+        transition: opacity var(--transition-speed-fast) ease-out,
+          transform var(--transition-speed-fast) ease-out;
       }
 
-      .browser-ui-wrapper.vertical-layout .browser-tabs-container:hover .browser-tab-title,
-      .browser-ui-wrapper.vertical-layout .browser-tabs-container:hover .browser-tab-close {
+      .browser-ui-wrapper.vertical-layout
+        .browser-tabs-container:hover
+        .browser-tab-title,
+      .browser-ui-wrapper.vertical-layout
+        .browser-tabs-container:hover
+        .browser-tab-close {
         opacity: 1;
         pointer-events: auto;
         transform: translateX(0);
-        transition: opacity var(--transition-speed-normal) var(--transition-easing) 0.1s, transform var(--transition-speed-normal) var(--transition-easing) 0.1s;
+        transition: opacity var(--transition-speed-normal)
+            var(--transition-easing) 0.1s,
+          transform var(--transition-speed-normal) var(--transition-easing) 0.1s;
       }
 
       /* Move new tab button to the bottom of the stack */
-      .browser-ui-wrapper.vertical-layout .new-tab-btn {
+      .browser-ui-wrapper.vertical-layout .new-tab-btn,
+      .browser-ui-wrapper.vertical-layout .new-tab-group-btn {
         width: 100%;
-        position: absolute; /* Place at the bottom */
-        bottom: 0;
         border-left: none;
-        border-top: 1px solid var(--border-color);
         text-align: center;
         padding: 1rem;
+        border-top: 1px solid var(--border-color); /* Add a border to separate from tabs */
+        margin-top: 0.5rem; /* Space from last tab/group */
+        flex-shrink: 0; /* Prevent from shrinking */
+      }
+
+      /* For vertical layout, ensure tab groups also stack vertically */
+      .browser-ui-wrapper.vertical-layout .browser-tab-group {
+        width: 100%;
+        max-width: none;
+        flex-direction: column; /* Stack tabs inside group vertically */
+        align-items: flex-start;
+        padding: 0; /* Remove group padding to let individual tabs handle it */
+        margin-bottom: 5px; /* Space between groups */
+        border-right: none;
+        border-left: 3px solid transparent; /* Group indicator */
+        border-radius: 0;
+      }
+
+      .browser-ui-wrapper.vertical-layout .browser-tab-group.active {
+        border-left: 3px solid var(--primary-color);
+      }
+
+      .browser-ui-wrapper.vertical-layout .browser-tab-group-header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem 1rem; /* Padding for header */
+        color: var(--text-primary);
+        background-color: var(--card-color);
+        border-bottom: 1px solid var(--border-color); /* Separator from tabs */
+        cursor: pointer;
+        font-weight: 600;
+        border-radius: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .browser-ui-wrapper.vertical-layout .browser-tab-group-header:hover {
+        background-color: var(--highlight-color);
+      }
+
+      .browser-ui-wrapper.vertical-layout .browser-tab-group-tabs {
+        width: 100%;
+        flex-direction: column;
+        padding-top: 5px; /* Space from header */
+      }
+
+      /* Adjust tabs within a vertical group */
+      .browser-ui-wrapper.vertical-layout .browser-tab-group-tabs .browser-tab {
+        padding-left: 2rem; /* Indent tabs inside groups */
+        margin-bottom: 2px;
+        border-left: none; /* No individual border for tabs in groups */
+      }
+      .browser-ui-wrapper.vertical-layout
+        .browser-tab-group-tabs
+        .browser-tab.active {
+        border-left: 3px solid var(--primary-color);
+        padding-left: calc(2rem - 3px); /* Adjust for border */
+      }
+
+      .browser-ui-wrapper.vertical-layout .browser-tab-group-name {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-10px);
+        transition: opacity var(--transition-speed-fast) ease-out,
+          transform var(--transition-speed-fast) ease-out;
+      }
+
+      .browser-ui-wrapper.vertical-layout
+        .browser-tabs-container:hover
+        .browser-tab-group-name {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(0);
+        transition: opacity var(--transition-speed-normal)
+            var(--transition-easing) 0.1s,
+          transform var(--transition-speed-normal) var(--transition-easing) 0.1s;
+      }
+
+      /* Hide icon and close button in collapsed vertical groups initially */
+      .browser-ui-wrapper.vertical-layout
+        .browser-tab-group-header
+        .fa-chevron-down,
+      .browser-ui-wrapper.vertical-layout
+        .browser-tab-group-header
+        .group-close-btn {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Show them on hover */
+      .browser-ui-wrapper.vertical-layout
+        .browser-tabs-container:hover
+        .browser-tab-group-header
+        .fa-chevron-down,
+      .browser-ui-wrapper.vertical-layout
+        .browser-tabs-container:hover
+        .browser-tab-group-header
+        .group-close-btn {
+        opacity: 1;
+        pointer-events: auto;
       }
 
       .browser-ui-wrapper.vertical-layout .browser-iframe-view {
@@ -243,45 +353,80 @@
 
       /* Disable vertical tabs on mobile to save space */
       @media (max-width: 800px) {
-        .browser-ui-wrapper.vertical-layout {
-          display: flex;
-          flex-direction: column;
-          /* Reset grid columns when not in vertical-layout */
-          grid-template-columns: 1fr;
-          /* Ensure hover doesn't activate */
-          --sidebar-width-collapsed: 0;
-          --sidebar-width-expanded: 0;
+        .browser-ui-wrapper.vertical-layout .new-tab-btn,
+        .browser-ui-wrapper.vertical-layout .browser-tab-icon {
+          display: none; /* Hide icon and new tab button on small screens */
         }
-        .browser-ui-wrapper.vertical-layout .browser-tabs-container {
-          flex-direction: row;
+        #app-container {
+          width: 100vw;
+          height: 100vh;
+          margin: 0;
+          border-radius: 0;
+          padding-bottom: 0;
+        }
+
+        .unified-nav-bar {
+          padding: 0.4rem 0.5rem;
+          height: 50px;
+        }
+
+        .nav-icon-btn {
+          font-size: 1rem;
+          padding: 0.5rem;
+        }
+
+        .url-input {
+          margin: 0 0.5rem;
+          padding: 0.5rem 0.8rem;
+          font-size: 0.9rem;
+        }
+
+        .browser-tabs-container {
+          height: 35px;
+        }
+
+        .browser-tab {
+          padding: 0.3rem 0.6rem;
+          font-size: 0.8rem;
+          max-width: 150px;
+          min-width: 80px;
+        }
+
+        .browser-tab-title {
+          max-width: 90px;
+        }
+
+        .browser-tab-close {
+          font-size: 0.7rem;
+        }
+
+        .new-tab-btn {
+          font-size: 1rem;
+          padding: 0.5rem 0.7rem;
+        }
+
+        .sidebar {
           width: 100%;
-          height: var(--browser-tab-bar-height);
           border-right: none;
           border-bottom: 1px solid var(--border-color);
-          /* Reset absolute positioning for mobile */
-          position: static;
-          overflow-y: auto; /* Allow horizontal scrolling */
+          padding: 1rem;
+          max-height: 50vh;
         }
-        .browser-ui-wrapper.vertical-layout .browser-tab-icon {
-            opacity: 0; /* Hide icon on mobile horizontal tabs to save space */
-            width: 0; /* Collapse its space */
-            overflow: hidden;
-            pointer-events: none;
+
+        .settings-content {
+          padding: 0 1rem; /* Adjust padding for mobile */
         }
-        .browser-ui-wrapper.vertical-layout .browser-tab-title,
-        .browser-ui-wrapper.vertical-layout .browser-tab-close {
-          opacity: 1; /* Show content on mobile regardless of hover */
-          pointer-events: auto;
-          transform: translateX(0);
-          transition: none; /* No transition on mobile */
+
+        .settings-content h1.header-title {
+          font-size: 1.8rem;
+          margin-bottom: 1.5rem;
         }
-        .browser-ui-wrapper.vertical-layout .new-tab-btn {
-          position: static; /* Reset position for mobile */
-          border-top: none; /* No top border if part of horizontal flow */
-          border-left: 1px solid var(--border-color); /* Add left border for separation */
+
+        .settings-back-button {
+          margin-bottom: 1.5rem;
         }
       }
-      
+
       /* Toggle Switch Styles for Settings */
       .toggle-switch {
         position: relative;
@@ -302,18 +447,18 @@
         right: 0;
         bottom: 0;
         background-color: var(--border-color);
-        transition: .4s;
+        transition: 0.4s;
         border-radius: 34px;
       }
       .slider:before {
         position: absolute;
-        content: "";
+        content: '';
         height: 16px;
         width: 16px;
         left: 4px;
         bottom: 4px;
         background-color: white;
-        transition: .4s;
+        transition: 0.4s;
         border-radius: 50%;
       }
       input:checked + .slider {
@@ -337,9 +482,10 @@
         --shadow-color: rgba(0, 0, 0, 0.4);
         --highlight-color: rgba(187, 134, 252, 0.12);
         --spotlight-color: rgba(187, 134, 252, 0.18);
-        --map-filter: invert(0.9) hue-rotate(200deg) brightness(1.2) contrast(1.1);
+        --map-filter: invert(0.9) hue-rotate(200deg) brightness(1.2)
+          contrast(1.1);
       }
-    
+
       .liquid-theme {
         --bg-color: transparent;
         --card-color: rgba(255, 255, 255, 0.12);
@@ -354,16 +500,22 @@
         --shadow-color: rgba(0, 0, 0, 0.6);
         --highlight-color: rgba(0, 230, 230, 0.15);
         --spotlight-color: rgba(0, 230, 230, 0.2);
-        --map-filter: invert(0.9) hue-rotate(180deg) brightness(1.5) contrast(1.2);
-        background: linear-gradient(225deg, #1e7bff 0%, #00bcd4 50%, #1e7bff 100%);
+        --map-filter: invert(0.9) hue-rotate(180deg) brightness(1.5)
+          contrast(1.2);
+        background: linear-gradient(
+          225deg,
+          #1e7bff 0%,
+          #00bcd4 50%,
+          #1e7bff 100%
+        );
         background-size: 400% 400%;
         animation: liquid-gradient 18s ease-in-out infinite;
       }
-    
+
       /* ===================================== */
       /* 0.1. BASE STYLES & GLOBAL RESETS      */
       /* ===================================== */
-    
+
       *,
       *::before,
       *::after {
@@ -371,12 +523,12 @@
         padding: 0;
         box-sizing: border-box;
       }
-    
+
       html {
         height: 100%;
         scroll-behavior: smooth;
       }
-    
+
       body {
         min-height: 100vh;
         width: 100vw;
@@ -389,34 +541,36 @@
         overflow: hidden; /* Only body overflows here */
         position: relative;
         transition:
-          background-color var(--transition-speed-normal) var(--transition-easing),
+          background-color var(--transition-speed-normal)
+            var(--transition-easing),
           color var(--transition-speed-normal) var(--transition-easing),
           border-color var(--transition-speed-normal) var(--transition-easing),
           box-shadow var(--transition-speed-normal) var(--transition-easing);
       }
-    
+
       ::-webkit-scrollbar {
         width: 10px;
         height: 10px;
       }
-    
+
       ::-webkit-scrollbar-track {
         background: var(--card-color);
         border-radius: var(--radius-small);
         box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.05);
       }
-    
+
       ::-webkit-scrollbar-thumb {
         background-color: var(--border-color);
         border-radius: var(--radius-small);
         border: 2px solid var(--card-color);
-        transition: background-color var(--transition-speed-fast) var(--transition-easing);
+        transition: background-color var(--transition-speed-fast)
+          var(--transition-easing);
       }
-    
+
       ::-webkit-scrollbar-thumb:hover {
         background-color: var(--primary-color);
       }
-    
+
       :focus:not(:focus-visible) {
         outline: none;
       }
@@ -425,11 +579,11 @@
         outline-offset: 3px;
         border-radius: var(--radius-small);
       }
-    
+
       /* ===================================== */
       /* 1. LIQUID GLASS CORE EFFECT           */
       /* ===================================== */
-    
+
       .liquid-glass {
         position: relative;
         background: rgba(var(--glass-bg-base), var(--glass-opacity));
@@ -445,20 +599,26 @@
         transform: translateZ(0);
         will-change: transform, box-shadow;
       }
-    
+
       .liquid-glass-nav {
         backdrop-filter: blur(var(--glass-blur-light)) saturate(180%);
         -webkit-backdrop-filter: blur(var(--glass-blur-light)) saturate(180%);
-        background-color: rgba(var(--glass-bg-base), var(--glass-opacity-light));
+        background-color: rgba(
+          var(--glass-bg-base),
+          var(--glass-opacity-light)
+        );
         border: 1px solid rgba(255, 255, 255, 0.3);
         box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
       }
       .dark-theme .liquid-glass-nav {
-        background-color: rgba(var(--glass-bg-dark-base), var(--glass-opacity-light));
+        background-color: rgba(
+          var(--glass-bg-dark-base),
+          var(--glass-opacity-light)
+        );
         border: 1px solid rgba(255, 255, 255, 0.1);
       }
       .liquid-glass::before {
-        content: "";
+        content: '';
         position: absolute;
         inset: 0;
         background: linear-gradient(
@@ -472,28 +632,29 @@
         transition: opacity var(--glass-transition-fast);
         z-index: 1;
       }
-    
+
       .liquid-glass:hover::before {
         opacity: 1;
       }
-    
+
       .liquid-glass-reactive {
         transform: translate3d(
           calc(var(--parallax-mouse-x) * var(--parallax-strength)),
           calc(var(--parallax-mouse-y) * var(--parallax-strength)),
           0
         );
-        transition: transform var(--transition-speed-normal) var(--transition-easing);
+        transition: transform var(--transition-speed-normal)
+          var(--transition-easing);
         will-change: transform;
       }
-    
+
       .liquid-glass-ripple {
         position: relative;
         overflow: hidden;
       }
-    
+
       .liquid-glass-ripple::after {
-        content: "";
+        content: '';
         position: absolute;
         top: var(--ripple-y);
         left: var(--ripple-x);
@@ -509,14 +670,14 @@
           height 0.5s ease-out,
           opacity 0.5s ease-out;
       }
-    
+
       .liquid-glass-ripple:active::after {
         width: 200%;
         height: 200%;
         opacity: 1;
         transition: none;
       }
-    
+
       .liquid-glass-ripple:not(:active)::after {
         width: 0;
         height: 0;
@@ -526,11 +687,11 @@
           height 0.5s ease-out,
           opacity 0.5s ease-out;
       }
-    
+
       /* ===================================== */
       /* 2. APP LAYOUT                         */
       /* ===================================== */
-    
+
       #app-container {
         display: flex;
         flex-direction: column;
@@ -548,13 +709,13 @@
         z-index: 1;
         padding-bottom: 0; /* No bottom padding needed */
       }
-    
+
       #tab-content-container {
         flex: 1;
         position: relative;
         overflow: hidden;
       }
-    
+
       .tab-panel {
         position: absolute;
         top: 0;
@@ -569,17 +730,17 @@
         /* Ensure content within panel can scroll if needed */
         overflow-y: auto;
       }
-    
+
       .tab-panel.active {
         opacity: 1;
         visibility: visible;
         z-index: 1;
       }
-    
+
       /* ===================================== */
       /* 3. CLIENT CONTAINER & LAYOUT          */
       /* ===================================== */
-    
+
       /* These were used by old VPN/Games/Labs structure, mostly obsolete now */
       .client-container {
         width: 100%;
@@ -587,13 +748,13 @@
         display: flex;
         position: relative;
       }
-    
+
       .main-view {
         display: flex;
         width: 100%;
         height: 100%;
       }
-    
+
       /* Sidebar styling retained for settings/other future content (e.g., Labs) */
       .sidebar {
         background-color: var(--sidebar-bg);
@@ -610,7 +771,7 @@
         width: 350px;
         animation: slideInLeft 0.8s var(--transition-easing) forwards;
       }
-    
+
       /* Content styling retained for settings/other future content (e.g., Labs) */
       .content {
         display: flex;
@@ -622,16 +783,17 @@
         overflow-y: auto;
         animation: slideUp 0.8s var(--transition-easing) forwards;
       }
-    
+
       /* ===================================== */
       /* 4. MODERNIZED BROWSER UI              */
       /* ===================================== */
-    
-      #vpn-tab { /* The browser panel */
+
+      #vpn-tab {
+        /* The browser panel */
         padding: 0; /* Remove internal padding to allow browser UI to fill */
         overflow-y: hidden; /* Browser content handles its own scroll */
       }
-    
+
       .browser-ui-wrapper {
         display: flex;
         flex-direction: column;
@@ -643,8 +805,9 @@
         border: none;
         box-shadow: none;
       }
-    
-      .unified-nav-bar { /* NEW: Merged browser + global nav */
+
+      .unified-nav-bar {
+        /* NEW: Merged browser + global nav */
         display: flex;
         align-items: center;
         padding: 0.5rem 0.8rem;
@@ -656,8 +819,9 @@
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         z-index: 100; /* Ensure nav is above browser tabs */
       }
-    
-      .nav-icon-btn { /* Style for all unified nav buttons */
+
+      .nav-icon-btn {
+        /* Style for all unified nav buttons */
         background: none;
         border: none;
         color: var(--text-secondary);
@@ -667,14 +831,15 @@
         border-radius: var(--radius-small);
         transition:
           color var(--transition-speed-fast) var(--transition-easing),
-          background-color var(--transition-speed-fast) var(--transition-easing),
+          background-color var(--transition-speed-fast)
+            var(--transition-easing),
           transform var(--transition-speed-fast) var(--transition-easing);
         display: flex; /* For centering icon */
         align-items: center;
         justify-content: center;
         flex-shrink: 0; /* Prevent shrinking */
       }
-    
+
       .nav-icon-btn:hover:not(:disabled) {
         color: var(--primary-color);
         background-color: var(--highlight-color);
@@ -683,15 +848,16 @@
       .nav-icon-btn:active:not(:disabled) {
         transform: translateY(0) scale(1);
       }
-    
+
       .nav-icon-btn:disabled {
         color: var(--text-secondary);
         opacity: 0.5;
         cursor: not-allowed;
         background-color: transparent;
       }
-    
-      .url-input { /* Styled for the new unified nav bar */
+
+      .url-input {
+        /* Styled for the new unified nav bar */
         flex-grow: 1;
         margin: 0 0.8rem;
         padding: 0.6rem 1rem;
@@ -702,17 +868,21 @@
         font-size: 0.95rem;
         box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.05);
         transition:
-          border-color var(--transition-speed-fast) var(--transition-easing),
+          border-color var(--transition-speed-fast)
+            var(--transition-easing),
           box-shadow var(--transition-speed-fast) var(--transition-easing);
       }
-    
+
       .url-input:focus {
         outline: none;
         border-color: var(--primary-color);
-        box-shadow: 0 0 0 2px var(--highlight-color), inset 0 1px 4px rgba(0, 0, 0, 0.1);
+        box-shadow:
+          0 0 0 2px var(--highlight-color),
+          inset 0 1px 4px rgba(0, 0, 0, 0.1);
       }
-    
-      .browser-tabs-container { /* The strip of tabs, below unified nav */
+
+      .browser-tabs-container {
+        /* The strip of tabs, below unified nav */
         display: flex;
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -722,6 +892,7 @@
         height: var(--browser-tab-bar-height);
         flex-shrink: 0;
         z-index: 99; /* Below unified nav, above iframes */
+        padding-left: 5px; /* Added for spacing */
       }
       .browser-tabs-container::-webkit-scrollbar {
         height: 6px;
@@ -736,8 +907,7 @@
       .browser-tabs-container::-webkit-scrollbar-thumb:hover {
         background-color: var(--primary-color);
       }
-    
-    
+
       .browser-tab {
         flex-shrink: 0;
         display: flex;
@@ -748,25 +918,27 @@
         border-right: 1px solid var(--border-color);
         color: var(--text-secondary);
         font-size: 0.85rem;
-        transition: background-color var(--transition-speed-fast) var(--transition-easing),
-                    color var(--transition-speed-fast) var(--transition-easing);
+        transition:
+          background-color var(--transition-speed-fast)
+            var(--transition-easing),
+          color var(--transition-speed-fast) var(--transition-easing);
         position: relative;
         max-width: 180px; /* Max width for individual tabs */
         min-width: 100px;
       }
-    
+
       .browser-tab.active {
         background-color: var(--bg-color);
         color: var(--text-primary);
         border-bottom: 2px solid var(--primary-color);
         margin-bottom: -1px; /* Overlap border for active tab */
       }
-    
+
       .browser-tab:hover {
         background-color: var(--highlight-color);
         color: var(--primary-color);
       }
-    
+
       .browser-tab-title {
         white-space: nowrap;
         overflow: hidden;
@@ -774,7 +946,7 @@
         flex-grow: 1; /* Allow title to take available space */
         margin-right: 0.5rem;
       }
-    
+
       .browser-tab-close {
         background: none;
         border: none;
@@ -784,17 +956,20 @@
         margin-left: 0.5rem;
         padding: 0.5rem;
         border-radius: 10%;
-        transition: background-color var(--transition-speed-fast) var(--transition-easing),
-                    color var(--transition-speed-fast) var(--transition-easing);
+        transition:
+          background-color var(--transition-speed-fast)
+            var(--transition-easing),
+          color var(--transition-speed-fast) var(--transition-easing);
       }
-    
-    
+
       .browser-tab-close:hover {
         background-color: var(--primary-color);
         color: #fff;
       }
-    
-      .new-tab-btn { /* New tab button within the browser tabs bar */
+
+      .new-tab-btn,
+      .new-tab-group-btn {
+        /* New tab button within the browser tabs bar */
         background: none;
         border: none;
         color: var(--text-secondary);
@@ -803,21 +978,25 @@
         padding: 0.6rem 0.8rem;
         border-left: 1px solid var(--border-color);
         flex-shrink: 0;
-        transition: color var(--transition-speed-fast) var(--transition-easing),
-                    background-color var(--transition-speed-fast) var(--transition-easing);
+        transition:
+          color var(--transition-speed-fast) var(--transition-easing),
+          background-color var(--transition-speed-fast)
+            var(--transition-easing);
       }
-    
-      .new-tab-btn:hover {
+
+      .new-tab-btn:hover,
+      .new-tab-group-btn:hover {
         color: var(--primary-color);
         background-color: var(--highlight-color);
       }
-    
-      .browser-iframe-view { /* Container for actual iframes */
+
+      .browser-iframe-view {
+        /* Container for actual iframes */
         flex-grow: 1;
         position: relative;
         overflow: hidden;
       }
-    
+
       .browser-tab-iframe {
         position: absolute;
         top: 0;
@@ -828,11 +1007,129 @@
         background-color: var(--bg-color); /* Fallback bg for iframe content */
         border: none;
       }
-    
+
       .browser-tab-iframe.active {
         visibility: visible;
       }
-    
+
+      /* ===================================== */
+      /* 4.1. TAB GROUPS                       */
+      /* ===================================== */
+      .browser-tab-group {
+        display: flex;
+        flex-direction: column; /* Stack header and tabs vertically */
+        background-color: var(--card-color);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-small);
+        margin-right: 8px; /* Space between groups and next tab/group */
+        flex-shrink: 0;
+        overflow: hidden;
+        min-width: 150px;
+        max-width: 250px;
+        transition: all var(--transition-speed-fast) var(--transition-easing);
+      }
+
+      .browser-tab-group.active {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px var(--highlight-color);
+      }
+
+      .browser-tab-group-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.4rem 0.8rem;
+        background-color: var(--card-color);
+        border-bottom: 1px solid var(--border-color);
+        color: var(--text-primary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none; /* Prevent text selection on group header click */
+        position: relative;
+      }
+
+      .browser-tab-group-header:hover {
+        background-color: var(--highlight-color);
+      }
+
+      .browser-tab-group-color-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 8px;
+        flex-shrink: 0;
+      }
+
+      .browser-tab-group-name {
+        flex-grow: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-right: 5px;
+        position: relative;
+      }
+
+      .browser-tab-group-name.editable input {
+        width: 100%;
+        border: 1px solid var(--primary-color);
+        padding: 2px 5px;
+        border-radius: 3px;
+        font-size: 0.85rem;
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+      }
+
+      .browser-tab-group-controls {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .browser-tab-group-controls button {
+        background: none;
+        border: none;
+        color: var(--text-secondary);
+        font-size: 0.75rem;
+        cursor: pointer;
+        padding: 3px;
+        border-radius: 3px;
+      }
+
+      .browser-tab-group-controls button:hover {
+        background-color: var(--primary-color);
+        color: #fff;
+      }
+
+      .browser-tab-group-tabs {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        max-height: 500px; /* Arbitrary max height for animation */
+      }
+
+      .browser-tab-group-tabs.collapsed {
+        max-height: 0;
+        visibility: hidden;
+      }
+
+      /* Adjust individual tabs within a group */
+      .browser-tab-group-tabs .browser-tab {
+        border-right: none; /* Group already has a border */
+        border-bottom: 1px solid var(--border-color);
+        padding-left: 1.5rem; /* Indent grouped tabs */
+      }
+      .browser-tab-group-tabs .browser-tab:last-child {
+        border-bottom: none;
+      }
+
+      .browser-tab-group-tabs .browser-tab.active {
+        border-left: 2px solid var(--primary-color);
+        margin-bottom: 0; /* No special overlap here */
+        padding-left: calc(1.5rem - 2px); /* Adjust for left border */
+      }
+
       /* ===================================== */
       /* 5. REMOVE OBSOLETE VPN/SERVER STYLES  */
       /*    (These are from the old VPN tab)   */
@@ -840,72 +1137,104 @@
       /* Remove these sections if their corresponding HTML is removed. */
       /* If HTML elements like .header, .status-container, .quick-connect-btn etc. */
       /* are NOT in your HTML anymore, you can safely delete their CSS rules. */
-      .header,
-      .header-title h2,
-      .header-title p,
-      .status-container,
-      .status-indicator,
-      .quick-connect-btn,
-      .server-area,
-      .server-area h3,
-      .search-bar,
-      #serverSearch,
-      #gameSearch,
-      .search-bar .fa-search,
-      .server-list-container,
-      .server-item,
-      .server-item:last-child,
-      .server-item:hover,
-      .server-item.highlight,
-      .server-name,
-      .server-name-text,
-      .connect-btn,
-      /* These iframe styles are for standalone iframes that used to be separate. */
-      /* If #bIframe, #gamesIframe, #chatIframe are still used for embed, keep their styles. */
       /* Otherwise, the .browser-tab-iframe styles should suffice. */
       #bIframe,
       #gamesIframe,
       #chatIframe {
         /* Styles will be ignored if elements don't exist in HTML */
       }
-    
-    
+
       /* ===================================== */
       /* 6. LABS TAB (EXISTING STYLES RETAINED)*/
       /*    These styles are included for completeness if you decide to add a Labs tab back */
       /* ===================================== */
-      .labs-sidebar { /* ... */ }
-      .no-margin-bottom { /* ... */ }
-      .sidebar-info-box { /* ... */ }
-      .sidebar-info-box i { /* ... */ }
-      .labs-article-area { /* ... */ }
-      .article-list-container { /* ... */ }
-      .article-item { /* ... */ }
-      .article-item:hover { /* ... */ }
-      .article-item.highlight { /* ... */ }
-      .article-title { /* ... */ }
-      .article-excerpt { /* ... */ }
-      .article-meta { /* ... */ }
-      .article-tag { /* ... */ }
-      .article-tag:hover { /* ... */ }
-      .article-detail-view { /* ... */ }
-      .article-detail-view h1 { /* ... */ }
-      .article-detail-view h2 { /* ... */ }
-      .article-detail-view h3 { /* ... */ }
-      .article-detail-view p { /* ... */ }
-      .article-detail-view ol, .article-detail-view ul { /* ... */ }
-      .article-detail-view li { /* ... */ }
-      .article-detail-view a { /* ... */ }
-      .article-detail-view a:hover { /* ... */ }
-      .article-detail-view hr { /* ... */ }
-      .article-meta-detail { /* ... */ }
-      .back-btn { /* ... */ }
-      .back-btn:hover { /* ... */ }
-    
+      .labs-sidebar {
+        /* ... */
+      }
+      .no-margin-bottom {
+        /* ... */
+      }
+      .sidebar-info-box {
+        /* ... */
+      }
+      .sidebar-info-box i {
+        /* ... */
+      }
+      .labs-article-area {
+        /* ... */
+      }
+      .article-list-container {
+        /* ... */
+      }
+      .article-item {
+        /* ... */
+      }
+      .article-item:hover {
+        /* ... */
+      }
+      .article-item.highlight {
+        /* ... */
+      }
+      .article-title {
+        /* ... */
+      }
+      .article-excerpt {
+        /* ... */
+      }
+      .article-meta {
+        /* ... */
+      }
+      .article-tag {
+        /* ... */
+      }
+      .article-tag:hover {
+        /* ... */
+      }
+      .article-detail-view {
+        /* ... */
+      }
+      .article-detail-view h1 {
+        /* ... */
+      }
+      .article-detail-view h2 {
+        /* ... */
+      }
+      .article-detail-view h3 {
+        /* ... */
+      }
+      .article-detail-view p {
+        /* ... */
+      }
+      .article-detail-view ol,
+      .article-detail-view ul {
+        /* ... */
+      }
+      .article-detail-view li {
+        /* ... */
+      }
+      .article-detail-view a {
+        /* ... */
+      }
+      .article-detail-view a:hover {
+        /* ... */
+      }
+      .article-detail-view hr {
+        /* ... */
+      }
+      .article-meta-detail {
+        /* ... */
+      }
+      .back-btn {
+        /* ... */
+      }
+      .back-btn:hover {
+        /* ... */
+      }
+
       /* ===================================== */
       /* 7. SETTINGS TAB (REINSTATED AND REFINED STYLES)*/
       /* ===================================== */
-    
+
       .settings-content {
         width: 100%;
         padding: 0 2.5rem; /* Match content padding */
@@ -914,7 +1243,7 @@
         max-width: 800px;
         margin: 0 auto; /* Center content */
       }
-    
+
       /* Added a button for navigating back to the browser */
       .settings-back-button {
         display: inline-flex;
@@ -932,13 +1261,13 @@
         transition: all var(--transition-speed-normal) var(--transition-easing);
         box-shadow: 0 4px 12px rgba(var(--primary-color), 0.2);
       }
-    
+
       .settings-back-button:hover {
         background-color: var(--primary-hover);
         transform: translateY(-2px);
         box-shadow: 0 6px 15px rgba(var(--primary-color), 0.3);
       }
-    
+
       .settings-content h1.header-title {
         font-size: 2.2rem;
         font-weight: 700;
@@ -946,7 +1275,7 @@
         color: var(--text-primary);
         text-align: center;
       }
-    
+
       .settings-content h4 {
         margin-bottom: 1.4rem;
         font-weight: 600;
@@ -957,11 +1286,11 @@
         color: var(--text-secondary);
         text-align: left; /* Align section titles to left */
       }
-    
+
       .settings-content h4:first-of-type {
         margin-top: 1.5rem; /* Adjust first section title margin */
       }
-    
+
       .setting-card {
         background-color: var(--card-color);
         padding: 2rem;
@@ -970,7 +1299,7 @@
         margin-top: 1.5rem;
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
       }
-    
+
       .setting-item {
         display: flex;
         justify-content: space-between;
@@ -978,33 +1307,33 @@
         margin-bottom: 1.8rem;
         padding: 0.8rem 0;
       }
-    
+
       .setting-item:last-child {
         margin-bottom: 0;
       }
-    
+
       .vertical-setting {
         flex-direction: column;
         align-items: flex-start;
       }
-    
+
       .vertical-setting > span.setting-label {
         margin-bottom: 1.2rem;
         font-weight: 500;
         font-size: 1.05rem;
         color: var(--text-primary);
       }
-    
+
       .theme-selector {
         display: flex;
         gap: 0.75rem;
         flex-wrap: wrap;
       }
-    
+
       .vertical-theme-selector {
         width: 100%;
       }
-    
+
       .theme-btn {
         padding: 0.8rem 1.4rem;
         border: 1px solid var(--border-color);
@@ -1017,40 +1346,42 @@
         font-family: var(--font-main);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
       }
-    
+
       .theme-btn:hover {
         border-color: var(--primary-color);
         color: var(--primary-color);
         transform: translateY(-2px);
         box-shadow: 0 4px 12px rgba(var(--primary-color), 0.1);
       }
-    
+
       .theme-btn.active {
         background-color: var(--primary-color);
         border-color: var(--primary-color);
         color: #fff;
-        box-shadow: 0 0 0 4px var(--highlight-color), 0 4px 12px rgba(0, 0, 0, 0.2);
+        box-shadow:
+          0 0 0 4px var(--highlight-color),
+          0 4px 12px rgba(0, 0, 0, 0.2);
         transform: translateY(-1px);
       }
       .theme-btn:active {
         transform: translateY(0);
       }
-    
+
       .input-group {
         display: flex;
         flex-direction: column;
         width: 100%;
       }
-    
+
       .input-group label {
         font-size: 0.95rem;
         color: var(--text-secondary);
         margin-bottom: 0.6rem;
         font-weight: 500;
       }
-    
-      .input-group input[type="text"],
-      .input-group input[type="url"] {
+
+      .input-group input[type='text'],
+      .input-group input[type='url'] {
         width: 100%;
         padding: 0.85rem 1.2rem;
         border: 1px solid var(--border-color);
@@ -1060,10 +1391,11 @@
         color: var(--text-primary);
         box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.05);
         transition:
-          border-color var(--transition-speed-fast) var(--transition-easing),
+          border-color var(--transition-speed-fast)
+            var(--transition-easing),
           box-shadow var(--transition-speed-fast) var(--transition-easing);
       }
-    
+
       .input-group input:focus {
         outline: none;
         border-color: var(--primary-color);
@@ -1071,13 +1403,13 @@
           0 0 0 4px var(--highlight-color),
           inset 0 1px 4px rgba(0, 0, 0, 0.1);
       }
-    
+
       .input-hint {
         font-size: 0.85rem;
         color: var(--text-secondary);
         margin-top: 0.6rem;
       }
-    
+
       .creator-description {
         font-size: 0.95rem;
         color: var(--text-secondary);
@@ -1085,27 +1417,27 @@
         padding-bottom: 1.2rem;
         border-bottom: 1px solid var(--border-color);
       }
-    
+
       .custom-theme-creator {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 1.8rem;
         margin-bottom: 2.2rem;
       }
-    
+
       .color-picker-group {
         display: flex;
         flex-direction: column;
       }
-    
+
       .color-picker-group label {
         font-size: 0.95rem;
         font-weight: 500;
         color: var(--text-secondary);
         margin-bottom: 0.6rem;
       }
-    
-      .color-picker-group input[type="color"] {
+
+      .color-picker-group input[type='color'] {
         width: 100%;
         height: 48px;
         border: 1px solid var(--border-color);
@@ -1115,22 +1447,22 @@
         background-color: var(--bg-color);
         box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.05);
       }
-    
-      .color-picker-group input[type="color"]::-webkit-color-swatch-wrapper {
+
+      .color-picker-group input[type='color']::-webkit-color-swatch-wrapper {
         padding: 0;
       }
-    
-      .color-picker-group input[type="color"]::-webkit-color-swatch {
+
+      .color-picker-group input[type='color']::-webkit-color-swatch {
         border: none;
         border-radius: 4px;
       }
-    
+
       .creator-actions {
         display: flex;
         gap: 1.2rem;
         margin-top: 1.5rem;
       }
-    
+
       .action-btn {
         flex: 1;
         padding: 1rem;
@@ -1148,21 +1480,21 @@
         justify-content: center;
         gap: 0.6rem;
       }
-    
+
       .action-btn:hover {
         border-color: var(--primary-color);
         color: var(--text-primary);
         transform: translateY(-3px);
         box-shadow: 0 6px 15px rgba(var(--primary-color), 0.15);
       }
-    
+
       .action-btn.primary {
         background-color: var(--primary-color);
         color: #fff;
         border-color: var(--primary-color);
         box-shadow: 0 6px 20px rgba(var(--primary-color), 0.3);
       }
-    
+
       .action-btn.primary:hover {
         background-color: var(--primary-hover);
         color: #fff;
@@ -1172,23 +1504,23 @@
         transform: translateY(0);
         box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
       }
-    
+
       .settings-divider {
         border: none;
         height: 1px;
         background-color: var(--border-color);
         margin: 2.5rem 0;
       }
-    
+
       .updater-info p {
         margin-bottom: 0.8rem;
         color: var(--text-secondary);
       }
-    
+
       /* ===================================== */
       /* 8. ANIMATIONS                         */
       /* ===================================== */
-    
+
       @keyframes liquid-gradient {
         0%,
         100% {
@@ -1198,7 +1530,7 @@
           background-position: 100% 50%;
         }
       }
-    
+
       @keyframes fadeIn {
         from {
           opacity: 0;
@@ -1207,7 +1539,7 @@
           opacity: 1;
         }
       }
-    
+
       @keyframes slideUp {
         from {
           opacity: 0;
@@ -1218,7 +1550,7 @@
           transform: translateY(0);
         }
       }
-    
+
       @keyframes slideInLeft {
         from {
           opacity: 0;
@@ -1229,7 +1561,7 @@
           transform: translateX(0);
         }
       }
-    
+
       @keyframes pulse {
         0% {
           box-shadow: 0 0 0 0 rgba(var(--green-color-rgb), 0.7);
@@ -1241,11 +1573,11 @@
           box-shadow: 0 0 0 0 rgba(var(--green-color-rgb), 0);
         }
       }
-    
+
       /* ===================================== */
       /* 9. RESPONSIVE DESIGN                  */
       /* ===================================== */
-    
+
       @media (max-width: 800px) {
         .browser-ui-wrapper.vertical-layout .new-tab-btn,
         .browser-ui-wrapper.vertical-layout .browser-tab-icon {
@@ -1258,47 +1590,47 @@
           border-radius: 0;
           padding-bottom: 0;
         }
-    
+
         .unified-nav-bar {
           padding: 0.4rem 0.5rem;
           height: 50px;
         }
-    
+
         .nav-icon-btn {
           font-size: 1rem;
           padding: 0.5rem;
         }
-    
+
         .url-input {
           margin: 0 0.5rem;
           padding: 0.5rem 0.8rem;
           font-size: 0.9rem;
         }
-    
+
         .browser-tabs-container {
           height: 35px;
         }
-    
+
         .browser-tab {
           padding: 0.3rem 0.6rem;
           font-size: 0.8rem;
           max-width: 150px;
           min-width: 80px;
         }
-    
+
         .browser-tab-title {
           max-width: 90px;
         }
-    
+
         .browser-tab-close {
           font-size: 0.7rem;
         }
-    
+
         .new-tab-btn {
           font-size: 1rem;
           padding: 0.5rem 0.7rem;
         }
-    
+
         .sidebar {
           width: 100%;
           border-right: none;
@@ -1306,16 +1638,16 @@
           padding: 1rem;
           max-height: 50vh;
         }
-    
+
         .settings-content {
           padding: 0 1rem; /* Adjust padding for mobile */
         }
-    
+
         .settings-content h1.header-title {
           font-size: 1.8rem;
           margin-bottom: 1.5rem;
         }
-    
+
         .settings-back-button {
           margin-bottom: 1.5rem;
         }
@@ -1330,31 +1662,33 @@
     <script type="module" src="/legal.js"></script>
     <script type="module" src="/news.js"></script>
 
-    <script type='module'>
+    <script type="module">
       // --- Start of Original Script (Retained where not conflicting) ---
       (function () {
         const LOCAL_STORAGE_KEY = 'ubxUpdateModalNextShowTime';
         const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
         const UPDATE_URL = '/'; // The new URL to open
-    
-        const theme = { // This theme object is used by the modal, keep it.
-          "--bg-color": "#0d1117",
-          "--card-color": "#161b22",
-          "--sidebar-bg": "rgba(22, 27, 34, 0.9)",
-          "--text-primary": "#f0f6fc",
-          "--text-secondary": "#8b949e",
-          "--border-color": "#30363d",
-          "--primary-color": "#f5580a",
-          "--primary-hover": "#d74d08",
-          "--green-color": "#2ea043",
-          "--green-color-rgb": "46, 160, 67",
-          "--shadow-color": "rgba(0, 0, 0, 0.5)",
-          "--highlight-color": "rgba(245, 88, 10, 0.15)",
-          "--spotlight-color": "rgba(245, 88, 10, 0.2)",
-          "--map-filter": "invert(1) hue-rotate(180deg) brightness(90%) contrast(120%)",
-          "--tab-underline-color": "#f5580a",
+
+        const theme = {
+          // This theme object is used by the modal, keep it.
+          '--bg-color': '#0d1117',
+          '--card-color': '#161b22',
+          '--sidebar-bg': 'rgba(22, 27, 34, 0.9)',
+          '--text-primary': '#f0f6fc',
+          '--text-secondary': '#8b949e',
+          '--border-color': '#30363d',
+          '--primary-color': '#f5580a',
+          '--primary-hover': '#d74d08',
+          '--green-color': '#2ea043',
+          '--green-color-rgb': '46, 160, 67',
+          '--shadow-color': 'rgba(0, 0, 0, 0.5)',
+          '--highlight-color': 'rgba(245, 88, 10, 0.15)',
+          '--spotlight-color': 'rgba(245, 88, 10, 0.2)',
+          '--map-filter':
+            'invert(1) hue-rotate(180deg) brightness(90%) contrast(120%)',
+          '--tab-underline-color': '#f5580a',
         };
-    
+
         function createModalStyles() {
           const style = document.createElement('style');
           style.id = 'ubx-update-modal-styles';
@@ -1365,7 +1699,7 @@
               left: 0;
               width: 100%;
               height: 100%;
-              background-color: ${theme["--shadow-color"]};
+              background-color: ${theme['--shadow-color']};
               display: flex;
               justify-content: center;
               align-items: center;
@@ -1374,47 +1708,47 @@
               visibility: hidden;
               transition: opacity 0.3s ease, visibility 0.3s ease;
             }
-    
+
             .ubx-modal-overlay.active {
               opacity: 1;
               visibility: visible;
             }
-    
+
             .ubx-modal-content {
-              background-color: ${theme["--card-color"]};
-              color: ${theme["--text-primary"]};
+              background-color: ${theme['--card-color']};
+              color: ${theme['--text-primary']};
               border-radius: 8px;
               padding: 30px;
               width: 90%;
               max-width: 400px;
-              box-shadow: 0 5px 15px ${theme["--shadow-color"]};
+              box-shadow: 0 5px 15px ${theme['--shadow-color']};
               text-align: center;
               transform: translateY(-20px);
               transition: transform 0.3s ease;
-              border: 1px solid ${theme["--border-color"]};
+              border: 1px solid ${theme['--border-color']};
             }
-    
+
             .ubx-modal-overlay.active .ubx-modal-content {
               transform: translateY(0);
             }
-    
+
             .ubx-modal-content h2 {
-              color: ${theme["--primary-color"]};
+              color: ${theme['--primary-color']};
               margin-top: 0;
               margin-bottom: 20px;
               font-size: 1.8em;
             }
-    
+
             .ubx-modal-content p {
-              color: ${theme["--text-secondary"]};
+              color: ${theme['--text-secondary']};
               margin-bottom: 25px;
               line-height: 1.5;
               font-size: 1.1em;
             }
-    
+
             .ubx-modal-button {
-              background-color: ${theme["--primary-color"]};
-              color: ${theme["--text-primary"]};
+              background-color: ${theme['--primary-color']};
+              color: ${theme['--text-primary']};
               border: none;
               padding: 12px 25px;
               border-radius: 6px;
@@ -1423,35 +1757,36 @@
               font-weight: 600;
               transition: background-color 0.2s ease, transform 0.1s ease;
             }
-    
+
             .ubx-modal-button:hover {
-              background-color: ${theme["--primary-hover"]};
+              background-color: ${theme['--primary-hover']};
               transform: translateY(-1px);
             }
-    
+
             .ubx-modal-button:active {
               transform: translateY(0);
             }
           `;
           document.head.appendChild(style);
         }
-    
+
         function createModal() {
           const modalOverlay = document.createElement('div');
           modalOverlay.className = 'ubx-modal-overlay';
           modalOverlay.id = 'ubx-update-modal-overlay';
-    
+
           const modalContent = document.createElement('div');
           modalContent.className = 'ubx-modal-content';
-    
+
           const title = document.createElement('h2');
           title.textContent = 'UBX Update Available!';
           modalContent.appendChild(title);
-    
+
           const message = document.createElement('p');
-          message.textContent = 'A new version of UBX is available. Click below to update.';
+          message.textContent =
+            'A new version of UBX is available. Click below to update.';
           modalContent.appendChild(message);
-    
+
           const updateButton = document.createElement('button');
           updateButton.className = 'ubx-modal-button';
           updateButton.textContent = 'Update';
@@ -1459,35 +1794,35 @@
             window.open(UPDATE_URL, '_blank');
           });
           modalContent.appendChild(updateButton);
-    
+
           modalOverlay.appendChild(modalContent);
           document.body.appendChild(modalOverlay);
-    
+
           return modalOverlay;
         }
-    
+
         function showModal(modalElement) {
           modalElement.classList.add('active');
         }
-    
+
         function setNextShowTime() {
           const nextShowTime = Date.now() + TWENTY_FOUR_HOURS_MS;
           localStorage.setItem(LOCAL_STORAGE_KEY, nextShowTime.toString());
         }
-    
+
         function getNextShowTime() {
           const storedTime = localStorage.getItem(LOCAL_STORAGE_KEY);
           return storedTime ? parseInt(storedTime, 10) : 0;
         }
-    
+
         function initUpdateModal() {
           if (!document.getElementById('ubx-update-modal-styles')) {
             createModalStyles();
           }
-    
+
           const nextShow = getNextShowTime();
           const currentTime = Date.now();
-    
+
           if (currentTime >= nextShow) {
             const modal = createModal();
             showModal(modal);
@@ -1495,11 +1830,11 @@
           }
         }
       })();
-    
+
       // Original Splash Screen IIFE (retained)
       (function () {
         const gradient = 'linear-gradient(90deg, #FFA500, #FF4500)';
-    
+
         const overlay = document.createElement('div');
         Object.assign(overlay.style, {
           position: 'fixed',
@@ -1514,17 +1849,18 @@
           justifyContent: 'center',
           alignItems: 'center',
           gap: '30px',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif',
+          fontFamily:
+            '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif',
           boxSizing: 'border-box',
-          overflow: 'hidden'
+          overflow: 'hidden',
         });
-    
+
         const textContainer = document.createElement('div');
         Object.assign(textContainer.style, {
           display: 'flex',
-          perspective: '100px'
+          perspective: '100px',
         });
-    
+
         const letterStyle = {
           fontSize: '3.5rem',
           fontWeight: 'bold',
@@ -1533,21 +1869,21 @@
           webkitBackgroundClip: 'text',
           backgroundClip: 'text',
           color: 'transparent',
-          transition: 'transform 0.5s, opacity 0.5s'
+          transition: 'transform 0.5s, opacity 0.5s',
         };
-    
+
         const spanU = document.createElement('span');
         spanU.textContent = 'U';
         Object.assign(spanU.style, letterStyle);
-    
+
         const spanB = document.createElement('span');
         spanB.textContent = 'B';
         Object.assign(spanB.style, letterStyle);
-    
+
         const spanX = document.createElement('span');
         spanX.textContent = 'X';
         Object.assign(spanX.style, letterStyle);
-    
+
         const barContainer = document.createElement('div');
         Object.assign(barContainer.style, {
           width: '80%',
@@ -1556,431 +1892,439 @@
           backgroundColor: '#333',
           borderRadius: '4px',
           overflow: 'hidden',
-          transition: 'opacity 0.5s'
+          transition: 'opacity 0.5s',
         });
-    
+
         const barFiller = document.createElement('div');
         Object.assign(barFiller.style, {
           width: '0%',
           height: '100%',
           background: gradient,
           borderRadius: '4px',
-          transition: 'width 3s cubic-bezier(0.25, 1, 0.5, 1)'
+          transition: 'width 3s cubic-bezier(0.25, 1, 0.5, 1)',
         });
-    
+
         textContainer.appendChild(spanU);
         textContainer.appendChild(spanB);
         textContainer.appendChild(spanX);
-    
+
         barContainer.appendChild(barFiller);
-    
+
         overlay.appendChild(textContainer);
         overlay.appendChild(barContainer);
         document.body.appendChild(overlay);
-    
+
         setTimeout(() => {
           barFiller.style.width = '100%';
         }, 10);
-    
+
         setTimeout(() => {
           spanU.style.transition = 'transform 0.5s ease-in, opacity 0.4s ease-in';
           spanU.style.transform = 'translateX(1.2em) scale(0.5)';
           spanU.style.opacity = '0';
-    
+
           spanB.style.transition = 'transform 0.5s ease-in, opacity 0.4s ease-in';
           spanB.style.transform = 'translateX(-1.2em) scale(0.5)';
           spanB.style.opacity = '0';
-    
+
           spanX.style.transition = 'transform 0.5s cubic-bezier(0.5, 0, 0.5, 2)';
           spanX.style.transform = 'scale(1.5)';
-    
+
           barContainer.style.opacity = '0';
-    
+
           setTimeout(() => {
             overlay.style.transition = 'background-color 1s ease-out';
             overlay.style.backgroundColor = 'transparent';
-    
+
             spanX.style.transition = 'transform 1s ease-in, opacity 1s ease-in';
             spanX.style.transform = 'scale(100)';
             spanX.style.opacity = '0';
-    
+
             setTimeout(() => {
               if (document.body.contains(overlay)) {
                 document.body.removeChild(overlay);
               }
             }, 1000);
-    
           }, 100);
-    
         }, 1000);
-    
       })();
       // ===================================
       // CONSTANTS & CONFIGURATION
       // ===================================
-    
+
       const STORAGE_KEYS = {
-        THEME: "lorem_client_theme",
-        CUSTOM_THEME: "lorem_client_custom_theme",
-        CUSTOM_BG_URL: "lorem_client_custom_bg_url",
-        HIDE_LEGAL: "hideLegalDialog",
-        BROWSER_TABS: "ubx_browser_tabs",
-      }
-    
+        THEME: 'lorem_client_theme',
+        CUSTOM_THEME: 'lorem_client_custom_theme',
+        CUSTOM_BG_URL: 'lorem_client_custom_bg_url',
+        HIDE_LEGAL: 'hideLegalDialog',
+        BROWSER_TABS: 'ubx_browser_tabs_v2', // Changed key to avoid conflict with old format
+        BROWSER_TAB_GROUPS: 'ubx_browser_tab_groups_v2', // Changed key to avoid conflict with old format
+        LAST_ACTIVE_TAB_ID: 'ubx_last_active_browser_tab_id_v2', // Changed key
+      };
+
       const THEMES = {
-        "dark-theme": {
-          "--bg-color": "#0d1117",
-          "--card-color": "#161b22",
-          "--sidebar-bg": "rgba(22, 27, 34, 0.9)",
-          "--text-primary": "#f0f6fc",
-          "--text-secondary": "#8b949e",
-          "--border-color": "#30363d",
-          "--primary-color": "#f5580a",
-          "--primary-hover": "#d74d08",
-          "--green-color": "#2ea043",
-          "--green-color-rgb": "46, 160, 67",
-          "--shadow-color": "rgba(0, 0, 0, 0.5)",
-          "--highlight-color": "rgba(245, 88, 10, 0.15)",
-          "--spotlight-color": "rgba(245, 88, 10, 0.2)",
-          "--map-filter": "invert(1) hue-rotate(180deg) brightness(90%) contrast(120%)",
-          "--tab-underline-color": "#f5580a",
+        'dark-theme': {
+          '--bg-color': '#0d1117',
+          '--card-color': '#161b22',
+          '--sidebar-bg': 'rgba(22, 27, 34, 0.9)',
+          '--text-primary': '#f0f6fc',
+          '--text-secondary': '#8b949e',
+          '--border-color': '#30363d',
+          '--primary-color': '#f5580a',
+          '--primary-hover': '#d74d08',
+          '--green-color': '#2ea043',
+          '--green-color-rgb': '46, 160, 67',
+          '--shadow-color': 'rgba(0, 0, 0, 0.5)',
+          '--highlight-color': 'rgba(245, 88, 10, 0.15)',
+          '--spotlight-color': 'rgba(245, 88, 10, 0.2)',
+          '--map-filter':
+            'invert(1) hue-rotate(180deg) brightness(90%) contrast(120%)',
+          '--tab-underline-color': '#f5580a',
         },
-        "liquid-theme": {
-          "--bg-color": "transparent",
-          "--card-color": "rgba(255, 255, 255, 0.1)",
-          "--sidebar-bg": "rgba(20, 20, 30, 0.5)",
-          "--primary-color": "#00ffea",
-          "--primary-hover": "#00d4c4",
-          "--text-primary": "black",
-          "--text-secondary": "rgba(255, 255, 255, 0.6)",
-          "--border-color": "rgba(255, 255, 255, 0.1)",
-          "--green-color": "#00ff7f",
-          "--green-color-rgb": "0, 255, 127",
-          "--shadow-color": "rgba(0, 0, 0, 0.5)",
-          "--highlight-color": "rgba(0, 255, 234, 0.15)",
-          "--spotlight-color": "rgba(0, 255, 234, 0.15)",
-          "--map-filter": "invert(1) hue-rotate(220deg) brightness(120%) contrast(120%)",
-          "--tab-underline-color": "#00ffea",
+        'liquid-theme': {
+          '--bg-color': 'transparent',
+          '--card-color': 'rgba(255, 255, 255, 0.1)',
+          '--sidebar-bg': 'rgba(20, 20, 30, 0.5)',
+          '--primary-color': '#00ffea',
+          '--primary-hover': '#00d4c4',
+          '--text-primary': 'black',
+          '--text-secondary': 'rgba(255, 255, 255, 0.6)',
+          '--border-color': 'rgba(255, 255, 255, 0.1)',
+          '--green-color': '#00ff7f',
+          '--green-color-rgb': '0, 255, 127',
+          '--shadow-color': 'rgba(0, 0, 0, 0.5)',
+          '--highlight-color': 'rgba(0, 255, 234, 0.15)',
+          '--spotlight-color': 'rgba(0, 255, 234, 0.15)',
+          '--map-filter':
+            'invert(1) hue-rotate(220deg) brightness(120%) contrast(120%)',
+          '--tab-underline-color': '#00ffea',
         },
-      }
-    
+      };
+
       const CUSTOMIZABLE_PROPERTIES = [
-        { varName: "--bg-color", label: "Background" },
-        { varName: "--card-color", label: "Card / Surface" },
-        { varName: "--primary-color", label: "Primary Accent" },
-        { varName: "--primary-hover", label: "Accent Hover" },
-        { varName: "--text-primary", label: "Primary Text" },
-        { varName: "--text-secondary", label: "Secondary Text" },
-        { varName: "--border-color", label: "Borders" },
-        { varName: "--green-color", label: "Status Green" },
-      ]
-    
-    
+        { varName: '--bg-color', label: 'Background' },
+        { varName: '--card-color', label: 'Card / Surface' },
+        { varName: '--primary-color', label: 'Primary Accent' },
+        { varName: '--primary-hover', label: 'Accent Hover' },
+        { varName: '--text-primary', label: 'Primary Text' },
+        { varName: '--text-secondary', label: 'Secondary Text' },
+        { varName: '--border-color', label: 'Borders' },
+        { varName: '--green-color', label: 'Status Green' },
+      ];
+
+      // Tab group colors for assignment
+      const TAB_GROUP_COLORS = [
+        'var(--group-color-red)',
+        'var(--group-color-green)',
+        'var(--group-color-blue)',
+        'var(--group-color-yellow)',
+        'var(--group-color-purple)',
+      ];
+
       // ===================================
       // UTILITY FUNCTIONS
       // ===================================
-    
+
       const debounce = (func, delay) => {
-        let timeout
+        let timeout;
         return (...args) => {
-          clearTimeout(timeout)
-          timeout = setTimeout(() => func(...args), delay)
-        }
-      }
-    
+          clearTimeout(timeout);
+          timeout = setTimeout(() => func(...args), delay);
+        };
+      };
+
       const hexToRgb = (hex) => {
-        const bigint = Number.parseInt(hex.slice(1), 16)
-        const r = (bigint >> 16) & 255
-        const g = (bigint >> 8) & 255
-        const b = bigint & 255
-        return `${r}, ${g}, ${b}`
-      }
-    
-      import L from "https://esm.sh/leaflet"
-    
+        const bigint = Number.parseInt(hex.slice(1), 16);
+        const r = (bigint >> 16) & 255;
+        const g = (bigint >> 8) & 255;
+        const b = bigint & 255;
+        return `${r}, ${g}, ${b}`;
+      };
+
+      import L from 'https://esm.sh/leaflet';
+
       // ===================================
       // THEME MANAGER (retained)
       // ===================================
-    
+
       class ThemeManager {
         constructor() {
-          this.root = document.documentElement
-          this.body = document.body
-          this.themeButtons = document.querySelectorAll(".theme-btn[data-theme]")
-          this.customBgInput = document.getElementById("customBackgroundImageUrl")
-          this.init()
+          this.root = document.documentElement;
+          this.body = document.body;
+          this.themeButtons = document.querySelectorAll('.theme-btn[data-theme]');
+          this.customBgInput = document.getElementById('customBackgroundImageUrl');
+          this.init();
         }
-    
+
         init() {
-          this.loadInitialTheme()
-          this.attachEventListeners()
+          this.loadInitialTheme();
+          this.attachEventListeners();
         }
-    
+
         attachEventListeners() {
           this.themeButtons.forEach((button) => {
-            button.addEventListener("click", () => {
-              const theme = button.dataset.theme
-              if (theme !== "custom") {
-                localStorage.removeItem(STORAGE_KEYS.CUSTOM_THEME)
+            button.addEventListener('click', () => {
+              const theme = button.dataset.theme;
+              if (theme !== 'custom') {
+                localStorage.removeItem(STORAGE_KEYS.CUSTOM_THEME);
               }
-              this.applyTheme(theme)
-            })
-          })
-    
+              this.applyTheme(theme);
+            });
+          });
+
           if (this.customBgInput) {
             this.customBgInput.addEventListener(
-              "input",
+              'input',
               debounce((e) => {
-                const url = e.target.value.trim()
+                const url = e.target.value.trim();
                 if (url) {
-                  localStorage.setItem(STORAGE_KEYS.CUSTOM_BG_URL, url)
+                  localStorage.setItem(STORAGE_KEYS.CUSTOM_BG_URL, url);
                 } else {
-                  localStorage.removeItem(STORAGE_KEYS.CUSTOM_BG_URL)
+                  localStorage.removeItem(STORAGE_KEYS.CUSTOM_BG_URL);
                 }
-                this.applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "dark-theme")
+                this.applyTheme(
+                  localStorage.getItem(STORAGE_KEYS.THEME) || 'dark-theme',
+                );
               }, 500),
-            )
+            );
           }
         }
-    
+
         applyTheme(themeName) {
-          this.body.classList.remove("liquid-theme", "custom-theme", "dark-theme")
-    
+          this.body.classList.remove('liquid-theme', 'custom-theme', 'dark-theme');
+
           CUSTOMIZABLE_PROPERTIES.forEach((prop) => {
-            this.root.style.removeProperty(prop.varName)
-          })
-    
-          if (themeName === "custom") {
-            this.body.classList.add("custom-theme")
-            this.loadCustomTheme()
+            this.root.style.removeProperty(prop.varName);
+          });
+
+          if (themeName === 'custom') {
+            this.body.classList.add('custom-theme');
+            this.loadCustomTheme();
           } else {
-            const themeConfig = THEMES[themeName]
+            const themeConfig = THEMES[themeName];
             if (themeConfig) {
               Object.entries(themeConfig).forEach(([prop, value]) => {
-                this.root.style.setProperty(prop, value)
-              })
-              this.body.classList.add(themeName)
+                this.root.style.setProperty(prop, value);
+              });
+              this.body.classList.add(themeName);
             }
           }
-    
-          if (themeName === "liquid-theme" || themeName === "custom") {
-            const savedBgUrl = localStorage.getItem(STORAGE_KEYS.CUSTOM_BG_URL)
+
+          if (themeName === 'liquid-theme' || themeName === 'custom') {
+            const savedBgUrl = localStorage.getItem(STORAGE_KEYS.CUSTOM_BG_URL);
             if (savedBgUrl) {
-              this.body.style.backgroundImage = `url('${savedBgUrl}')`
-              this.body.style.backgroundSize = "cover"
-              this.body.style.backgroundPosition = "center"
-              this.body.style.backgroundAttachment = "fixed"
+              this.body.style.backgroundImage = `url('${savedBgUrl}')`;
+              this.body.style.backgroundSize = 'cover';
+              this.body.style.backgroundPosition = 'center';
+              this.body.style.backgroundAttachment = 'fixed';
             } else {
-              this.body.style.backgroundImage = ""
+              this.body.style.backgroundImage = '';
             }
           } else {
-            this.body.style.backgroundImage = ""
+            this.body.style.backgroundImage = '';
           }
-    
+
           this.themeButtons.forEach((btn) => {
-            btn.classList.toggle("active", btn.dataset.theme === themeName)
-          })
-    
-          localStorage.setItem(STORAGE_KEYS.THEME, themeName)
+            btn.classList.toggle('active', btn.dataset.theme === themeName);
+          });
+
+          localStorage.setItem(STORAGE_KEYS.THEME, themeName);
         }
-    
+
         loadInitialTheme() {
-          const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "dark-theme"
-          const savedBgUrl = localStorage.getItem(STORAGE_KEYS.CUSTOM_BG_URL)
-    
+          const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark-theme';
+          const savedBgUrl = localStorage.getItem(STORAGE_KEYS.CUSTOM_BG_URL);
+
           if (this.customBgInput && savedBgUrl) {
-            this.customBgInput.value = savedBgUrl
+            this.customBgInput.value = savedBgUrl;
           }
-    
-          this.applyTheme(savedTheme)
+
+          this.applyTheme(savedTheme);
         }
-    
+
         loadCustomTheme() {
-          const savedTheme = localStorage.getItem(STORAGE_KEYS.CUSTOM_THEME)
+          const savedTheme = localStorage.getItem(STORAGE_KEYS.CUSTOM_THEME);
           if (savedTheme) {
-            const themeValues = JSON.parse(savedTheme)
+            const themeValues = JSON.parse(savedTheme);
             Object.entries(themeValues).forEach(([prop, value]) => {
-              this.root.style.setProperty(prop, value)
-            })
+              this.root.style.setProperty(prop, value);
+            });
           }
         }
-    
+
         saveCustomTheme(themeValues) {
-          localStorage.setItem(STORAGE_KEYS.CUSTOM_THEME, JSON.stringify(themeValues))
-          this.applyTheme("custom")
+          localStorage.setItem(STORAGE_KEYS.CUSTOM_THEME, JSON.stringify(themeValues));
+          this.applyTheme('custom');
         }
-    
+
         resetCustomTheme() {
-          localStorage.removeItem(STORAGE_KEYS.CUSTOM_THEME)
-          localStorage.removeItem(STORAGE_KEYS.CUSTOM_BG_URL)
-          this.applyTheme("dark-theme")
+          localStorage.removeItem(STORAGE_KEYS.CUSTOM_THEME);
+          localStorage.removeItem(STORAGE_KEYS.CUSTOM_BG_URL);
+          this.applyTheme('dark-theme');
         }
       }
-    
+
       // ===================================
       // THEME CREATOR (retained)
       // ===================================
-    
+
       class ThemeCreator {
         constructor(themeManager) {
-          this.themeManager = themeManager
-          this.container = document.getElementById("customThemeCreator")
-          this.saveBtn = document.getElementById("saveCustomThemeBtn")
-          this.resetBtn = document.getElementById("resetCustomThemeBtn")
-          this.init()
+          this.themeManager = themeManager;
+          this.container = document.getElementById('customThemeCreator');
+          this.saveBtn = document.getElementById('saveCustomThemeBtn');
+          this.resetBtn = document.getElementById('resetCustomThemeBtn');
+          this.init();
         }
-    
+
         init() {
-          if (!this.container) return
-    
-          this.renderColorPickers()
-          this.attachEventListeners()
+          if (!this.container) return;
+
+          this.renderColorPickers();
+          this.attachEventListeners();
         }
-    
+
         renderColorPickers() {
-          this.container.innerHTML = ""
-    
+          this.container.innerHTML = '';
+
           CUSTOMIZABLE_PROPERTIES.forEach((prop) => {
-            const group = document.createElement("div")
-            group.className = "color-picker-group"
-    
+            const group = document.createElement('div');
+            group.className = 'color-picker-group';
+
             const currentValue = getComputedStyle(document.documentElement)
               .getPropertyValue(prop.varName)
-              .trim()
-    
+              .trim();
+
             group.innerHTML = `
               <label for="${prop.varName}">${prop.label}</label>
               <input type="color" id="${prop.varName}" value="${currentValue}" data-var="${prop.varName}">
-            `
-    
-            this.container.appendChild(group)
-    
-            const input = group.querySelector("input")
-            input.addEventListener("input", (e) => this.handleColorChange(e))
-          })
+            `;
+
+            this.container.appendChild(group);
+
+            const input = group.querySelector('input');
+            input.addEventListener('input', (e) => this.handleColorChange(e));
+          });
         }
-    
+
         handleColorChange(e) {
-          const varName = e.target.dataset.var
-          const value = e.target.value
-    
-          document.documentElement.style.setProperty(varName, value)
-    
-          if (varName === "--green-color") {
+          const varName = e.target.dataset.var;
+          const value = e.target.value;
+
+          document.documentElement.style.setProperty(varName, value);
+
+          if (varName === '--green-color') {
             document.documentElement.style.setProperty(
-              "--green-color-rgb",
+              '--green-color-rgb',
               hexToRgb(value),
-            )
+            );
           }
-          if (varName === "--primary-color") {
-            document.documentElement.style.setProperty("--tab-underline-color", value)
+          if (varName === '--primary-color') {
+            document.documentElement.style.setProperty('--tab-underline-color', value);
           }
         }
-    
+
         attachEventListeners() {
           if (this.saveBtn) {
-            this.saveBtn.addEventListener("click", () => this.saveTheme())
+            this.saveBtn.addEventListener('click', () => this.saveTheme());
           }
-    
+
           if (this.resetBtn) {
-            this.resetBtn.addEventListener("click", () => this.resetTheme())
+            this.resetBtn.addEventListener('click', () => this.resetTheme());
           }
         }
-    
+
         saveTheme() {
-          const themeValues = {}
+          const themeValues = {};
           CUSTOMIZABLE_PROPERTIES.forEach((prop) => {
-            const input = document.getElementById(prop.varName)
+            const input = document.getElementById(prop.varName);
             if (input) {
-              themeValues[prop.varName] = input.value
+              themeValues[prop.varName] = input.value;
             }
-          })
-    
-          this.themeManager.saveCustomTheme(themeValues)
-          alert("Custom theme saved and applied!")
+          });
+
+          this.themeManager.saveCustomTheme(themeValues);
+          alert('Custom theme saved and applied!');
         }
-    
+
         resetTheme() {
-          this.themeManager.resetCustomTheme()
-          setTimeout(() => this.renderColorPickers(), 50)
-          alert("Custom theme has been reset to default.")
+          this.themeManager.resetCustomTheme();
+          setTimeout(() => this.renderColorPickers(), 50);
+          alert('Custom theme has been reset to default.');
         }
       }
-    
-    
+
       // ===================================
       // FULLSCREEN HANDLERS (Retained and adjusted for new element IDs)
       // ===================================
-    
+
       class FullscreenHandler {
         constructor(buttonId, iframeId) {
-          this.button = document.getElementById(buttonId)
-          this.iframe = document.getElementById(iframeId)
-          this.init()
+          this.button = document.getElementById(buttonId);
+          this.iframe = document.getElementById(iframeId);
+          this.init();
         }
-    
+
         init() {
-          if (!this.button || !this.iframe) return
-    
-          this.button.addEventListener("click", () => this.toggleFullscreen())
-    
-          document.addEventListener("fullscreenchange", () => this.updateButton())
-          document.addEventListener("webkitfullscreenchange", () =>
+          if (!this.button || !this.iframe) return;
+
+          this.button.addEventListener('click', () => this.toggleFullscreen());
+
+          document.addEventListener('fullscreenchange', () => this.updateButton());
+          document.addEventListener('webkitfullscreenchange', () =>
             this.updateButton(),
-          )
-          document.addEventListener("mozfullscreenchange", () => this.updateButton())
+          );
+          document.addEventListener('mozfullscreenchange', () => this.updateButton());
         }
-    
+
         toggleFullscreen() {
           if (document.fullscreenElement === this.iframe) {
-            document.exitFullscreen()
+            document.exitFullscreen();
           } else {
             if (this.iframe.requestFullscreen) {
-              this.iframe.requestFullscreen()
+              this.iframe.requestFullscreen();
             } else if (this.iframe.mozRequestFullScreen) {
-              this.iframe.mozRequestFullScreen()
+              this.iframe.mozRequestFullScreen();
             } else if (this.iframe.webkitRequestFullscreen) {
-              this.iframe.webkitRequestFullscreen()
+              this.iframe.webkitRequestFullscreen();
             } else if (this.iframe.msRequestFullscreen) {
-              this.iframe.msRequestFullscreen()
+              this.iframe.msRequestFullscreen();
             }
           }
         }
-    
+
         updateButton() {
-          const isFullscreen = document.fullscreenElement === this.iframe
+          const isFullscreen = document.fullscreenElement === this.iframe;
           this.button.innerHTML = isFullscreen
             ? '<i class="fa-solid fa-compress"></i> Exit Fullscreen'
-            : '<i class="fa-solid fa-expand"></i> Fullscreen'
+            : '<i class="fa-solid fa-expand"></i> Fullscreen';
         }
       }
-    
-    
-    
+
       // ===================================
       // CONTACT FORM WIDGET (retained)
       // ===================================
-    
+
       function initializeContactForm() {
-        const FORM_ACTION = "https://formspree.io/mwpvrjow"
-        const FORM_TITLE = "How can we help?"
+        const FORM_ACTION = 'https://formspree.io/mwpvrjow';
+        const FORM_TITLE = 'How can we help?';
         const FIELDS = [
           {
-            type: "email",
-            label: "Email:",
-            name: "email",
+            type: 'email',
+            label: 'Email:',
+            name: 'email',
             required: true,
-            placeholder: "your@email.com",
+            placeholder: 'your@email.com',
           },
           {
-            type: "textarea",
-            label: "Message:",
-            name: "message",
+            type: 'textarea',
+            label: 'Message:',
+            name: 'message',
             placeholder: "What's on your mind?",
           },
-          { type: "submit", value: "Send Message" },
-        ]
-    
+          { type: 'submit', value: 'Send Message' },
+        ];
+
         const styles = `
             #vanilla-form-trigger {
               position: fixed;
@@ -2111,141 +2455,142 @@
               margin-bottom: 8px;
               color: var(--green-color);
             }
-          `
-    
-        const styleSheet = document.createElement("style")
-        styleSheet.type = "text/css"
-        styleSheet.innerText = styles
-        document.head.appendChild(styleSheet)
-    
-        const triggerButton = document.createElement("button")
-        triggerButton.id = "vanilla-form-trigger"
+          `;
+
+        const styleSheet = document.createElement('style');
+        styleSheet.type = 'text/css';
+        styleSheet.innerText = styles;
+        document.head.appendChild(styleSheet);
+
+        const triggerButton = document.createElement('button');
+        triggerButton.id = 'vanilla-form-trigger';
         triggerButton.innerHTML = `
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
             </svg>
-          `
-        document.body.appendChild(triggerButton)
-    
-        const modal = document.createElement("div")
-        modal.id = "vanilla-form-modal"
-    
-        const modalHeader = document.createElement("div")
-        modalHeader.className = "form-header"
-        modalHeader.innerHTML = `<h3>${FORM_TITLE}</h3>`
-    
-        const closeButton = document.createElement("button")
-        closeButton.className = "form-close-btn"
-        closeButton.innerHTML = "&times;"
-        modalHeader.appendChild(closeButton)
-    
-        const formContent = document.createElement("div")
-        formContent.className = "form-content"
-    
-        const form = document.createElement("form")
-        form.action = FORM_ACTION
-        form.method = "POST"
-    
+          `;
+        document.body.appendChild(triggerButton);
+
+        const modal = document.createElement('div');
+        modal.id = 'vanilla-form-modal';
+
+        const modalHeader = document.createElement('div');
+        modalHeader.className = 'form-header';
+        modalHeader.innerHTML = `<h3>${FORM_TITLE}</h3>`;
+
+        const closeButton = document.createElement('button');
+        closeButton.className = 'form-close-btn';
+        closeButton.innerHTML = '&times;';
+        modalHeader.appendChild(closeButton);
+
+        const formContent = document.createElement('div');
+        formContent.className = 'form-content';
+
+        const form = document.createElement('form');
+        form.action = FORM_ACTION;
+        form.method = 'POST';
+
         FIELDS.forEach((field) => {
-          const group = document.createElement("div")
-          group.className = "form-group"
-    
-          if (field.type === "submit") {
-            const submitButton = document.createElement("button")
-            submitButton.type = "submit"
-            submitButton.className = "form-submit-btn"
-            submitButton.innerText = field.value || "Submit"
-            group.appendChild(submitButton)
+          const group = document.createElement('div');
+          group.className = 'form-group';
+
+          if (field.type === 'submit') {
+            const submitButton = document.createElement('button');
+            submitButton.type = 'submit';
+            submitButton.className = 'form-submit-btn';
+            submitButton.innerText = field.value || 'Submit';
+            group.appendChild(submitButton);
           } else {
-            const label = document.createElement("label")
-            label.innerText = field.label
-            label.htmlFor = field.name
-            group.appendChild(label)
-    
-            let input
-            if (field.type === "textarea") {
-              input = document.createElement("textarea")
+            const label = document.createElement('label');
+            label.innerText = field.label;
+            label.htmlFor = field.name;
+            group.appendChild(label);
+
+            let input;
+            if (field.type === 'textarea') {
+              input = document.createElement('textarea');
             } else {
-              input = document.createElement("input")
-              input.type = field.type
+              input = document.createElement('input');
+              input.type = field.type;
             }
-    
-            input.name = field.name
-            input.id = field.name
-            input.placeholder = field.placeholder || ""
-            input.required = field.required || false
-            group.appendChild(input)
+
+            input.name = field.name;
+            input.id = field.name;
+            input.placeholder = field.placeholder || '';
+            input.required = field.required || false;
+            group.appendChild(input);
           }
-          form.appendChild(group)
-        })
-    
-        const successMessage = document.createElement("div")
-        successMessage.className = "form-success-message"
-        successMessage.innerHTML = "<h1>✅</h1><h4>Thank you!</h4><p>Your message has been sent.</p>"
-    
-        formContent.appendChild(form)
-        modal.appendChild(modalHeader)
-        modal.appendChild(formContent)
-        modal.appendChild(successMessage)
-        document.body.appendChild(modal)
-    
-        triggerButton.addEventListener("click", () => {
-          modal.classList.toggle("visible")
-        })
-    
-        closeButton.addEventListener("click", () => {
-          modal.classList.remove("visible")
-        })
-    
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault()
-    
-          const submitButton = form.querySelector(".form-submit-btn")
-          submitButton.disabled = true
-          submitButton.innerText = "Sending..."
-    
-          const formData = new FormData(form)
-    
+          form.appendChild(group);
+        });
+
+        const successMessage = document.createElement('div');
+        successMessage.className = 'form-success-message';
+        successMessage.innerHTML =
+          '<h1>✅</h1><h4>Thank you!</h4><p>Your message has been sent.</p>';
+
+        formContent.appendChild(form);
+        modal.appendChild(modalHeader);
+        modal.appendChild(formContent);
+        modal.appendChild(successMessage);
+        document.body.appendChild(modal);
+
+        triggerButton.addEventListener('click', () => {
+          modal.classList.toggle('visible');
+        });
+
+        closeButton.addEventListener('click', () => {
+          modal.classList.remove('visible');
+        });
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          const submitButton = form.querySelector('.form-submit-btn');
+          submitButton.disabled = true;
+          submitButton.innerText = 'Sending...';
+
+          const formData = new FormData(form);
+
           try {
             const response = await fetch(form.action, {
-              method: "POST",
+              method: 'POST',
               body: formData,
               headers: {
-                Accept: "application/json",
+                Accept: 'application/json',
               },
-            })
-    
+            });
+
             if (response.ok) {
-              form.style.display = "none"
-              successMessage.style.display = "block"
-              form.reset()
+              form.style.display = 'none';
+              successMessage.style.display = 'block';
+              form.reset();
             } else {
-              throw new Error("Form submission failed")
+              throw new Error('Form submission failed');
             }
           } catch (error) {
-            console.error(error)
-            alert("There was an error sending your message. Please try again.")
+            console.error(error);
+            alert('There was an error sending your message. Please try again.');
           } finally {
             setTimeout(() => {
-              modal.classList.remove("visible")
+              modal.classList.remove('visible');
               setTimeout(() => {
-                form.style.display = "block"
-                successMessage.style.display = "none"
-                submitButton.disabled = false
-                submitButton.innerText = "Send Message"
-              }, 400)
-            }, 3000)
+                form.style.display = 'block';
+                successMessage.style.display = 'none';
+                submitButton.disabled = false;
+                submitButton.innerText = 'Send Message';
+              }, 400);
+            }, 3000);
           }
-        })
+        });
       }
-    
+
       // ===================================
       // VANILLA DIALOG (WELCOME/NEWS DIALOG) - Retained
       // ===================================
-    
+
       (function () {
         function injectDialogCSS() {
-          const style = document.createElement("style")
+          const style = document.createElement('style');
           style.textContent = `
                   /* Default Light Theme Variables (or fallback if dark-theme is not applied) */
                   .dialog-overlay {
@@ -2266,7 +2611,7 @@
                       --dialog-btn-link-hover-text: #000;
                       --dialog-overlay-bg: rgba(0, 0, 0, 0.6);
                   }
-    
+
                   /* Dark Theme Overrides - Will use global theme variables */
                   body.dark-theme .dialog-overlay {
                       --dialog-bg: var(--card-color);
@@ -2286,8 +2631,8 @@
                       --dialog-btn-link-hover-text: var(--text-primary);
                       --dialog-overlay-bg: rgba(0, 0, 0, 0.8);
                   }
-    
-    
+
+
                   .dialog-overlay {
                       position: fixed;
                       top: 0;
@@ -2302,11 +2647,11 @@
                       opacity: 0;
                       transition: opacity 0.2s ease-in-out;
                   }
-    
+
                   .dialog-overlay.open {
                       opacity: 1;
                   }
-    
+
                   .dialog-box {
                       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
                       background-color: var(--dialog-bg);
@@ -2320,11 +2665,11 @@
                       transform: scale(0.95);
                       transition: transform 0.2s ease-in-out;
                   }
-    
+
                   .dialog-overlay.open .dialog-box {
                       transform: scale(1);
                   }
-    
+
                   .dialog-header {
                       display: flex;
                       justify-content: space-between;
@@ -2333,22 +2678,22 @@
                       border-bottom: 1px solid var(--dialog-border);
                       background-color: var(--dialog-header-bg);
                   }
-    
+
                   .dialog-header.draggable {
                       cursor: grab;
                   }
-    
+
                   .dialog-header.is-dragging {
                       cursor: grabbing;
                   }
-    
+
                   .dialog-title {
                       font-size: 1.25rem;
                       font-weight: 600;
                       margin: 0;
                       color: var(--dialog-text-primary);
                   }
-    
+
                   .dialog-close-btn {
                       font-family: Arial, sans-serif;
                       font-size: 1.75rem;
@@ -2361,11 +2706,11 @@
                       padding: 0 0.25rem;
                       transition: color 0.2s;
                   }
-    
+
                   .dialog-close-btn:hover {
                       color: var(--dialog-text-primary);
                   }
-    
+
                   .dialog-content {
                       padding: 1.5rem;
                       line-height: 1.6;
@@ -2373,7 +2718,7 @@
                       max-height: 60vh;
                       overflow-y: auto;
                   }
-    
+
                   .dialog-footer {
                       display: flex;
                       justify-content: flex-end;
@@ -2382,7 +2727,7 @@
                       background-color: var(--dialog-footer-bg);
                       border-top: 1px solid var(--dialog-border);
                   }
-    
+
                   .dialog-footer .dialog-button {
                       padding: 0.6rem 1.2rem;
                       font-size: 0.9rem;
@@ -2392,7 +2737,7 @@
                       cursor: pointer;
                       transition: all 0.2s ease;
                   }
-    
+
                   .dialog-footer .btn-primary {
                       background-color: var(--dialog-btn-primary-bg);
                       color: var(--dialog-btn-primary-text);
@@ -2400,7 +2745,7 @@
                   .dialog-footer .btn-primary:hover {
                       background-color: var(--dialog-btn-primary-hover-bg);
                   }
-    
+
                   .dialog-footer .btn-secondary {
                       background-color: var(--dialog-btn-secondary-bg);
                       color: var(--dialog-btn-secondary-text);
@@ -2408,7 +2753,7 @@
                   .dialog-footer .btn-secondary:hover {
                       background-color: var(--dialog-btn-secondary-hover-bg);
                   }
-    
+
                   .dialog-footer .btn-link {
                       background: none;
                       color: var(--dialog-btn-link-text);
@@ -2419,553 +2764,1032 @@
                   .dialog-footer .btn-link:hover {
                       color: var(--dialog-btn-link-hover-text);
                   }
-              `
-          document.head.appendChild(style)
+              `;
+          document.head.appendChild(style);
         }
-    
+
         class VanillaDialog {
           constructor(options) {
             this.settings = Object.assign(
               {
-                title: "ERROR",
-                content: "<p>Someting went wrong.</p>",
+                title: 'ERROR',
+                content: '<p>Someting went wrong.</p>',
                 buttons: {
                   OK: () => this.close(),
                 },
                 draggable: true,
                 closeOnOverlayClick: true,
                 showDoNotShowAgain: false,
-                storageKey: "dialogDismissed",
+                storageKey: 'dialogDismissed',
               },
               options,
-            )
-    
-            this.overlayEl = null
-            this.dialogEl = null
-            this.headerEl = null
-    
-            this.isDragging = false
-            this.currentTranslateX = 0
-            this.currentTranslateY = 0
-            this.offsetX = 0
-            this.offsetY = 0
-    
-            this.boundOnMouseDown = this.onMouseDown.bind(this)
-            this.boundOnMouseMove = this.onMouseMove.bind(this)
-            this.boundOnMouseUp = this.onMouseUp.bind(this)
-            this.boundClose = this.close.bind(this)
+            );
+
+            this.overlayEl = null;
+            this.dialogEl = null;
+            this.headerEl = null;
+
+            this.isDragging = false;
+            this.currentTranslateX = 0;
+            this.currentTranslateY = 0;
+            this.offsetX = 0;
+            this.offsetY = 0;
+
+            this.boundOnMouseDown = this.onMouseDown.bind(this);
+            this.boundOnMouseMove = this.onMouseMove.bind(this);
+            this.boundOnMouseUp = this.onMouseUp.bind(this);
+            this.boundClose = this.close.bind(this);
           }
-    
+
           _createDOM() {
-            this.overlayEl = document.createElement("div")
-            this.overlayEl.className = "dialog-overlay"
-    
-            this.dialogEl = document.createElement("div")
-            this.dialogEl.className = "dialog-box"
-    
-            this.headerEl = document.createElement("div")
-            this.headerEl.className = "dialog-header"
-    
-            const titleEl = document.createElement("h2")
-            titleEl.className = "dialog-title"
-            titleEl.textContent = this.settings.title
-    
-            const closeBtn = document.createElement("button")
-            closeBtn.className = "dialog-close-btn"
-            closeBtn.innerHTML = "&times;"
-            closeBtn.addEventListener("click", this.boundClose)
-    
-            this.headerEl.appendChild(titleEl)
-            this.headerEl.appendChild(closeBtn)
-    
-            const contentEl = document.createElement("div")
-            contentEl.className = "dialog-content"
-            contentEl.innerHTML = this.settings.content
-    
-            const footerEl = document.createElement("div")
-            footerEl.className = "dialog-footer"
-    
+            this.overlayEl = document.createElement('div');
+            this.overlayEl.className = 'dialog-overlay';
+
+            this.dialogEl = document.createElement('div');
+            this.dialogEl.className = 'dialog-box';
+
+            this.headerEl = document.createElement('div');
+            this.headerEl.className = 'dialog-header';
+
+            const titleEl = document.createElement('h2');
+            titleEl.className = 'dialog-title';
+            titleEl.textContent = this.settings.title;
+
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'dialog-close-btn';
+            closeBtn.innerHTML = '&times;';
+            closeBtn.addEventListener('click', this.boundClose);
+
+            this.headerEl.appendChild(titleEl);
+            this.headerEl.appendChild(closeBtn);
+
+            const contentEl = document.createElement('div');
+            contentEl.className = 'dialog-content';
+            contentEl.innerHTML = this.settings.content;
+
+            const footerEl = document.createElement('div');
+            footerEl.className = 'dialog-footer';
+
             if (this.settings.showDoNotShowAgain) {
-              const dnsaButton = document.createElement("button")
-              dnsaButton.className = "dialog-button btn-link"
-              dnsaButton.textContent = "Do not show news again"
-              dnsaButton.addEventListener("click", () => {
-                localStorage.setItem(this.settings.storageKey, "true")
-                this.close()
-              })
-              footerEl.appendChild(dnsaButton)
+              const dnsaButton = document.createElement('button');
+              dnsaButton.className = 'dialog-button btn-link';
+              dnsaButton.textContent = 'Do not show news again';
+              dnsaButton.addEventListener('click', () => {
+                localStorage.setItem(this.settings.storageKey, 'true');
+                this.close();
+              });
+              footerEl.appendChild(dnsaButton);
             }
-    
+
             Object.entries(this.settings.buttons).forEach(([text, buttonOptions]) => {
-              const button = document.createElement("button")
-              button.className = "dialog-button"
-    
-              const action = typeof buttonOptions === "function" ? buttonOptions : buttonOptions.action
-              const classList = typeof buttonOptions === "function" ? [] : buttonOptions.classList
-    
+              const button = document.createElement('button');
+              button.className = 'dialog-button';
+
+              const action =
+                typeof buttonOptions === 'function'
+                  ? buttonOptions
+                  : buttonOptions.action;
+              const classList =
+                typeof buttonOptions === 'function' ? [] : buttonOptions.classList;
+
               if (classList && Array.isArray(classList)) {
-                button.classList.add(...classList)
-              } else if (text.toLowerCase() === "ok" || text.toLowerCase() === "save") {
-                button.classList.add("btn-primary")
+                button.classList.add(...classList);
+              } else if (
+                text.toLowerCase() === 'ok' ||
+                text.toLowerCase() === 'save'
+              ) {
+                button.classList.add('btn-primary');
               } else {
-                button.classList.add("btn-secondary")
+                button.classList.add('btn-secondary');
               }
-    
-              button.textContent = text
-              button.addEventListener("click", () => {
+
+              button.textContent = text;
+              button.addEventListener('click', () => {
                 if (action() !== false) {
-                  this.close()
+                  this.close();
                 }
-              })
-              footerEl.appendChild(button)
-            })
-    
-            this.dialogEl.appendChild(this.headerEl)
-            this.dialogEl.appendChild(contentEl)
+              });
+              footerEl.appendChild(button);
+            });
+
+            this.dialogEl.appendChild(this.headerEl);
+            this.dialogEl.appendChild(contentEl);
             if (footerEl.hasChildNodes()) {
-              this.dialogEl.appendChild(footerEl)
+              this.dialogEl.appendChild(footerEl);
             }
-            this.overlayEl.appendChild(this.dialogEl)
-    
+            this.overlayEl.appendChild(this.dialogEl);
+
             if (this.settings.draggable) {
-              this.headerEl.classList.add("draggable")
-              this.headerEl.addEventListener("mousedown", this.boundOnMouseDown)
+              this.headerEl.classList.add('draggable');
+              this.headerEl.addEventListener('mousedown', this.boundOnMouseDown);
             }
-    
+
             if (this.settings.closeOnOverlayClick) {
-              this.overlayEl.addEventListener("click", (e) => {
+              this.overlayEl.addEventListener('click', (e) => {
                 if (e.target === this.overlayEl) {
-                  this.close()
+                  this.close();
                 }
-              })
+              });
             }
           }
-    
+
           open() {
             if (!this.overlayEl) {
-              this._createDOM()
+              this._createDOM();
             }
-    
-            document.body.appendChild(this.overlayEl)
-            document.body.style.overflow = "hidden"
-    
-            this.dialogEl.style.transform = `translate(${this.currentTranslateX}px, ${this.currentTranslateY}px) scale(0.95)`
-    
+
+            document.body.appendChild(this.overlayEl);
+            document.body.style.overflow = 'hidden';
+
+            this.dialogEl.style.transform = `translate(${this.currentTranslateX}px, ${this.currentTranslateY}px) scale(0.95)`;
+
             requestAnimationFrame(() => {
-              this.overlayEl.classList.add("open")
-              this.dialogEl.style.transform = `translate(${this.currentTranslateX}px, ${this.currentTranslateY}px) scale(1)`
-            })
+              this.overlayEl.classList.add('open');
+              this.dialogEl.style.transform = `translate(${this.currentTranslateX}px, ${this.currentTranslateY}px) scale(1)`;
+            });
           }
-    
+
           close() {
-            if (!this.overlayEl) return
-    
-            this.overlayEl.classList.remove("open")
-            this.dialogEl.style.transform = `translate(${this.currentTranslateX}px, ${this.currentTranslateY}px) scale(0.95)`
-    
+            if (!this.overlayEl) return;
+
+            this.overlayEl.classList.remove('open');
+            this.dialogEl.style.transform = `translate(${this.currentTranslateX}px, ${this.currentTranslateY}px) scale(0.95)`;
+
             setTimeout(() => {
               if (this.overlayEl) {
-                document.body.removeChild(this.overlayEl)
-                document.body.style.overflow = ""
-                this.overlayEl = null
+                document.body.removeChild(this.overlayEl);
+                document.body.style.overflow = '';
+                this.overlayEl = null;
               }
-            }, 200)
+            }, 200);
           }
-    
+
           onMouseDown(e) {
-            if (e.button !== 0) return
-            this.isDragging = true
-            this.headerEl.classList.add("is-dragging")
-            this.offsetX = e.clientX - this.currentTranslateX
-            this.offsetY = e.clientY - this.currentTranslateY
-            this.dialogEl.style.transition = "none"
-            document.addEventListener("mousemove", this.boundOnMouseMove)
-            document.addEventListener("mouseup", this.boundOnMouseUp)
+            if (e.button !== 0) return;
+            this.isDragging = true;
+            this.headerEl.classList.add('is-dragging');
+            this.offsetX = e.clientX - this.currentTranslateX;
+            this.offsetY = e.clientY - this.currentTranslateY;
+            this.dialogEl.style.transition = 'none';
+            document.addEventListener('mousemove', this.boundOnMouseMove);
+            document.addEventListener('mouseup', this.boundOnMouseUp);
           }
-    
+
           onMouseMove(e) {
-            if (!this.isDragging) return
-            e.preventDefault()
-            this.currentTranslateX = e.clientX - this.offsetX
-            this.currentTranslateY = e.clientY - this.offsetY
-            this.dialogEl.style.transform = `translate(${this.currentTranslateX}px, ${this.currentTranslateY}px) scale(1)`
+            if (!this.isDragging) return;
+            e.preventDefault();
+            this.currentTranslateX = e.clientX - this.offsetX;
+            this.currentTranslateY = e.clientY - this.offsetY;
+            this.dialogEl.style.transform = `translate(${this.currentTranslateX}px, ${this.currentTranslateY}px) scale(1)`;
           }
-    
+
           onMouseUp() {
-            this.isDragging = false
-            this.headerEl.classList.remove("is-dragging")
-            this.dialogEl.style.transition = ""
-            document.removeEventListener("mousemove", this.boundOnMouseMove)
-            document.removeEventListener("mouseup", this.boundOnMouseUp)
+            this.isDragging = false;
+            this.headerEl.classList.remove('is-dragging');
+            this.dialogEl.style.transition = '';
+            document.removeEventListener('mousemove', this.boundOnMouseMove);
+            document.removeEventListener('mouseup', this.boundOnMouseUp);
           }
         }
-    
-        window.VanillaDialog = VanillaDialog
-      })()
-    
-    
-    
-      // --- Start BrowserManager Class (Adjusted for settings nav) ---
-      const BROWSER_TAB_STORAGE_KEY = "ubx_browser_tabs";
-      const DEFAULT_BROWSER_URL = "/api";
-      const AI_URL = "https://t3.chat";
-      const XMEDIA_URL = "https://eastondean195.wixsite.com/x-media";
-      const GAMES_URL = "/api/tests";
-    
-    
+
+        window.VanillaDialog = VanillaDialog;
+      })();
+
+      // --- Start BrowserManager Class (Adjusted for settings nav and tab groups) ---
+      const BROWSER_TAB_STORAGE_KEY = 'ubx_browser_tabs_v2';
+      const BROWSER_TAB_GROUPS_STORAGE_KEY = 'ubx_browser_tab_groups_v2'; // New storage key
+      const DEFAULT_BROWSER_URL = '/api';
+      const AI_URL = 'https://t3.chat';
+      const XMEDIA_URL = 'https://eastondean195.wixsite.com/x-media';
+      const GAMES_URL = '/api/tests';
+
       class BrowserManager {
         constructor() {
           this.elements = {
-            browserUiWrapper: document.querySelector(".browser-ui-wrapper"),
-            browserTabsContainer: document.getElementById("browserTabs"),
-            browserIframeContainer: document.getElementById("browserIframeContainer"),
-            newTabButton: document.getElementById("newTabButton"),
-            urlInput: document.getElementById("urlInput"),
-            backButton: document.getElementById("backButton"),
-            forwardButton: document.getElementById("forwardButton"),
-            refreshButton: document.getElementById("refreshButton"),
-            // Global navigation buttons (now part of browser UI)
-            globalHomeButton: document.getElementById("globalHomeButton"),
-            globalSettingsButton: document.getElementById("globalSettingsButton"),
-            globalFullscreenButton: document.getElementById("globalFullscreenButton"),
-            aibtn: document.getElementById("aibtn"),
-            gameButton: document.getElementById("gameButton"),
-            xmediaButton: document.getElementById("xmediaButton"),
-            // App panels
-            browserPanel: document.getElementById("vpn-tab"),
-            settingsPanel: document.getElementById("settings-tab"),
-            // NEW: Back to Browser button in settings
-            backToBrowserButton: document.getElementById("backToBrowserButton"),
+            browserUiWrapper: document.querySelector('.browser-ui-wrapper'),
+            browserTabsContainer: document.getElementById('browserTabs'),
+            browserIframeContainer: document.getElementById(
+              'browserIframeContainer',
+            ),
+            newTabButton: document.getElementById('newTabButton'),
+            newTabGroupButton: document.getElementById('newTabGroupButton'), // New button
+            urlInput: document.getElementById('urlInput'),
+            backButton: document.getElementById('backButton'),
+            forwardButton: document.getElementById('forwardButton'),
+            refreshButton: document.getElementById('refreshButton'),
+            globalHomeButton: document.getElementById('globalHomeButton'),
+            globalSettingsButton: document.getElementById('globalSettingsButton'),
+            globalFullscreenButton: document.getElementById(
+              'globalFullscreenButton',
+            ),
+            aibtn: document.getElementById('aibtn'),
+            gameButton: document.getElementById('gameButton'),
+            xmediaButton: document.getElementById('xmediaButton'),
+            browserPanel: document.getElementById('vpn-tab'),
+            settingsPanel: document.getElementById('settings-tab'),
+            backToBrowserButton: document.getElementById('backToBrowserButton'),
           };
-    
-          this.browserTabs = [];
+
+          this.browserTabs = []; // Array of {id, url, groupId, iframeElement, tabElement}
+          this.tabGroups = []; // Array of {id, name, color, collapsed, groupElement, tabElementsContainer}
           this.tabCounter = 0;
+          this.groupCounter = 0;
           this.activeBrowserTabId = null;
-          this.activeAppPanel = this.elements.browserPanel; // Initially the browser
-    
+          this.activeAppPanel = this.elements.browserPanel;
+
           this.init();
           this.attachGlobalListeners();
         }
-    
+
         init() {
-          // Ensure the browser panel is active and settings is hidden initially
           this.activateAppPanel(this.elements.browserPanel);
-    
-          this.loadSavedTabs();
+
+          this.loadSavedState(); // Load tabs AND groups
           this.attachEventListeners();
-    
-          if (this.browserTabs.length === 0) {
+
+          if (this.browserTabs.length === 0 && this.tabGroups.length === 0) {
             this.createNewBrowserTab(DEFAULT_BROWSER_URL);
           } else {
-            const lastActiveUrl = localStorage.getItem("ubx_last_active_browser_tab");
-            const lastActiveTab = this.browserTabs.find(tab => tab.url === lastActiveUrl) || this.browserTabs[0];
-            this.activateBrowserTab(lastActiveTab.id);
+            // Restore active tab
+            const lastActiveTabId = localStorage.getItem(
+              STORAGE_KEYS.LAST_ACTIVE_TAB_ID,
+            );
+            if (lastActiveTabId) {
+              this.activateBrowserTab(lastActiveTabId);
+            } else if (this.browserTabs.length > 0) {
+              this.activateBrowserTab(this.browserTabs[0].id);
+            } else if (
+              this.tabGroups.length > 0 &&
+              this.tabGroups[0].tabs.length > 0
+            ) {
+              this.activateBrowserTab(this.tabGroups[0].tabs[0].id);
+            }
           }
+          this.renderTabsAndGroups();
         }
-    
+
         attachEventListeners() {
-          this.elements.newTabButton.addEventListener("click", (event) => {
-            event.stopPropagation(); // Prevent issues with parent clicks
+          this.elements.newTabButton.addEventListener('click', (event) => {
+            event.stopPropagation();
             this.createNewBrowserTab(DEFAULT_BROWSER_URL);
           });
-          this.elements.urlInput.addEventListener("keypress", (event) => {
-            if (event.key === "Enter") {
+          if (this.elements.newTabGroupButton) {
+            this.elements.newTabGroupButton.addEventListener('click', () => {
+              this.createNewTabGroup();
+            });
+          }
+          this.elements.urlInput.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
               this.navigateBrowserTab(this.elements.urlInput.value);
             }
           });
-          this.elements.backButton.addEventListener("click", () => this.goBack());
-          this.elements.forwardButton.addEventListener("click", () => this.goForward());
-          this.elements.refreshButton.addEventListener("click", () => this.refreshTab());
-    
-          // Global navigation button listeners
-          this.elements.globalHomeButton.addEventListener("click", () => this.showBrowser());
-          this.elements.globalSettingsButton.addEventListener("click", () => this.toggleSettings());
-          this.elements.globalFullscreenButton.addEventListener("click", () => this.toggleFullscreen());
-    
-          // Quick access button listeners
-          this.elements.aibtn.addEventListener("click", () => {
+          this.elements.backButton.addEventListener('click', () => this.goBack());
+          this.elements.forwardButton.addEventListener('click', () =>
+            this.goForward(),
+          );
+          this.elements.refreshButton.addEventListener('click', () =>
+            this.refreshTab(),
+          );
+
+          this.elements.globalHomeButton.addEventListener('click', () =>
+            this.showBrowser(),
+          );
+          this.elements.globalSettingsButton.addEventListener('click', () =>
+            this.toggleSettings(),
+          );
+          this.elements.globalFullscreenButton.addEventListener('click', () =>
+            this.toggleFullscreen(),
+          );
+
+          this.elements.aibtn.addEventListener('click', () => {
             this.showBrowser();
             this.createNewBrowserTab(AI_URL);
           });
-          this.elements.gameButton.addEventListener("click", () => {
+          this.elements.gameButton.addEventListener('click', () => {
             this.showBrowser();
             this.createNewBrowserTab(GAMES_URL);
           });
-          this.elements.xmediaButton.addEventListener("click", () => {
+          this.elements.xmediaButton.addEventListener('click', () => {
             this.showBrowser();
             this.createNewBrowserTab(XMEDIA_URL);
           });
-    
-          // NEW: Back to Browser button in settings panel
+
           if (this.elements.backToBrowserButton) {
-            this.elements.backToBrowserButton.addEventListener("click", () => this.showBrowser());
+            this.elements.backToBrowserButton.addEventListener('click', () =>
+              this.showBrowser(),
+            );
           }
-    
-    
+
           this.elements.browserIframeContainer.addEventListener(
-            "load",
+            'load',
             this.handleIframeLoad.bind(this),
-            true
+            true,
           );
         }
-    
+
         attachGlobalListeners() {
-          window.addEventListener('beforeunload', this.saveTabs.bind(this));
-          document.addEventListener("fullscreenchange", this.updateFullscreenButton.bind(this));
-          document.addEventListener("webkitfullscreenchange", this.updateFullscreenButton.bind(this));
-          document.addEventListener("mozfullscreenchange", this.updateFullscreenButton.bind(this));
+          window.addEventListener('beforeunload', this.saveState.bind(this));
+          document.addEventListener(
+            'fullscreenchange',
+            this.updateFullscreenButton.bind(this),
+          );
+          document.addEventListener(
+            'webkitfullscreenchange',
+            this.updateFullscreenButton.bind(this),
+          );
+          document.addEventListener(
+            'mozfullscreenchange',
+            this.updateFullscreenButton.bind(this),
+          );
         }
-    
-        saveTabs() {
-          // Only save tab URLs, not the entire iframe/tab elements
-          const tabUrls = this.browserTabs.map(tab => tab.iframeElement.contentWindow?.location.href || tab.url);
-          localStorage.setItem(BROWSER_TAB_STORAGE_KEY, JSON.stringify(tabUrls));
-          if (this.activeBrowserTabId) {
-            const activeTab = this.browserTabs.find(tab => tab.id === this.activeBrowserTabId);
-            localStorage.setItem("ubx_last_active_browser_tab", activeTab?.url || DEFAULT_BROWSER_URL);
-          }
-          console.log("Browser tabs saved:", tabUrls);
+
+        saveState() {
+          // Save tab data (id, url, groupId, title for quicker restore)
+          const tabsToSave = this.browserTabs.map((tab) => ({
+            id: tab.id,
+            url: tab.iframeElement?.contentWindow?.location.href || tab.url, // Handle iframe not yet loaded
+            title:
+              tab.tabElement?.querySelector('.browser-tab-title').textContent ||
+              'UBX', // Handle element not yet rendered
+            groupId: tab.groupId,
+          }));
+          localStorage.setItem(
+            BROWSER_TAB_STORAGE_KEY,
+            JSON.stringify(tabsToSave),
+          );
+
+          // Save group data (id, name, color, collapsed status, and ordered tab IDs within each group)
+          const groupsToSave = this.tabGroups.map((group) => ({
+            id: group.id,
+            name: group.name,
+            color: group.color,
+            collapsed: group.collapsed, // Ensure collapsed state is saved
+            tabIds: group.tabs.map((tab) => tab.id), // Store tab IDs, not full tab objects
+          }));
+          localStorage.setItem(
+            BROWSER_TAB_GROUPS_STORAGE_KEY,
+            JSON.stringify(groupsToSave),
+          );
+
+          // Save active tab ID
+          localStorage.setItem(
+            STORAGE_KEYS.LAST_ACTIVE_TAB_ID,
+            this.activeBrowserTabId,
+          );
+          console.log('Browser state saved (tabs and groups).');
         }
-    
-        loadSavedTabs() {
-          const savedTabUrls = JSON.parse(localStorage.getItem(BROWSER_TAB_STORAGE_KEY) || "[]");
-          if (savedTabUrls.length > 0) {
-            savedTabUrls.forEach(url => this.createNewBrowserTab(url, false));
-          }
+
+        loadSavedState() {
+          // Load groups first, then tabs
+          const savedGroups = JSON.parse(
+            localStorage.getItem(BROWSER_TAB_GROUPS_STORAGE_KEY) || '[]',
+          );
+          const savedTabs = JSON.parse(
+            localStorage.getItem(BROWSER_TAB_STORAGE_KEY) || '[]',
+          );
+
+          this.tabGroups = [];
+          this.browserTabs = [];
+          this.tabCounter = 0;
+          this.groupCounter = 0;
+
+          // Recreate groups and their elements
+          savedGroups.forEach((groupData) => {
+            const newGroup = this.createTabGroupStructure(
+              groupData.id,
+              groupData.name,
+              groupData.color,
+              groupData.collapsed,
+            );
+            this.tabGroups.push(newGroup);
+            this.groupCounter = Math.max(
+              this.groupCounter,
+              parseInt(groupData.id.split('-')[2]) || 0,
+            ); // Handle potential NaN
+          });
+
+          // Recreate tabs and link them to groups or keep them ungrouped
+          savedTabs.forEach((tabData) => {
+            const newTab = this.createTabStructure(
+              tabData.id,
+              tabData.url,
+              tabData.title,
+              tabData.groupId,
+              false, // Don't activate immediately
+            );
+            this.browserTabs.push(newTab);
+            this.tabCounter = Math.max(
+              this.tabCounter,
+              parseInt(tabData.id.split('-')[2]) || 0,
+            ); // Handle potential NaN
+          });
+
+          // After all tabs and groups are created,
+          // 1. Re-associate tabs with their group objects
+          this.tabGroups.forEach((group) => {
+            const savedGroupData = savedGroups.find((sg) => sg.id === group.id);
+            if (savedGroupData && savedGroupData.tabIds) {
+              group.tabs = savedGroupData.tabIds
+                .map((tabId) => this.browserTabs.find((t) => t.id === tabId))
+                .filter(Boolean); // Filter out any tabs that might not have been found (e.g. if tab was closed)
+            } else {
+              group.tabs = []; // Ensure 'tabs' is an array even if no tabIds were saved or found
+            }
+          });
+
+          // 2. Then, render everything to the DOM
+          this.renderTabsAndGroups();
         }
-    
-        createNewBrowserTab(url = DEFAULT_BROWSER_URL, activate = true) {
-          this.tabCounter++;
-          const tabId = `browser-tab-${this.tabCounter}`;
-    
-          const tabButton = document.createElement("div");
-          tabButton.classList.add("browser-tab");
-          tabButton.dataset.tabId = tabId;
+
+        // Renders all tabs and groups into the DOM based on current state
+        renderTabsAndGroups() {
+          // Clear existing children except for new tab/group buttons
+          const children = Array.from(this.elements.browserTabsContainer.children);
+          children.forEach((child) => {
+            if (!child.id.startsWith('newTab')) {
+              child.remove();
+            }
+          });
+
+          const insertionPoint = this.elements.newTabGroupButton;
+
+          this.tabGroups.forEach((group) => {
+            this.elements.browserTabsContainer.insertBefore(
+              group.groupElement,
+              insertionPoint,
+            );
+            group.groupElement.classList.toggle('collapsed', group.collapsed); // Apply collapsed state
+
+            // Render tabs inside the group
+            group.tabs.forEach((tab) => {
+              group.tabElementsContainer.appendChild(tab.tabElement);
+              this.elements.browserIframeContainer.appendChild(tab.iframeElement); // Ensure iframe is in main container
+            });
+          });
+
+          // Render ungrouped tabs directly in the container, before new tab/group buttons
+          this.browserTabs
+            .filter((tab) => !tab.groupId)
+            .forEach((tab) => {
+              this.elements.browserTabsContainer.insertBefore(
+                tab.tabElement,
+                insertionPoint,
+              );
+              this.elements.browserIframeContainer.appendChild(tab.iframeElement);
+            });
+        }
+
+        createTabStructure(
+          id,
+          url,
+          title = 'Loading...',
+          groupId = null,
+          activate = true,
+        ) {
+          const tabButton = document.createElement('div');
+          tabButton.classList.add('browser-tab');
+          tabButton.dataset.tabId = id;
+          tabButton.dataset.groupId = groupId;
           tabButton.innerHTML = `
             <i class="fas fa-globe browser-tab-icon"></i>
-            <span class="browser-tab-title">Loading...</span>
+            <span class="browser-tab-title">${title}</span>
             <button class="browser-tab-close" title="Close Tab">
               <i class="fas fa-times"></i>
             </button>
           `;
-          this.elements.browserTabsContainer.insertBefore(tabButton, this.elements.newTabButton);
-    
-          const iframe = document.createElement("iframe");
-          iframe.classList.add("browser-tab-iframe");
-          iframe.id = tabId;
+
+          const iframe = document.createElement('iframe');
+          iframe.classList.add('browser-tab-iframe');
+          iframe.id = id;
           iframe.src = url;
-          iframe.title = "Browser Tab";
-          iframe.loading = "lazy";
+          iframe.title = 'Browser Tab';
+          iframe.loading = 'lazy';
           iframe.sandbox =
-            "allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation";
-          this.elements.browserIframeContainer.appendChild(iframe);
-    
+            'allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation';
+
           const newTab = {
-            id: tabId,
+            id: id,
             url: url,
+            groupId: groupId,
             iframeElement: iframe,
             tabElement: tabButton,
           };
-          this.browserTabs.push(newTab);
-    
-          tabButton.addEventListener("click", (event) => {
-            if (event.target.closest(".browser-tab-close")) {
+
+          tabButton.addEventListener('click', (event) => {
+            if (event.target.closest('.browser-tab-close')) {
               event.stopPropagation();
-              this.closeBrowserTab(tabId);
+              this.closeBrowserTab(id);
             } else {
-              this.activateBrowserTab(tabId);
+              this.activateBrowserTab(id);
             }
           });
-    
+
+          return newTab;
+        }
+
+        createNewBrowserTab(url = DEFAULT_BROWSER_URL, activate = true) {
+          this.tabCounter++;
+          const tabId = `browser-tab-${this.tabCounter}`;
+
+          const newTab = this.createTabStructure(tabId, url);
+          this.browserTabs.push(newTab);
+
+          this.elements.browserTabsContainer.insertBefore(
+            newTab.tabElement,
+            this.elements.newTabGroupButton || this.elements.newTabButton, // Insert before group button if it exists
+          );
+          this.elements.browserIframeContainer.appendChild(newTab.iframeElement);
+
           if (activate) {
             this.activateBrowserTab(tabId);
           }
+          this.saveState();
           return newTab;
         }
-    
-        activateBrowserTab(tabId) {
-          this.browserTabs.forEach((tab) => {
-            tab.tabElement.classList.remove("active");
-            tab.iframeElement.classList.remove("active");
-            tab.iframeElement.style.visibility = "hidden";
-          });
-    
-          const targetTab = this.browserTabs.find((tab) => tab.id === tabId);
-          if (targetTab) {
-            targetTab.tabElement.classList.add("active");
-            targetTab.iframeElement.classList.add("active");
-            targetTab.iframeElement.style.visibility = "visible";
-            this.activeBrowserTabId = tabId;
-    
-            try {
-              this.elements.urlInput.value = targetTab.iframeElement.contentWindow?.location.href || targetTab.url;
-              const iframeDoc = targetTab.iframeElement.contentDocument || targetTab.iframeElement.contentWindow?.document;
-              targetTab.tabElement.querySelector(".browser-tab-title").textContent = iframeDoc?.title || targetTab.iframeElement.contentWindow?.location.hostname || "UBX";
-            } catch (e) {
-              console.warn("Could not access iframe content due to cross-origin policy:", e);
-              this.elements.urlInput.value = targetTab.url;
-              targetTab.tabElement.querySelector(".browser-tab-title").textContent = "UBX";
+
+        createTabGroupStructure(
+          id,
+          name = 'Tab Divider',
+          color = TAB_GROUP_COLORS[this.groupCounter % TAB_GROUP_COLORS.length],
+          collapsed = false,
+        ) {
+          const groupElement = document.createElement('div');
+          groupElement.classList.add('browser-tab-group');
+          groupElement.dataset.groupId = id;
+
+          const headerElement = document.createElement('div');
+          headerElement.classList.add('browser-tab-group-header');
+          headerElement.innerHTML = `
+              <span class="browser-tab-group-color-indicator" style="background-color: ${color};"></span>
+              <span class="browser-tab-group-name">
+                <span class="display-name">${name}</span>
+              </span>
+              <div class="browser-tab-group-controls">
+                <button class="group-toggle-collapse" title="Toggle Collapse">
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <button class="group-close-btn" title="Close Group">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            `;
+
+          const tabElementsContainer = document.createElement('div');
+          tabElementsContainer.classList.add('browser-tab-group-tabs');
+
+          groupElement.appendChild(headerElement);
+          groupElement.appendChild(tabElementsContainer);
+
+          // Group data object
+          const newGroup = {
+            id: id,
+            name: name,
+            color: color,
+            collapsed: collapsed,
+            groupElement: groupElement,
+            tabElementsContainer: tabElementsContainer,
+            tabs: [], // To store references to tab objects
+          };
+
+          // Event listeners for group
+          headerElement.addEventListener('click', (event) => {
+            if (event.target.closest('.group-toggle-collapse')) {
+              this.toggleTabGroupCollapse(id);
+            } else if (event.target.closest('.group-close-btn')) {
+              this.closeTabGroup(id);
+            } else {
+              this.toggleTabGroupCollapse(id); // Click header to toggle
             }
-            this.updateNavigationButtons(targetTab.iframeElement);
+          });
+
+          // Double click to edit group name
+          const displayNameSpan = headerElement.querySelector('.display-name');
+          displayNameSpan.addEventListener('dblclick', (e) => {
+            this.editTabGroupName(id, displayNameSpan);
+          });
+
+          return newGroup;
+        }
+
+        createNewTabGroup() {
+          this.groupCounter++;
+          const groupId = `browser-group-${this.groupCounter}`;
+          const newGroup = this.createTabGroupStructure(groupId);
+
+          this.tabGroups.push(newGroup);
+
+          // Insert new group element into the DOM before new tab/group buttons
+          this.elements.browserTabsContainer.insertBefore(
+            newGroup.groupElement,
+            this.elements.newTabGroupButton || this.elements.newTabButton,
+          );
+
+          // Activate the group visually
+          this.tabGroups.forEach((g) =>
+            g.groupElement.classList.remove('active'),
+          );
+          newGroup.groupElement.classList.add('active');
+
+          this.saveState();
+          return newGroup;
+        }
+
+        editTabGroupName(groupId, displayNameSpan) {
+          const group = this.tabGroups.find((g) => g.id === groupId);
+          if (!group) return;
+
+          const currentName = displayNameSpan.textContent;
+          displayNameSpan.style.display = 'none'; // Hide the display name
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.value = currentName;
+          input.classList.add('group-name-edit-input');
+          input.style.border = 'none';
+          input.style.background = 'transparent';
+          input.style.color = 'var(--text-primary)';
+          input.style.font = 'inherit';
+          input.style.width = '100%';
+          input.style.outline = 'none';
+          input.style.padding = '0';
+          input.style.margin = '0';
+
+          const parentSpan = displayNameSpan.parentNode;
+          parentSpan.appendChild(input);
+          input.focus();
+
+          const saveChanges = () => {
+            const newName = input.value.trim();
+            if (newName && newName !== currentName) {
+              group.name = newName;
+              displayNameSpan.textContent = newName;
+              this.saveState();
+            }
+            parentSpan.removeChild(input);
+            displayNameSpan.style.display = 'inline'; // Show display name again
+          };
+
+          input.addEventListener('blur', saveChanges);
+          input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+              saveChanges();
+            }
+          });
+        }
+
+        assignTabToGroup(tabId, groupId) {
+          const tab = this.browserTabs.find((t) => t.id === tabId);
+          if (!tab) return;
+
+          // Remove from old group if any
+          if (tab.groupId) {
+            const oldGroup = this.tabGroups.find((g) => g.id === tab.groupId);
+            if (oldGroup) {
+              oldGroup.tabs = oldGroup.tabs.filter((t) => t.id !== tabId);
+            }
+          }
+
+          // Assign to new group
+          tab.groupId = groupId;
+          if (groupId) {
+            const targetGroup = this.tabGroups.find((g) => g.id === groupId);
+            if (targetGroup) {
+              targetGroup.tabs.push(tab);
+              targetGroup.tabElementsContainer.appendChild(tab.tabElement); // Move DOM element
+              tab.tabElement.dataset.groupId = groupId; // Update data attribute
+            }
+          } else {
+            // If groupId is null, remove from any group and append to main container
+            this.elements.browserTabsContainer.insertBefore(
+              tab.tabElement,
+              this.elements.newTabGroupButton || this.elements.newTabButton,
+            );
+            tab.tabElement.dataset.groupId = ''; // Clear data attribute
+          }
+          this.saveState();
+        }
+
+        toggleTabGroupCollapse(groupId) {
+          const group = this.tabGroups.find((g) => g.id === groupId);
+          if (group) {
+            group.collapsed = !group.collapsed;
+            group.groupElement.classList.toggle('collapsed', group.collapsed);
+            group.tabElementsContainer.classList.toggle(
+              'collapsed',
+              group.collapsed,
+            ); // Also toggle the internal container
+            const icon = group.groupElement.querySelector(
+              '.group-toggle-collapse i',
+            );
+            if (icon) {
+              icon.classList.toggle('fa-chevron-down', !group.collapsed);
+              icon.classList.toggle('fa-chevron-up', group.collapsed);
+            }
+            this.saveState();
           }
         }
-    
-        closeBrowserTab(tabId) {
+
+        closeTabGroup(groupId) {
+          const groupIndex = this.tabGroups.findIndex((g) => g.id === groupId);
+          if (groupIndex !== -1) {
+            const groupToClose = this.tabGroups[groupIndex];
+
+            // Close all tabs within the group or move them out
+            // For now, let's close them all. Option to "ungroup" them could be added later.
+            groupToClose.tabs.forEach((tab) => this.closeBrowserTab(tab.id, false)); // false to prevent re-saving state per tab
+
+            groupToClose.groupElement.remove(); // Remove group's DOM element
+            this.tabGroups.splice(groupIndex, 1);
+
+            // If the active tab was in this group, find a new active tab
+            if (!this.browserTabs.find((t) => t.id === this.activeBrowserTabId)) {
+              if (this.browserTabs.length > 0) {
+                this.activateBrowserTab(this.browserTabs[0].id);
+              } else {
+                this.createNewBrowserTab(DEFAULT_BROWSER_URL);
+              }
+            }
+            this.saveState();
+          }
+        }
+
+        activateBrowserTab(tabId) {
+          this.browserTabs.forEach((tab) => {
+            tab.tabElement.classList.remove('active');
+            tab.iframeElement.classList.remove('active');
+            tab.iframeElement.style.visibility = 'hidden';
+          });
+          this.tabGroups.forEach((group) =>
+            group.groupElement.classList.remove('active'),
+          ); // Deactivate any active group
+
+          const targetTab = this.browserTabs.find((tab) => tab.id === tabId);
+          if (targetTab) {
+            targetTab.tabElement.classList.add('active');
+            targetTab.iframeElement.classList.add('active');
+            targetTab.iframeElement.style.visibility = 'visible';
+            this.activeBrowserTabId = tabId;
+
+            // If tab belongs to a group, activate the group too
+            if (targetTab.groupId) {
+              const parentGroup = this.tabGroups.find(
+                (g) => g.id === targetTab.groupId,
+              );
+              if (parentGroup) {
+                parentGroup.groupElement.classList.add('active');
+                // Ensure the group is expanded
+                if (parentGroup.collapsed) {
+                  this.toggleTabGroupCollapse(parentGroup.id);
+                }
+              }
+            }
+
+            try {
+              this.elements.urlInput.value =
+                targetTab.iframeElement.contentWindow?.location.href ||
+                targetTab.url;
+              const iframeDoc =
+                targetTab.iframeElement.contentDocument ||
+                targetTab.iframeElement.contentWindow?.document;
+              targetTab.tabElement.querySelector('.browser-tab-title').textContent =
+                iframeDoc?.title ||
+                targetTab.iframeElement.contentWindow?.location.hostname ||
+                'UBX';
+            } catch (e) {
+              console.warn(
+                'Could not access iframe content due to cross-origin policy:',
+                e,
+              );
+              this.elements.urlInput.value = targetTab.url;
+              targetTab.tabElement.querySelector('.browser-tab-title').textContent =
+                'UBX';
+            }
+            this.updateNavigationButtons(targetTab.iframeElement);
+            this.saveState(); // Save active tab on activation
+          }
+        }
+
+        closeBrowserTab(tabId, shouldSave = true) {
           const index = this.browserTabs.findIndex((tab) => tab.id === tabId);
           if (index !== -1) {
             const tabToRemove = this.browserTabs[index];
+
+            // Remove from its group if any
+            if (tabToRemove.groupId) {
+              const parentGroup = this.tabGroups.find(
+                (g) => g.id === tabToRemove.groupId,
+              );
+              if (parentGroup) {
+                parentGroup.tabs = parentGroup.tabs.filter((t) => t.id !== tabId);
+                if (parentGroup.tabs.length === 0) {
+                  // Option: Close group if empty. Or leave it.
+                  // For now, leave it, but deactivate it visually.
+                  parentGroup.groupElement.classList.remove('active');
+                }
+              }
+            }
+
             tabToRemove.tabElement.remove();
             tabToRemove.iframeElement.remove();
             this.browserTabs.splice(index, 1);
-    
+
             if (this.activeBrowserTabId === tabId) {
               if (this.browserTabs.length > 0) {
-                this.activateBrowserTab(this.browserTabs[Math.max(0, index - 1)].id);
+                this.activateBrowserTab(this.browserTabs[0].id); // Activate the first remaining tab
               } else {
                 this.activeBrowserTabId = null;
                 this.createNewBrowserTab(DEFAULT_BROWSER_URL);
               }
             }
-            this.saveTabs();
+            if (shouldSave) {
+              this.saveState();
+            }
           }
         }
-    
+
         navigateBrowserTab(url) {
-          const activeTab = this.browserTabs.find((tab) => tab.id === this.activeBrowserTabId);
+          const activeTab = this.browserTabs.find(
+            (tab) => tab.id === this.activeBrowserTabId,
+          );
           if (activeTab && url) {
             let sanitizedUrl = url.trim();
             if (!sanitizedUrl.match(/^[a-zA-Z]+:\/\//)) {
-              sanitizedUrl = "https://" + sanitizedUrl;
+              sanitizedUrl = 'https://' + sanitizedUrl;
             }
             activeTab.iframeElement.src = sanitizedUrl;
             activeTab.url = sanitizedUrl;
             this.elements.urlInput.value = sanitizedUrl;
-            this.saveTabs();
+            this.saveState();
           }
         }
-    
+
         goBack() {
-          const activeTab = this.browserTabs.find((tab) => tab.id === this.activeBrowserTabId);
+          const activeTab = this.browserTabs.find(
+            (tab) => tab.id === this.activeBrowserTabId,
+          );
           if (activeTab && activeTab.iframeElement.contentWindow) {
             try {
               activeTab.iframeElement.contentWindow.history.back();
             } catch (e) {
-              console.error("Could not navigate back due to cross-origin policy or error:", e);
+              console.error(
+                'Could not navigate back due to cross-origin policy or error:',
+                e,
+              );
             }
           }
         }
-    
+
         goForward() {
-          const activeTab = this.browserTabs.find((tab) => tab.id === this.activeBrowserTabId);
+          const activeTab = this.browserTabs.find(
+            (tab) => tab.id === this.activeBrowserTabId,
+          );
           if (activeTab && activeTab.iframeElement.contentWindow) {
             try {
               activeTab.iframeElement.contentWindow.history.forward();
             } catch (e) {
-              console.error("Could not navigate forward due to cross-origin policy or error:", e);
+              console.error(
+                'Could not navigate forward due to cross-origin policy or error:',
+                e,
+              );
             }
           }
         }
-    
+
         refreshTab() {
-          const activeTab = this.browserTabs.find((tab) => tab.id === this.activeBrowserTabId);
+          const activeTab = this.browserTabs.find(
+            (tab) => tab.id === this.activeBrowserTabId,
+          );
           if (activeTab && activeTab.iframeElement.contentWindow) {
             try {
               activeTab.iframeElement.contentWindow.location.reload();
             } catch (e) {
               activeTab.iframeElement.src = activeTab.url;
-              console.warn("Attempting refresh on potentially cross-origin iframe. Original SRC restored.");
+              console.warn(
+                'Attempting refresh on potentially cross-origin iframe. Original SRC restored.',
+              );
             }
           }
         }
-    
+
         handleIframeLoad(event) {
           const iframe = event.target;
-          const activeTab = this.browserTabs.find((tab) => tab.iframeElement === iframe);
-    
+          const activeTab = this.browserTabs.find(
+            (tab) => tab.iframeElement === iframe,
+          );
+
           if (activeTab && this.activeBrowserTabId === activeTab.id) {
             try {
-              const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
+              const iframeDoc =
+                iframe.contentDocument || iframe.contentWindow?.document;
               const newUrl = iframe.contentWindow?.location.href || activeTab.url;
-              const newTitle = iframeDoc?.title || iframe.contentWindow?.location.hostname || "UBX";
-    
+              const newTitle =
+                iframeDoc?.title ||
+                iframe.contentWindow?.location.hostname ||
+                'UBX';
+
               this.elements.urlInput.value = newUrl;
-              activeTab.tabElement.querySelector(".browser-tab-title").textContent = newTitle;
+              activeTab.tabElement.querySelector('.browser-tab-title').textContent =
+                newTitle;
               activeTab.url = newUrl;
-    
             } catch (e) {
-              console.warn("Cross-origin iframe loaded, unable to get live URL/title:", e);
+              console.warn(
+                'Cross-origin iframe loaded, unable to get live URL/title:',
+                e,
+              );
               this.elements.urlInput.value = activeTab.url;
-              activeTab.tabElement.querySelector(".browser-tab-title").textContent = "UBX";
+              activeTab.tabElement.querySelector('.browser-tab-title').textContent =
+                'UBX';
             }
             this.updateNavigationButtons(iframe);
-            this.saveTabs();
+            this.saveState();
           }
         }
-    
+
         updateNavigationButtons(iframe) {
           if (iframe && iframe.contentWindow) {
             try {
               const historyLength = iframe.contentWindow.history.length;
               const historyState = iframe.contentWindow.history.state;
-              this.elements.backButton.disabled = !historyLength || historyState?.idx === 0;
-              this.elements.forwardButton.disabled = !historyLength || historyState?.idx === (historyLength - 1);
+              this.elements.backButton.disabled =
+                !historyLength || historyState?.idx === 0;
+              this.elements.forwardButton.disabled =
+                !historyLength || historyState?.idx === historyLength - 1;
             } catch (e) {
               this.elements.backButton.disabled = true;
               this.elements.forwardButton.disabled = true;
-              console.warn("Cannot access iframe history due to cross-origin policy.", e);
+              console.warn('Cannot access iframe history due to cross-origin policy.', e);
             }
           } else {
             this.elements.backButton.disabled = true;
             this.elements.forwardButton.disabled = true;
           }
         }
-    
+
         // --- New Methods for App Panel Management ---
         activateAppPanel(panelElement) {
           // Hide all panels
-          [this.elements.browserPanel, this.elements.settingsPanel].forEach(p => {
-            p.classList.remove("active");
-            p.hidden = true;
-            // Also hide .content wrapper within settings if it exists and needs to be toggled
-            const contentWrapper = p.querySelector(".content");
-            if(contentWrapper) contentWrapper.hidden = true;
-          });
-    
+          [this.elements.browserPanel, this.elements.settingsPanel].forEach(
+            (p) => {
+              p.classList.remove('active');
+              p.hidden = true;
+              const contentWrapper = p.querySelector('.content');
+              if (contentWrapper) contentWrapper.hidden = true;
+            },
+          );
+
           // Show the target panel
-          panelElement.classList.add("active");
+          panelElement.classList.add('active');
           panelElement.hidden = false;
-          // Show .content wrapper within settings if it exists
-          const contentWrapper = panelElement.querySelector(".content");
-          if(contentWrapper) contentWrapper.hidden = false;
-    
+          const contentWrapper = panelElement.querySelector('.content');
+          if (contentWrapper) contentWrapper.hidden = false;
+
           this.activeAppPanel = panelElement;
-    
+
           this.updateFullscreenButton();
-    
-          // Ensure that if settings is active, any active browser tab is visually hidden
-          // or if browser is active, its active tab is visible
+
           if (this.activeAppPanel === this.elements.settingsPanel) {
-            this.browserTabs.forEach(tab => {
-                tab.iframeElement.style.visibility = 'hidden';
-                tab.tabElement.classList.remove('active'); // Deactivate browser tab visual in the tab strip
+            this.browserTabs.forEach((tab) => {
+              tab.iframeElement.style.visibility = 'hidden';
+              tab.tabElement.classList.remove('active');
             });
-            this.elements.urlInput.disabled = true; // Disable browser input when in settings
-            this.elements.newTabButton.disabled = true; // Disable new tab button too
-          } else { // Browser is active
-            const activeBrowserTab = this.browserTabs.find(tab => tab.id === this.activeBrowserTabId);
+            this.tabGroups.forEach((group) =>
+              group.groupElement.classList.remove('active'),
+            );
+            this.elements.urlInput.disabled = true;
+            this.elements.newTabButton.disabled = true;
+            if (this.elements.newTabGroupButton)
+              this.elements.newTabGroupButton.disabled = true;
+          } else {
+            const activeBrowserTab = this.browserTabs.find(
+              (tab) => tab.id === this.activeBrowserTabId,
+            );
             if (activeBrowserTab) {
-                activeBrowserTab.iframeElement.style.visibility = 'visible';
-                activeBrowserTab.tabElement.classList.add('active'); // Re-activate browser tab visual
+              activeBrowserTab.iframeElement.style.visibility = 'visible';
+              activeBrowserTab.tabElement.classList.add('active');
+              // Also ensure its group is active/expanded if applicable
+              if (activeBrowserTab.groupId) {
+                const parentGroup = this.tabGroups.find(
+                  (g) => g.id === activeBrowserTab.groupId,
+                );
+                if (parentGroup) {
+                  parentGroup.groupElement.classList.add('active');
+                  if (parentGroup.collapsed) {
+                    this.toggleTabGroupCollapse(parentGroup.id);
+                  }
+                }
+              }
             }
             this.elements.urlInput.disabled = false;
             this.elements.newTabButton.disabled = false;
+            if (this.elements.newTabGroupButton)
+              this.elements.newTabGroupButton.disabled = false;
           }
         }
-    
+
         showBrowser() {
           this.activateAppPanel(this.elements.browserPanel);
         }
-    
+
         toggleSettings() {
           if (this.activeAppPanel === this.elements.settingsPanel) {
             this.showBrowser();
@@ -2973,18 +3797,17 @@
             this.activateAppPanel(this.elements.settingsPanel);
           }
         }
-    
+
         toggleFullscreen() {
           let elementToFullscreen = null;
-    
+
           if (this.activeAppPanel === this.elements.browserPanel) {
-            elementToFullscreen = this.elements.browserUiWrapper; // Fullscreen the whole browser UI
+            elementToFullscreen = this.elements.browserUiWrapper;
           } else if (this.activeAppPanel === this.elements.settingsPanel) {
-            // Fullscreen the settings content wrapper, not the entire panel,
-            // so the scrollbar of the settings itself can be fullscreened.
-            elementToFullscreen = this.elements.settingsPanel.querySelector(".settings-content");
+            elementToFullscreen =
+              this.elements.settingsPanel.querySelector('.settings-content');
           }
-    
+
           if (elementToFullscreen) {
             if (document.fullscreenElement) {
               document.exitFullscreen();
@@ -2998,36 +3821,34 @@
               } else if (elementToFullscreen.msRequestFullscreen) {
                 elementToFullscreen.msRequestFullscreen();
               } else {
-                console.warn("Fullscreen API not supported by this element or browser.");
+                console.warn('Fullscreen API not supported by this element or browser.');
               }
             }
           } else {
-            console.warn("No suitable element found for fullscreen in the active panel.");
+            console.warn('No suitable element found for fullscreen in the active panel.');
           }
         }
-    
+
         updateFullscreenButton() {
           const isFullscreen = !!document.fullscreenElement;
           if (this.elements.globalFullscreenButton) {
-            this.elements.globalFullscreenButton.querySelector("i").className = isFullscreen
-              ? "fa-solid fa-compress"
-              : "fa-solid fa-expand";
+            this.elements.globalFullscreenButton.querySelector('i').className =
+              isFullscreen ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
           }
         }
       }
       // --- End BrowserManager Class ---
-    
-    
+
       // ===================================
       // INITIALIZATION (Consolidated)
       // ===================================
-    
-      document.addEventListener("DOMContentLoaded", () => {
-        console.log("[v0] Initializing application...");
-    
+
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('[v0] Initializing application...');
+
         // This root style injection should only happen once.
         // Ensure it sets default theme variables correctly.
-        const rootStyle = document.createElement("style")
+        const rootStyle = document.createElement('style');
         rootStyle.textContent = `
           :root {
             /* Default/Light Theme */
@@ -3051,7 +3872,7 @@
             --transition-speed-fast: 0.2s;
             --transition-easing: ease-in-out;
           }
-    
+
           body.dark-theme {
             --bg-color: #0d1117;
             --card-color: #161b22;
@@ -3069,84 +3890,86 @@
             --map-filter: invert(1) hue-rotate(180deg) brightness(90%) contrast(120%);
             --tab-underline-color: #f5580a;
           }
-    
+
           body.liquid-theme {
             --bg-color: transparent;
           }
-    
+
           body.custom-theme {
           }
-    
+
           body {
               background-color: var(--bg-color);
               color: var(--text-primary);
               transition: background-color 0.3s ease, color 0.3s ease;
               overflow: hidden;
           }
-    
+
           @keyframes fadeIn {
               from { opacity: 0; }
               to { opacity: 1; }
           }
-    
+
           @keyframes slideUp {
               from { transform: translateY(50px); opacity: 0; }
               to { transform: translateY(0); opacity: 1; }
           }
-        `
-        document.head.appendChild(rootStyle)
-    
-        const themeManager = new ThemeManager()
-        const themeCreator = new ThemeCreator(themeManager)
-    
+        `;
+        document.head.appendChild(rootStyle);
+
+        const themeManager = new ThemeManager();
+        const themeCreator = new ThemeCreator(themeManager);
+
         const browserManager = new BrowserManager(); // This now controls app panels
-    // ===============================================
-    // PASTE YOUR VERTICAL TABS LOGIC HERE
-    // ===============================================
+        // ===============================================
+        // PASTE YOUR VERTICAL TABS LOGIC HERE
+        // ===============================================
 
-    // --- Vertical Tabs Logic ---
-    const verticalTabsToggle = document.getElementById('verticalTabsToggle');
-    const browserUiWrapper = document.querySelector('.browser-ui-wrapper');
-    const VERTICAL_TABS_KEY = 'ubx_vertical_tabs_enabled';
+        // --- Vertical Tabs Logic ---
+        const verticalTabsToggle = document.getElementById('verticalTabsToggle');
+        const browserUiWrapper = document.querySelector('.browser-ui-wrapper');
+        const VERTICAL_TABS_KEY = 'ubx_vertical_tabs_enabled';
 
-    // 1. Load saved state
-    const isVertical = localStorage.getItem(VERTICAL_TABS_KEY) === 'true';
-    if (isVertical) {
-      browserUiWrapper.classList.add('vertical-layout');
-      if (verticalTabsToggle) verticalTabsToggle.checked = true;
-      document.documentElement.style.setProperty('--sidebar-width-collapsed', '60px'); // Ensure this is set
-    }
-
-    // 2. Attach Listener
-    if (verticalTabsToggle) {
-      verticalTabsToggle.addEventListener('change', (e) => {
-        if (e.target.checked) {
+        // 1. Load saved state
+        const isVertical = localStorage.getItem(VERTICAL_TABS_KEY) === 'true';
+        if (isVertical) {
           browserUiWrapper.classList.add('vertical-layout');
-          localStorage.setItem(VERTICAL_TABS_KEY, 'true');
-        } else {
-          browserUiWrapper.classList.remove('vertical-layout');
-          localStorage.setItem(VERTICAL_TABS_KEY, 'false');
+          if (verticalTabsToggle) verticalTabsToggle.checked = true;
+          document.documentElement.style.setProperty(
+            '--sidebar-width-collapsed',
+            '60px',
+          ); // Ensure this is set
         }
-      });
-    }
 
-    // ===============================================
-    // END PASTE
-    // ===============================================
-        const gamesFullscreen = new FullscreenHandler("gamesFullscreenBtn", "gamesIframe")
-        const bFullscreen = new FullscreenHandler("bFullscreenBtn", "bIframe")
-    
-    
-        initializeContactForm()
-    
-        const legalDialog = new LegalDialog()
-    
+        // 2. Attach Listener
+        if (verticalTabsToggle) {
+          verticalTabsToggle.addEventListener('change', (e) => {
+            if (e.target.checked) {
+              browserUiWrapper.classList.add('vertical-layout');
+              localStorage.setItem(VERTICAL_TABS_KEY, 'true');
+            } else {
+              browserUiWrapper.classList.remove('vertical-layout');
+              localStorage.setItem(VERTICAL_TABS_KEY, 'false');
+            }
+          });
+        }
+
+        // ===============================================
+        // END PASTE
+        // ===============================================
+        const gamesFullscreen = new FullscreenHandler('gamesFullscreenBtn', 'gamesIframe');
+        const bFullscreen = new FullscreenHandler('bFullscreenBtn', 'bIframe');
+
+        initializeContactForm();
+
+        const legalDialog = new LegalDialog();
+
         initUpdateModal();
-    
-        const WELCOME_DIALOG_KEY = "welcomeDialogDismissed"
-        if (localStorage.getItem(WELCOME_DIALOG_KEY) !== "true") {
+
+        const WELCOME_DIALOG_KEY = 'welcomeDialogDismissed';
+        if (localStorage.getItem(WELCOME_DIALOG_KEY) !== 'true') {
           const autoDialog = new VanillaDialog({
-            title: "News",
+            title: 'News',
             content: `
                       <h2>News</h2><p>UBX v7.0.0 has released. We have modernized the entire site. Thanks, UBX Team.</p>
                   `,
@@ -3154,69 +3977,69 @@
             showDoNotShowAgain: true,
             storageKey: WELCOME_DIALOG_KEY,
             buttons: {
-              "Got it!": {
-                classList: ["btn-primary"],
+              'Got it!': {
+                classList: ['btn-primary'],
                 action: () => {
-                  console.log("User clicked OK on News Dialog.")
+                  console.log('User clicked OK on News Dialog.');
                 },
               },
             },
-          })
-          autoDialog.open()
+          });
+          autoDialog.open();
         } else {
-          console.log("News Dialog dismissed. Not showing.")
+          console.log('News Dialog dismissed. Not showing.');
         }
-    
-    
-        const docRoot = document.documentElement
+
+        const docRoot = document.documentElement;
         window.addEventListener(
-          "mousemove",
+          'mousemove',
           debounce((e) => {
-            docRoot.style.setProperty("--mouse-x", `${e.clientX}px`)
-            docRoot.style.setProperty("--mouse-y", `${e.clientY}px`)
-    
-            const reactiveElements = document.querySelectorAll(".liquid-glass-reactive")
+            docRoot.style.setProperty('--mouse-x', `${e.clientX}px`);
+            docRoot.style.setProperty('--mouse-y', `${e.clientY}px`);
+
+            const reactiveElements = document.querySelectorAll(
+              '.liquid-glass-reactive',
+            );
             reactiveElements.forEach((el) => {
-              const rect = el.getBoundingClientRect()
-              const center_x = rect.left + rect.width / 2
-              const center_y = rect.top + rect.height / 2
-              const offset_x = (e.clientX - center_x) / center_x
-              const offset_y = (e.clientY - center_y) / center_y
-    
-              el.style.setProperty("--parallax-mouse-x", offset_x)
-              el.style.setProperty("--parallax-mouse-y", offset_y)
-            })
+              const rect = el.getBoundingClientRect();
+              const center_x = rect.left + rect.width / 2;
+              const center_y = rect.top + rect.height / 2;
+              const offset_x = (e.clientX - center_x) / center_x;
+              const offset_y = (e.clientY - center_y) / center_y;
+
+              el.style.setProperty('--parallax-mouse-x', offset_x);
+              el.style.setProperty('--parallax-mouse-y', offset_y);
+            });
           }, 16),
-        )
-    
-        document.body.addEventListener("mousedown", (e) => {
-          const rippleParent = e.target.closest(".liquid-glass-ripple")
+        );
+
+        document.body.addEventListener('mousedown', (e) => {
+          const rippleParent = e.target.closest('.liquid-glass-ripple');
           if (rippleParent) {
-            const rect = rippleParent.getBoundingClientRect()
-            const x = ((e.clientX - rect.left) / rect.width) * 100
-            const y = ((e.clientY - rect.top) / rect.height) * 100
-            rippleParent.style.setProperty("--ripple-x", `${x}%`)
-            rippleParent.style.setProperty("--ripple-y", `${y}%`)
+            const rect = rippleParent.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            rippleParent.style.setProperty('--ripple-x', `${x}%`);
+            rippleParent.style.setProperty('--ripple-y', `${y}%`);
           }
-        })
-    
-        console.log("[UBX] Application initialized successfully")
-      })
-    
+        });
+
+        console.log('[UBX] Application initialized successfully');
+      });
+
       function openUploadModal() {
         const uploadModal = document.getElementById('uploadModal');
         if (uploadModal) {
           uploadModal.style.display = 'block';
         }
       }
-    
+
       function closeModal(modalId) {
         const modal = document.getElementById(modalId);
         if (modal) {
           modal.style.display = 'none';
         }
       }
-    
     </script>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TFRKDPZ7KF"></script>
@@ -3226,11 +4049,10 @@
       function gtag() {
         dataLayer.push(arguments);
       }
-      gtag("js", new Date());
-      gtag("config", "G-TFRKDPZ7KF");
+      gtag('js', new Date());
+      gtag('config', 'G-TFRKDPZ7KF');
     </script>
   </head>
-
 
   <body>
     <main id="app-container">
@@ -3246,10 +4068,10 @@
             <!-- NEW: MERGED GLOBAL + BROWSER NAV BAR -->
             <div class="unified-nav-bar liquid-glass-nav">
               <!-- Global Home Button -->
-              <button id="globalHomeButton" style="display: none;" title="Home">
+              <button id="globalHomeButton" style="display: none" title="Home">
                 <i class="fas fa-home"></i>
               </button>
-  
+
               <!-- Browser Navigation (Back, Forward, Refresh) -->
               <button id="backButton" class="nav-icon-btn" title="Back">
                 <i class="fas fa-arrow-left"></i>
@@ -3260,7 +4082,7 @@
               <button id="refreshButton" class="nav-icon-btn" title="Refresh">
                 <i class="fas fa-redo-alt"></i>
               </button>
-  
+
               <!-- URL Input -->
               <input
                 type="text"
@@ -3269,7 +4091,7 @@
                 placeholder="Enter URL"
                 value="/api"
               />
-  
+
               <!-- Quick Access Buttons (AI, Games, XMedia) -->
               <button id="aibtn" class="nav-icon-btn" title="AI">
                 <i class="fas fa-robot"></i>
@@ -3280,7 +4102,7 @@
               <button id="xmediaButton" class="nav-icon-btn" title="XMedia">
                 <i class="fas fa-comment"></i>
               </button>
-  
+
               <!-- Global Settings Button -->
               <button
                 id="globalSettingsButton"
@@ -3289,7 +4111,7 @@
               >
                 <i class="fas fa-gear"></i>
               </button>
-  
+
               <!-- Global Fullscreen Button -->
               <button
                 id="globalFullscreenButton"
@@ -3299,9 +4121,13 @@
                 <i class="fa-solid fa-expand"></i>
               </button>
             </div>
-  
+
             <!-- Browser Tabs (still below unified nav) -->
             <div class="browser-tabs-container" id="browserTabs">
+              <!-- Tab groups and individual tabs will be dynamically added here by JS -->
+              <button class="new-tab-group-btn" id="newTabGroupButton" title="New Tab Group">
+                <i class="fas fa-layer-group"></i>
+              </button>
               <button class="new-tab-btn" id="newTabButton" title="New Tab">
                 <i class="fas fa-plus"></i>
               </button>
@@ -3311,207 +4137,202 @@
             </div>
           </div>
         </section>
-  
+
         <!-- SETTINGS TAB (STILL EXISTS, BUT SHOWN/HIDDEN BY JS) -->
         <section
-        id="settings-tab"
-        role="tabpanel"
-        aria-labelledby="tab-settings-tab"
-        class="tab-panel"
-        hidden
-      >
-        <div class="content">
-          <h1 class="header-title">Settings</h1>
-          <!-- NEW: Back to Browser Button -->
-          <button id="backToBrowserButton" class="settings-back-button">
-            <i class="fas fa-arrow-left"></i> Back to Browser
-          </button>
-          
-          <div class="settings-content">
-            <h4 class="settings-section-title">Save Settings</h4>
-            <div class="setting-card">
-              <div class="setting-item vertical-setting">
-                <span class="setting-label">Save + Apply Settings</span>
-                <div class="theme-selector vertical-theme-selector">
-                  <a
-                    href="/"
-                    target="_blank"
-                    class="theme-btn action-btn"
-                    aria-label="Uncloak UBX in a new tab"
-                    title="Opens UBX without cloaking in a new tab"
+          id="settings-tab"
+          role="tabpanel"
+          aria-labelledby="tab-settings-tab"
+          class="tab-panel"
+          hidden
+        >
+          <div class="content">
+            <h1 class="header-title">Settings</h1>
+            <!-- NEW: Back to Browser Button -->
+            <button id="backToBrowserButton" class="settings-back-button">
+              <i class="fas fa-arrow-left"></i> Back to Browser
+            </button>
+
+            <div class="settings-content">
+              <h4 class="settings-section-title">Save Settings</h4>
+              <div class="setting-card">
+                <div class="setting-item vertical-setting">
+                  <span class="setting-label">Save + Apply Settings</span>
+                  <div class="theme-selector vertical-theme-selector">
+                    <a
+                      href="/"
+                      target="_blank"
+                      class="theme-btn action-btn"
+                      aria-label="Uncloak UBX in a new tab"
+                      title="Opens UBX without cloaking in a new tab"
+                    >
+                      Save and Apply
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <!-- Section: Extra Options -->
+
+              <h4 class="settings-section-title">Extra Options</h4>
+              <div class="setting-card">
+                <div class="setting-item vertical-setting">
+                  <span class="setting-label">Launcher & Utility</span>
+                  <div class="theme-selector vertical-theme-selector">
+                    <button
+                      id="aboutBlank"
+                      onclick="cloak.aboutBlank()"
+                      class="theme-btn action-btn"
+                      aria-label="Launch about:blank cloaked window"
+                      title="Launches a cloaked window using about:blank"
+                    >
+                      Launch `about:blank` cloak
+                    </button>
+                    <a
+                      href="/?nocloak"
+                      target="_blank"
+                      class="theme-btn action-btn"
+                      aria-label="Uncloak UBX in a new tab"
+                      title="Opens UBX without cloaking in a new tab"
+                    >
+                      Uncloak UBX
+                    </a>
+                    <a
+                      href="/pwa/install"
+                      target="_blank"
+                      class="theme-btn action-btn"
+                      aria-label="Install UBX PWA"
+                      title="Installs UBX"
+                    >
+                      Install PWA
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section: Embedded Settings/Content -->
+              <h4 class="settings-section-title">Web Settings</h4>
+              <div class="setting-card">
+                <div class="setting-item vertical-setting">
+                  <span class="setting-label">Browser Settings</span>
+                  <iframe
+                    id="ubxSettingsIframe"
+                    src="/s"
+                    title="UBX Browser Settings"
+                    width="100%"
+                    height="200px"
+                    loading="lazy"
+                    sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation"
+                    class="settings-iframe"
+                  ></iframe>
+                </div>
+              </div>
+
+              <!-- Section: Customization -->
+              <h4 class="settings-section-title">Customization</h4>
+              <div class="setting-card">
+                <!-- Vertical Tabs Toggle -->
+                <div class="setting-item">
+                  <span class="setting-label">Vertical Tabs</span>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="verticalTabsToggle" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-item vertical-setting">
+                  <span class="setting-label">Appearance Theme</span>
+                  <div class="theme-selector vertical-theme-selector">
+                    <button
+                      class="theme-btn"
+                      data-theme="light-theme"
+                      aria-pressed="false"
+                      title="Apply Light Theme"
+                    >
+                      Light
+                    </button>
+                    <button
+                      class="theme-btn"
+                      data-theme="dark-theme"
+                      aria-pressed="false"
+                      title="Apply Dark Theme"
+                    >
+                      Dark
+                    </button>
+                    <button
+                      class="theme-btn"
+                      data-theme="liquid-theme"
+                      aria-pressed="false"
+                      title="Apply Liquid Theme"
+                    >
+                      Liquid
+                    </button>
+                    <!-- Custom theme button will be dynamically added/managed by JS -->
+                  </div>
+                </div>
+                <div class="settings-divider"></div>
+                <div class="setting-item vertical-setting">
+                  <label for="customBackgroundImageUrl" class="setting-label"
+                    >Liquid Theme Background Image URL</label
                   >
-                    Save and Apply
-                  </a>
+                  <div class="input-group">
+                    <input
+                      type="url"
+                      id="customBackgroundImageUrl"
+                      placeholder="https://example.com/image.jpg"
+                      aria-describedby="bg-hint"
+                      class="text-input"
+                    />
+                    <p class="input-hint" id="bg-hint">
+                      (Only applies to Liquid Theme. Clear to use default liquid
+                      gradient.)
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section: Theme Creator -->
+              <h4 class="settings-section-title">Theme Creator</h4>
+              <div class="setting-card">
+                <p class="creator-description">
+                  Create your own look by picking colors. Changes are applied live.
+                  Don't forget to save!
+                </p>
+                <div class="custom-theme-creator" id="customThemeCreator">
+                  <!-- Color pickers will be dynamically generated here by JS -->
+                </div>
+                <div class="creator-actions">
+                  <button
+                    id="saveCustomThemeBtn"
+                    class="action-btn primary"
+                    aria-label="Save and apply custom theme"
+                    title="Save your custom theme settings"
+                  >
+                    <i class="fas fa-save"></i> Save & Apply
+                  </button>
+                  <button
+                    id="resetCustomThemeBtn"
+                    class="action-btn"
+                    aria-label="Reset custom theme to default"
+                    title="Revert custom theme colors to their default values"
+                  >
+                    <i class="fas fa-undo"></i> Reset to Default
+                  </button>
+                </div>
+              </div>
+
+              <!-- Section: UBX Info -->
+              <h4 class="settings-section-title">About UBX</h4>
+              <div class="setting-card">
+                <div class="updater-info">
+                  <p>Current Version: <strong class="app-version">v7.2.0</strong></p>
+                  <p>&copy; Lorem Group 2025</p>
                 </div>
               </div>
             </div>
-            <!-- Section: Extra Options -->
-
-            <h4 class="settings-section-title">Extra Options</h4>
-            <div class="setting-card">
-              <div class="setting-item vertical-setting">
-                <span class="setting-label">Launcher & Utility</span>
-                <div class="theme-selector vertical-theme-selector">
-                  <button
-                    id="aboutBlank"
-                    onclick="cloak.aboutBlank()"
-                    class="theme-btn action-btn"
-                    aria-label="Launch about:blank cloaked window"
-                    title="Launches a cloaked window using about:blank"
-                  >
-                    Launch `about:blank` cloak
-                  </button>
-                  <a
-                  href="/?nocloak"
-                  target="_blank"
-                  class="theme-btn action-btn"
-                  aria-label="Uncloak UBX in a new tab"
-                  title="Opens UBX without cloaking in a new tab"
-                >
-                  Uncloak UBX
-                </a>
-                <a
-                  href="/pwa/install"
-                  target="_blank"
-                  class="theme-btn action-btn"
-                  aria-label="Install UBX PWA"
-                  title="Installs UBX"
-                >
-                Install PWA
-                </a>
-
-                </div>
-              </div>
-            </div>
-
-            <!-- Section: Embedded Settings/Content -->
-            <h4 class="settings-section-title">Web Settings</h4>
-            <div class="setting-card">
-              <div class="setting-item vertical-setting">
-                <span class="setting-label">Browser Settings</span>
-                <iframe
-                  id="ubxSettingsIframe"
-                  src="/s"
-                  title="UBX Browser Settings"
-                  width="100%"
-                  height="200px"
-                  loading="lazy"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation"
-                  class="settings-iframe"
-                ></iframe>
-              </div>
-            </div>
-
-            <!-- Section: Customization -->
-            <h4 class="settings-section-title">Customization</h4>
-            <div class="setting-card">
-                  <!-- Vertical Tabs Toggle -->
-              <div class="setting-item">
-                <span class="setting-label">Vertical Tabs</span>
-                <label class="toggle-switch">
-                  <input type="checkbox" id="verticalTabsToggle">
-                  <span class="slider"></span>
-                </label>
-              </div>
-
-              <div class="setting-item vertical-setting">
-                <span class="setting-label">Appearance Theme</span>
-                <div class="theme-selector vertical-theme-selector">
-                  <button
-                    class="theme-btn"
-                    data-theme="light-theme"
-                    aria-pressed="false"
-                    title="Apply Light Theme"
-                  >
-                    Light
-                  </button>
-                  <button
-                    class="theme-btn"
-                    data-theme="dark-theme"
-                    aria-pressed="false"
-                    title="Apply Dark Theme"
-                  >
-                    Dark
-                  </button>
-                  <button
-                    class="theme-btn"
-                    data-theme="liquid-theme"
-                    aria-pressed="false"
-                    title="Apply Liquid Theme"
-                  >
-                    Liquid
-                  </button>
-                  <!-- Custom theme button will be dynamically added/managed by JS -->
-                </div>
-              </div>
-              <div class="settings-divider"></div>
-              <div class="setting-item vertical-setting">
-                <label for="customBackgroundImageUrl" class="setting-label"
-                  >Liquid Theme Background Image URL</label
-                >
-                <div class="input-group">
-                  <input
-                    type="url"
-                    id="customBackgroundImageUrl"
-                    placeholder="https://example.com/image.jpg"
-                    aria-describedby="bg-hint"
-                    class="text-input"
-                  />
-                  <p class="input-hint" id="bg-hint">
-                    (Only applies to Liquid Theme. Clear to use default liquid
-                    gradient.)
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Section: Theme Creator -->
-            <h4 class="settings-section-title">Theme Creator</h4>
-            <div class="setting-card">
-              <p class="creator-description">
-                Create your own look by picking colors. Changes are applied live.
-                Don't forget to save!
-              </p>
-              <div class="custom-theme-creator" id="customThemeCreator">
-                <!-- Color pickers will be dynamically generated here by JS -->
-              </div>
-              <div class="creator-actions">
-                <button
-                  id="saveCustomThemeBtn"
-                  class="action-btn primary"
-                  aria-label="Save and apply custom theme"
-                  title="Save your custom theme settings"
-                >
-                  <i class="fas fa-save"></i> Save & Apply
-                </button>
-                <button
-                  id="resetCustomThemeBtn"
-                  class="action-btn"
-                  aria-label="Reset custom theme to default"
-                  title="Revert custom theme colors to their default values"
-                >
-                  <i class="fas fa-undo"></i> Reset to Default
-                </button>
-              </div>
-            </div>
-
-            <!-- Section: UBX Info -->
-            <h4 class="settings-section-title">About UBX</h4>
-            <div class="setting-card">
-              <div class="updater-info">
-                <p>Current Version: <strong class="app-version">v7.2.0</strong></p>
-                <p>&copy; Lorem Group 2025</p>
-              </div>
-            </div>
-
           </div>
-        </div>
-      </section>
+        </section>
       </div>
     </main>
     <!-- REMOVED: OLD <header id="bottom-nav"> ENTIRELY -->
-  
-   
-  
   </body>
 </html>
