@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Where to Go?</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #1a1a1a; /* Dark background */
+            color: #f0f0f0;
+        }
+        .container {
+            background-color: #2c2c2c; /* Slightly lighter dark for container */
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            width: 80%;
+            max-width: 500px;
+            box-sizing: border-box;
+        }
+        h1 {
+            color: #ff8c00; /* Vibrant orange for the heading */
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(255, 140, 0, 0.6);
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        li {
+            margin-bottom: 20px;
+        }
+        a {
+            text-decoration: none;
+            color: #ff8c00; /* Orange text for links */
+            font-size: 1.2em;
+            padding: 15px 30px;
+            border: 2px solid #ff8c00;
+            border-radius: 8px;
+            transition: all 0.4s ease;
+            display: block; /* Make links take full width for better clickability */
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff8c00, #ffa500); /* Orange gradient */
+            transform: translateX(-100%);
+            transition: transform 0.4s ease-in-out;
+            z-index: -1;
+        }
+        a:hover::before {
+            transform: translateX(0);
+        }
+        a:hover {
+            color: white; /* White text on hover */
+            border-color: #ffa500; /* Slightly lighter orange border on hover */
+            box-shadow: 0 0 15px rgba(255, 140, 0, 0.7);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Where to?</h1>
+        <ul>
+            <li><a href="/api">Home</a></li>
+            <li><a href="/api/tests">Games</a></li>
+            <li><a href="https://eastondean195.wixsite.com/x-media" target="_self">Xmedia</a></li>
+            <li><a href="https://t3.chat" target="_self">AI</a></li>
+        </ul>
+    </div>
+</body>
+</html>
