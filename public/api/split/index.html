@@ -11,8 +11,10 @@
         margin: 0;
         padding: 0;
         height: 100%;
-        font-family: sans-serif;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
         overflow: hidden; /* Prevent body scrollbars */
+        color: #333; /* Default text color */
+        background-color: #f0f2f5; /* Default light background */
       }
 
       .container {
@@ -26,6 +28,8 @@
         flex-grow: 1; /* Allow iframes to take available space */
         display: flex;
         overflow: hidden; /* Hide scrollbars if iframe content overflows */
+        background-color: #ffffff; /* Default light iframe background */
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
       }
 
       .iframe-pane iframe {
@@ -35,19 +39,45 @@
       }
 
       .divider {
-        width: 8px; /* Changed to width for vertical divider */
-        background-color: #ccc;
+        position: relative; /* Needed for pseudo-element */
+        width: 6px; /* Visual width of the divider */
+        background-color: #a8b0bd; /* Default divider color */
         cursor: ew-resize; /* East-West resize cursor for horizontal drag */
         user-select: none; /* Prevent text selection during drag */
         flex-shrink: 0; /* Prevent the divider from shrinking */
+        border-left: 1px solid #c0c0c0; /* Visual separator */
+        border-right: 1px solid #c0c0c0; /* Visual separator */
+        transition: background-color 0.2s ease; /* Smooth transition for hover */
+      }
+
+      /* Create a larger, invisible hit area for the divider */
+      .divider::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -10px; /* Extend hit area 10px to the left */
+        right: -10px; /* Extend hit area 10px to the right */
+        bottom: 0;
+        /* background-color: rgba(255, 0, 0, 0.1); */ /* Uncomment to visualize hit area */
+      }
+
+      .divider:hover {
+        background-color: #6a6a6a; /* Darker grey on hover */
+      }
+
+      /* Divider highlight on drag */
+      .divider.dragging {
+        background-color: #4a4a4a !important; /* Even darker grey on drag */
+        border-left: 1px solid #707070;
+        border-right: 1px solid #707070;
       }
 
       .left-pane {
-        min-width: 50px; /* Changed to min-width for left iframe */
+        min-width: 0; /* Allow the left pane to go to 0 width */
       }
 
       .right-pane {
-        min-width: 50px; /* Changed to min-width for right iframe */
+        min-width: 0; /* Allow the right pane to go to 0 width */
       }
       /* CSS Ends Here */
     </style>
@@ -55,11 +85,11 @@
   <body>
     <div class="container">
       <div class="iframe-pane left-pane">
-        <iframe src="/api/split/tab.html"></iframe>
+        <iframe src="/api/split/tab.html" title="Left Frame"></iframe>
       </div>
       <div class="divider"></div>
       <div class="iframe-pane right-pane">
-        <iframe src="/api/split/tab.html"></iframe>
+        <iframe src="/api/split/tab.html" title="Right Frame"></iframe>
       </div>
     </div>
 
@@ -73,10 +103,12 @@
 
         let isDragging = false;
 
+        // --- Divider Dragging Logic ---
         divider.addEventListener("mousedown", (e) => {
           isDragging = true;
-          divider.style.backgroundColor = "#999"; // Highlight divider on drag
+          divider.classList.add("dragging"); // Add class for highlight
           document.body.style.cursor = "ew-resize"; // Change cursor during drag
+          e.preventDefault(); // Prevent default browser drag behavior
         });
 
         document.addEventListener("mousemove", (e) => {
@@ -84,30 +116,35 @@
 
           const containerRect = container.getBoundingClientRect();
           const mouseX = e.clientX; // Use clientX for horizontal position
-          let newLeftWidth = mouseX - containerRect.left; // Calculate new width for left pane
 
-          // Get min-widths from CSS
-          const minLeftWidth = parseFloat(getComputedStyle(leftPane).minWidth);
-          const minRightWidth = parseFloat(
-            getComputedStyle(rightPane).minWidth
+          // Calculate new width for left pane, allowing it to go to near zero
+          let newLeftWidth = mouseX - containerRect.left;
+
+          // Ensure newLeftWidth doesn't exceed container width minus divider and a small right pane space
+          const minRightPaneSpace = 5; // Maintain a tiny space for the right pane if left goes almost full
+          newLeftWidth = Math.min(
+            newLeftWidth,
+            containerRect.width - divider.offsetWidth - minRightPaneSpace
           );
 
-          // Calculate max allowed width for left pane
-          const maxLeftWidth =
-            containerRect.width - minRightWidth - divider.offsetWidth; // Use offsetWidth for divider
+          // Ensure newLeftWidth is not less than zero (or a tiny positive value to prevent full collapse)
+          const minLeftPaneSpace = 5; // Maintain a tiny space for the left pane if right goes almost full
+          newLeftWidth = Math.max(newLeftWidth, minLeftPaneSpace);
 
-          // Clamp the newLeftWidth to stay within bounds
-          newLeftWidth = Math.max(minLeftWidth, newLeftWidth);
-          newLeftWidth = Math.min(maxLeftWidth, newLeftWidth);
-
+          // Apply widths
           leftPane.style.width = `${newLeftWidth}px`;
+          // The right pane takes the remaining space
           rightPane.style.width = `${containerRect.width - newLeftWidth - divider.offsetWidth}px`;
+
+          e.preventDefault(); // Prevent default browser drag behavior (e.g., text selection)
         });
 
         document.addEventListener("mouseup", () => {
-          isDragging = false;
-          divider.style.backgroundColor = "#ccc"; // Reset divider color
-          document.body.style.cursor = "default"; // Reset cursor
+          if (isDragging) {
+            isDragging = false;
+            divider.classList.remove("dragging"); // Remove class to reset color
+            document.body.style.cursor = "default"; // Reset cursor
+          }
         });
       });
       /* JavaScript Ends Here */
