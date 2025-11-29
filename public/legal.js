@@ -8,7 +8,7 @@ class UBXLegalDialog {
     constructor(options = {}) {
       // Default settings for the dialog
       this.settings = {
-        title: "UBX License Agreement",
+        title: "Agree to Legal Notice",
         storageKey: "hideUBXLegalDialog", // Unique key for this standalone dialog
         content: `
           <p><strong>Lorem Group U.S. Proprietary License Agreement</strong></p>
@@ -39,10 +39,10 @@ class UBXLegalDialog {
           <p>By downloading, installing, or using the Software, you confirm you have read and understood this License Agreement and agree to be bound by its terms.</p>
           
           <div class="legal-links">
-              <a target="_blank" href="https://codesurf.my.canva.site/tos">Terms</a>
-              <a target="_blank" href="https://mygamely.my.canva.site/privacy">Privacy</a>
-              <a target="_blank" href="https://codesurf.my.canva.site/aup">AUP</a>
-              <a target="_blank" href="https://codesurf.my.canva.site/end-user-license-agreement">EULA</a>
+              <a target="_blank" href="/legal/tos">Terms</a>
+              <a target="_blank" href="/legal/privacy">Privacy</a>
+              <a target="_blank" href="/legal/aup">AUP</a>
+              <a target="_blank" href="/legal/eula">EULA</a>
           </div>
         `,
         buttons: {
