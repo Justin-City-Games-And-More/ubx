@@ -13,6 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <script src="https://cdn.jsdelivr.net/gh/Parcoil/cloak@main/src/index.min.js"></script>
+    <script src="/check.js"></script>
     
     <script src="/error.js"></script>
 
@@ -2947,8 +2948,6 @@
       const BROWSER_TAB_STORAGE_KEY = 'ubx_browser_tabs_v2';
       const BROWSER_TAB_GROUPS_STORAGE_KEY = 'ubx_browser_tab_groups_v2'; // New storage key
       const DEFAULT_BROWSER_URL = '/api';
-      const HOME_URL = '/api';
-
       const AI_URL = 'https://t3.chat';
       const XMEDIA_URL = 'https://eastondean195.wixsite.com/x-media';
       const SPLIT_URL = '/api/split';
@@ -3058,10 +3057,6 @@
           this.elements.aibtn.addEventListener('click', () => {
             this.showBrowser();
             this.createNewBrowserTab(AI_URL);
-          });
-          this.elements.homeButton.addEventListener('click', () => {
-            this.showBrowser();
-            this.createNewBrowserTab(HOME_URL);
           });
           this.elements.gameButton.addEventListener('click', () => {
             this.showBrowser();
@@ -4095,14 +4090,11 @@
               />
 
               <!-- Quick Access Buttons (AI, Games, XMedia) -->
-              <button id="homeButton" class="nav-icon-btn" title="Home">
-                <i class="fas fa-globe"></i>
+              <button id="aibtn" class="nav-icon-btn" title="AI">
+                <i class="fas fa-robot"></i>
               </button>
               <button id="gameButton" class="nav-icon-btn" title="Games">
                 <i class="fas fa-gamepad"></i>
-              </button>
-              <button id="aibtn" class="nav-icon-btn" title="AI">
-                <i class="fas fa-robot"></i>
               </button>
               <button id="xmediaButton" class="nav-icon-btn" title="XMedia">
                 <i class="fas fa-comment"></i>
@@ -4110,6 +4102,7 @@
               <button id="splitButton" class="nav-icon-btn" title="SplitScreen">
                 <i class="fas fa-table-columns"></i>
               </button>
+
               <!-- Global Settings Button -->
               <button
                 id="globalSettingsButton"
