@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Flash Chatbot</title>
+
+    <style>
+      body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: #1a1a1a; /* Dark background */
+        color: #f5f5f5; /* Light text */
+        box-sizing: border-box; /* Include padding and border in element's total width and height */
+      }
+
+      .chat-container {
+        width: 90%;
+        max-width: 600px;
+        background-color: #2b2b2b; /* Slightly lighter dark for the container */
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        height: 80vh; /* Set a fixed height for the chat container */
+      }
+
+      .chat-header {
+        background-color: #ff6600; /* Orange header */
+        color: white;
+        padding: 15px;
+        text-align: center;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+      }
+
+      .chat-header h1 {
+        margin: 0;
+        font-size: 1.5em;
+      }
+
+      .chat-messages {
+        flex-grow: 1;
+        padding: 20px;
+        overflow-y: auto;
+        background-color: #333333; /* Darker chat area */
+        display: flex; /* Use flex for message alignment */
+        flex-direction: column; /* Stack messages vertically */
+      }
+
+      .message {
+        margin-bottom: 15px;
+        padding: 10px 15px;
+        border-radius: 8px;
+        max-width: 80%;
+        word-wrap: break-word;
+        align-self: flex-start; /* Default for bot/general messages */
+      }
+
+      .user-message {
+        background-color: #ff8833; /* Lighter orange for user messages */
+        color: white;
+        align-self: flex-end; /* Align user messages to the right */
+        margin-left: auto; /* Push user message to the right */
+      }
+
+      .bot-message {
+        background-color: #444444; /* Dark gray for bot messages */
+        color: #f5f5f5;
+        align-self: flex-start; /* Align bot messages to the left */
+        margin-right: auto; /* Push bot message to the left */
+      }
+
+      .chat-input-area {
+        display: flex;
+        padding: 15px;
+        border-top: 1px solid #444444;
+        background-color: #2b2b2b;
+        gap: 10px; /* Space between input and button */
+      }
+
+      #user-input {
+        flex-grow: 1;
+        padding: 10px;
+        border: 1px solid #ff6600; /* Orange border for input */
+        border-radius: 5px;
+        background-color: #333333;
+        color: #f5f5f5;
+        font-size: 1em;
+        outline: none;
+      }
+
+      #user-input::placeholder {
+        color: #aaaaaa;
+      }
+
+      #send-button {
+        background-color: #ff6600; /* Orange send button */
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: background-color 0.2s ease;
+        flex-shrink: 0; /* Prevent button from shrinking */
+      }
+
+      #send-button:hover {
+        background-color: #e65c00; /* Darker orange on hover */
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .chat-container {
+          width: 95%;
+          height: 90vh;
+        }
+        .chat-header h1 {
+          font-size: 1.2em;
+        }
+        .chat-input-area {
+          flex-direction: row; /* Keep input and button side by side on smaller screens too */
+          padding: 10px;
+        }
+        #user-input,
+        #send-button {
+          padding: 8px 12px;
+          font-size: 0.9em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="chat-container">
+      <div class="chat-header">
+        <h1>Gemini Flash Chat</h1>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <!-- Chat messages will be appended here -->
+        <div class="message bot-message">
+          <p>Hello! How can I assist you today?</p>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input
+          type="text"
+          id="user-input"
+          placeholder="Type your message..."
+        />
+        <button id="send-button">Send</button>
+      </div>
+    </div>
+
+    <script type="module">
+      // Import the GoogleGenerativeAI library directly from a CDN
+      // Using an "esm.run" CDN for better module resolution in browsers.
+      // Ensure this version of the SDK supports gemini-1.5-flash
+      import { GoogleGenerativeAI } from 'https://esm.run/@google/generative-ai';
+
+      // IMPORTANT: Replace with your actual API key.
+      // As requested, this is directly in the client-side code for personal use.
+      // Be highly aware that this key is visible to anyone inspecting the page source.
+      const API_KEY = 'AIzaSyD9YLqd_qFAB5NWjxy9QTKwmaZHsdTFAd4'; 
+
+      const genAI = new GoogleGenerativeAI(API_KEY);
+      // Corrected model ID for Gemini 1.5 Flash
+      const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+
+      const chatMessages = document.getElementById('chat-messages');
+      const userInput = document.getElementById('user-input');
+      const sendButton = document.getElementById('send-button');
+
+      async function sendMessage() {
+        const messageText = userInput.value.trim();
+        if (messageText === '') return;
+
+        appendMessage(messageText, 'user-message');
+        userInput.value = '';
+        userInput.disabled = true;
+        sendButton.disabled = true;
+
+        try {
+          // Starting a new chat session for each message.
+          // For a continuous conversation, you would maintain and pass history.
+          const chatSession = model.startChat({
+            history: [], // For continuous conversation, populate this with user/model turns
+            generationConfig: {
+              maxOutputTokens: 200, // Adjust for desired response length
+            },
+          });
+
+          // Send the message and get the response
+          const result = await chatSession.sendMessage(messageText);
+          const response = await result.response;
+          const botResponseText = response.text();
+
+          // Append the bot's response or a fallback if empty
+          if (botResponseText) {
+            appendMessage(botResponseText, 'bot-message');
+          } else {
+            appendMessage(
+              "Hmm, I didn't get a clear response. Can you try rephrasing?",
+              'bot-message'
+            );
+          }
+        } catch (error) {
+          console.error('Error communicating with Gemini API:', error);
+          // More user-friendly error message
+          appendMessage(
+            'Oops! There was an error reaching the AI. Please check your API key and try again.',
+            'bot-message'
+          );
+        } finally {
+          userInput.disabled = false;
+          sendButton.disabled = false;
+          userInput.focus();
+        }
+      }
+
+      function appendMessage(text, type) {
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('message', type);
+        const p = document.createElement('p');
+        p.textContent = text;
+        messageDiv.appendChild(p);
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight; // Auto-scroll to latest message
+      }
+
+      sendButton.addEventListener('click', sendMessage);
+      userInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          sendMessage();
+        }
+      });
+
+      // Initial focus on input field
+      userInput.focus();
+    </script>
+  </body>
+</html>
