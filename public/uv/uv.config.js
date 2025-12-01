@@ -1,8 +1,8 @@
-//GAMELY CUSTOM REDUNDANT UV-CONFIG
-//Credits: Gamely Team
+//UBX CUSTOM REDUNDANT UV-CONFIG
+//Credits: UBX Team
 let storedBare = null;
 //You have permission to you our bare servers if you want to.
-//All of our servers are published in the barelist file in this directory.
+
 const defaultBareServer = 'https://gannon.portek.net.au/ca/';
 let effectiveBare = defaultBareServer;
 
