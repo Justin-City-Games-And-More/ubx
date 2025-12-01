@@ -3,31 +3,182 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gemini Flash Chatbot</title>
+    <title>UBX Assitant</title>
+
+    <!-- Markdown Parser CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
     <style>
+      /* --- General Body and Layout --- */
       body {
         font-family: 'Arial', sans-serif;
         margin: 0;
         display: flex;
-        justify-content: center;
-        align-items: center;
         min-height: 100vh;
         background-color: #1a1a1a; /* Dark background */
         color: #f5f5f5; /* Light text */
-        box-sizing: border-box; /* Include padding and border in element's total width and height */
+        box-sizing: border-box;
+      }
+
+      /* --- Main App Container (sidebar + chat-area) --- */
+      .app-container {
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+      }
+
+      /* --- Sidebar --- */
+      .sidebar {
+        width: 250px; /* Fixed width */
+        background-color: #2b2b2b;
+        color: #f5f5f5;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0; /* Prevent shrinking */
+        border-right: 1px solid #444444;
+      }
+
+      .sidebar-header {
+        padding: 15px;
+        background-color: #ff6600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .sidebar-header h2 {
+        margin: 0;
+        font-size: 1.2em;
+        white-space: nowrap; /* Prevent wrapping */
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .sidebar-buttons {
+        display: flex;
+        gap: 10px;
+      }
+
+      .new-chat-btn,
+      .settings-btn {
+        background-color: #e65c00; /* Darker orange for buttons */
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9em;
+        transition: background-color 0.2s ease;
+      }
+
+      .new-chat-btn:hover,
+      .settings-btn:hover {
+        background-color: #cc5200;
+      }
+
+      /* Hide the toggle button as sidebar is not collapsible */
+      .sidebar-toggle-btn {
+        display: none;
+      }
+
+      .chat-list {
+        flex-grow: 1;
+        overflow-y: auto;
+        padding: 10px 0;
+      }
+
+      .chat-item {
+        padding: 12px 15px;
+        cursor: pointer;
+        border-bottom: 1px solid #3c3c3c;
+        transition: background-color 0.2s ease;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative; /* For the rename input */
+      }
+
+      .chat-item:hover {
+        background-color: #3c3c3c;
+      }
+
+      .chat-item.active {
+        background-color: #4c4c4c;
+        border-left: 4px solid #ff6600;
+        padding-left: 11px; /* Adjust for border */
+      }
+
+      .chat-item-content {
+        flex-grow: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: flex;
+        align-items: center;
+        gap: 10px; /* Space between text and rename icon */
+      }
+
+      .chat-item-text {
+        flex-grow: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .chat-item-actions {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+
+      .rename-chat-btn,
+      .delete-chat-btn {
+        background: none;
+        border: none;
+        color: #f5f5f5;
+        font-size: 1em;
+        cursor: pointer;
+        opacity: 0.7;
+        transition: opacity 0.2s ease, color 0.2s ease;
+      }
+
+      .rename-chat-btn:hover,
+      .delete-chat-btn:hover {
+        opacity: 1;
+        color: #ff6600;
+      }
+
+      .rename-input {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 10px 15px;
+        border: none;
+        background-color: #3c3c3c;
+        color: #f5f5f5;
+        font-size: 1em;
+        outline: none;
+      }
+
+      /* --- Main Chat Area --- */
+      .chat-area {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        background-color: #1a1a1a;
       }
 
       .chat-container {
-        width: 90%;
-        max-width: 600px;
+        flex-grow: 1;
+        width: 100%;
+        margin: 0 auto; /* Center the chat container */
         background-color: #2b2b2b; /* Slightly lighter dark for the container */
-        border-radius: 10px;
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        height: 80vh; /* Set a fixed height for the chat container */
       }
 
       .chat-header {
@@ -35,8 +186,6 @@
         color: white;
         padding: 15px;
         text-align: center;
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
       }
 
       .chat-header h1 {
@@ -49,8 +198,8 @@
         padding: 20px;
         overflow-y: auto;
         background-color: #333333; /* Darker chat area */
-        display: flex; /* Use flex for message alignment */
-        flex-direction: column; /* Stack messages vertically */
+        display: flex;
+        flex-direction: column;
       }
 
       .message {
@@ -59,21 +208,66 @@
         border-radius: 8px;
         max-width: 80%;
         word-wrap: break-word;
-        align-self: flex-start; /* Default for bot/general messages */
+        align-self: flex-start;
       }
 
       .user-message {
         background-color: #ff8833; /* Lighter orange for user messages */
         color: white;
-        align-self: flex-end; /* Align user messages to the right */
-        margin-left: auto; /* Push user message to the right */
+        align-self: flex-end;
+        margin-left: auto;
       }
 
       .bot-message {
         background-color: #444444; /* Dark gray for bot messages */
         color: #f5f5f5;
-        align-self: flex-start; /* Align bot messages to the left */
-        margin-right: auto; /* Push bot message to the left */
+        align-self: flex-start;
+        margin-right: auto;
+      }
+
+      /* Markdown specific styling (inside .message) */
+      .bot-message pre {
+        background-color: #2c2c2c;
+        border-radius: 5px;
+        padding: 10px;
+        overflow-x: auto; /* Enable horizontal scroll for code blocks */
+        white-space: pre-wrap; /* Wrap long lines in pre tags */
+        word-wrap: break-word; /* Ensure wrapping within words too */
+      }
+
+      .bot-message code {
+        font-family: 'Consolas', 'Monaco', monospace;
+        background-color: #2c2c2c; /* Slightly lighter background for inline code */
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-size: 0.9em;
+      }
+
+      .bot-message p {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+      .bot-message ul,
+      .bot-message ol {
+        padding-left: 20px;
+        margin-top: 5px;
+        margin-bottom: 5px;
+      }
+      .bot-message h1,
+      .bot-message h2,
+      .bot-message h3,
+      .bot-message h4,
+      .bot-message h5,
+      .bot-message h6 {
+        margin-top: 15px;
+        margin-bottom: 10px;
+        color: #ffaa00; /* Orange for headings */
+      }
+      .bot-message blockquote {
+        border-left: 4px solid #ff6600;
+        padding-left: 10px;
+        color: #aaaaaa;
+        margin: 10px 0;
       }
 
       .chat-input-area {
@@ -81,13 +275,13 @@
         padding: 15px;
         border-top: 1px solid #444444;
         background-color: #2b2b2b;
-        gap: 10px; /* Space between input and button */
+        gap: 10px;
       }
 
       #user-input {
         flex-grow: 1;
         padding: 10px;
-        border: 1px solid #ff6600; /* Orange border for input */
+        border: 1px solid #ff6600;
         border-radius: 5px;
         background-color: #333333;
         color: #f5f5f5;
@@ -100,7 +294,7 @@
       }
 
       #send-button {
-        background-color: #ff6600; /* Orange send button */
+        background-color: #ff6600;
         color: white;
         border: none;
         padding: 10px 15px;
@@ -108,26 +302,143 @@
         cursor: pointer;
         font-size: 1em;
         transition: background-color 0.2s ease;
-        flex-shrink: 0; /* Prevent button from shrinking */
+        flex-shrink: 0;
       }
 
       #send-button:hover {
-        background-color: #e65c00; /* Darker orange on hover */
+        background-color: #e65c00;
       }
 
-      /* Responsive adjustments */
+      /* --- Settings Modal --- */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0s, opacity 0.3s ease;
+      }
+
+      .modal-overlay.active {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .modal-content {
+        background-color: #2b2b2b;
+        padding: 30px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        position: relative;
+        color: #f5f5f5;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .modal-content h2 {
+        margin-top: 0;
+        color: #ff6600;
+      }
+
+      .modal-content label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      .modal-content textarea,
+      .modal-content input[type='number'] {
+        width: calc(100% - 20px); /* Account for padding */
+        padding: 10px;
+        border: 1px solid #ff6600;
+        border-radius: 5px;
+        background-color: #333333;
+        color: #f5f5f5;
+        font-size: 1em;
+      }
+
+      .modal-content textarea {
+        resize: vertical; /* Allow vertical resizing */
+        min-height: 100px;
+      }
+
+      .modal-content button {
+        background-color: #ff6600;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: background-color 0.2s ease;
+        align-self: flex-start; /* Align save button to the start */
+      }
+
+      .modal-content button:hover {
+        background-color: #e65c00;
+      }
+
+      .close-modal-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: none;
+        border: none;
+        color: #f5f5f5;
+        font-size: 1.5em;
+        cursor: pointer;
+      }
+
+      .close-modal-btn:hover {
+        color: #ff6600;
+      }
+
+      /* --- Responsive adjustments (for fixed sidebar) --- */
       @media (max-width: 768px) {
-        .chat-container {
-          width: 95%;
-          height: 90vh;
+        /* On smaller screens, allow sidebar to take full width at the top */
+        .app-container {
+          flex-direction: column;
         }
+
+        .sidebar {
+          width: 100%; /* Sidebar takes full width */
+          height: auto; /* Height adjusts to content */
+          border-right: none;
+          border-bottom: 1px solid #444444;
+        }
+
+        .chat-area {
+          flex-grow: 1;
+          width: 100%;
+          margin: 0;
+        }
+
+        .chat-container {
+          margin: 0;
+          border-radius: 0;
+          box-shadow: none;
+          height: calc(100vh - 100px); /* Adjust height for sidebar header and input area */
+          min-height: 400px; /* Minimum height */
+        }
+
         .chat-header h1 {
           font-size: 1.2em;
         }
+
         .chat-input-area {
-          flex-direction: row; /* Keep input and button side by side on smaller screens too */
           padding: 10px;
         }
+
         #user-input,
         #send-button {
           padding: 8px 12px;
@@ -137,85 +448,329 @@
     </style>
   </head>
   <body>
-    <div class="chat-container">
-      <div class="chat-header">
-        <h1>Gemini Flash Chat</h1>
-      </div>
-      <div class="chat-messages" id="chat-messages">
-        <!-- Chat messages will be appended here -->
-        <div class="message bot-message">
-          <p>Hello! How can I assist you today?</p>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h2 id="sidebar-title">UBX Assistant</h2>
+          <div class="sidebar-buttons">
+            <button class="new-chat-btn" id="new-chat-btn" title="New Chat">
+              +
+            </button>
+            <button class="settings-btn" id="settings-btn" title="Settings">
+              ⚙️
+            </button>
+            <!-- Removed sidebar-toggle-btn as it's no longer collapsible -->
+          </div>
+        </div>
+        <div class="chat-list" id="chat-list">
+          <!-- Chat items will be loaded here -->
         </div>
       </div>
-      <div class="chat-input-area">
+
+      <!-- Main Chat Area -->
+      <div class="chat-area">
+        <div class="chat-container">
+          <div class="chat-header">
+            <h1 id="current-chat-title">New Chat</h1>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <!-- Initial bot message or current chat history -->
+            <div class="message bot-message">
+              <p>Hello! How can I assist you today?</p>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <input
+              type="text"
+              id="user-input"
+              placeholder="Type your message..."
+            />
+            <button id="send-button">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settings-modal">
+      <div class="modal-content">
+        <button class="close-modal-btn" id="close-settings-modal">&times;</button>
+        <h2>Settings</h2>
+
+        <label for="personality-input">AI Personality / System Instruction:</label>
+        <textarea
+          id="personality-input"
+          placeholder="e.g., You are a helpful assistant specialized in coding. Respond concisely."
+        ></textarea>
+
+        <label for="max-output-tokens-input">Max Output Tokens:</label>
         <input
-          type="text"
-          id="user-input"
-          placeholder="Type your message..."
+          type="number"
+          id="max-output-tokens-input"
+          min="1"
+          value="10000000"
         />
-        <button id="send-button">Send</button>
+        <p style="font-size: 0.9em; color: #aaa; margin-top: -10px;">
+          Maximum number of tokens the AI can generate in a single response.
+          Higher values allow longer responses but might increase latency.
+        </p>
+
+        <button id="save-settings-btn">Save Settings</button>
       </div>
     </div>
 
     <script type="module">
-      // Import the GoogleGenerativeAI library directly from a CDN
-      // Using an "esm.run" CDN for better module resolution in browsers.
-      // Ensure this version of the SDK supports gemini-1.5-flash
       import { GoogleGenerativeAI } from 'https://esm.run/@google/generative-ai';
 
       // IMPORTANT: Replace with your actual API key.
-      // As requested, this is directly in the client-side code for personal use.
-      // Be highly aware that this key is visible to anyone inspecting the page source.
-      const API_KEY = 'AIzaSyD9YLqd_qFAB5NWjxy9QTKwmaZHsdTFAd4'; 
+      const API_KEY = 'AIzaSyD9YLqd_qFAB5NWjxy9QTKwmaZHsdTFAd4'; // <--- PLEASE REPLACE THIS WITH YOUR ACTUAL API KEY
 
       const genAI = new GoogleGenerativeAI(API_KEY);
-      // Corrected model ID for Gemini 1.5 Flash
-      const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+      const FLASH_MODEL_ID = 'gemini-2.5-flash'; // Confirmed correct ID for Flash model
+      const model = genAI.getGenerativeModel({ model: FLASH_MODEL_ID });
 
+      // --- DOM Elements ---
+      const newChatBtn = document.getElementById('new-chat-btn');
+      const settingsBtn = document.getElementById('settings-btn');
+      const chatList = document.getElementById('chat-list');
+      const currentChatTitle = document.getElementById('current-chat-title');
       const chatMessages = document.getElementById('chat-messages');
       const userInput = document.getElementById('user-input');
       const sendButton = document.getElementById('send-button');
 
+      const settingsModal = document.getElementById('settings-modal');
+      const closeSettingsModalBtn = document.getElementById('close-settings-modal');
+      const personalityInput = document.getElementById('personality-input');
+      const maxOutputTokensInput = document.getElementById('max-output-tokens-input'); // New
+      const saveSettingsBtn = document.getElementById('save-settings-btn');
+
+      // --- State Management ---
+      let chats = JSON.parse(localStorage.getItem('geminiChats')) || {};
+      let currentChatId = localStorage.getItem('currentGeminiChatId') || null;
+
+      // Default personality if none is saved
+      const DEFAULT_AI_PERSONALITY =
+        'You are a helpful and knowledgeable assistant. Use Markdown for formatting your responses.';
+      let aiPersonality =
+        localStorage.getItem('aiPersonality') || DEFAULT_AI_PERSONALITY;
+
+      // Default max output tokens
+      const DEFAULT_MAX_OUTPUT_TOKENS = 10000000;
+      let maxOutputTokens =
+        parseInt(localStorage.getItem('maxOutputTokens')) ||
+        DEFAULT_MAX_OUTPUT_TOKENS;
+
+      // --- Initialization ---
+      function initializeChatApp() {
+        if (Object.keys(chats).length === 0) {
+          createNewChat();
+        } else if (!currentChatId || !chats[currentChatId]) {
+          currentChatId = Object.keys(chats)[0]; // Load the first chat if current is invalid
+          saveState();
+        }
+        loadChat(currentChatId);
+        renderChatList();
+        personalityInput.value = aiPersonality; // Load personality into settings
+        maxOutputTokensInput.value = maxOutputTokens; // Load max output tokens into settings
+      }
+
+      // --- Chat Management Functions ---
+      function createNewChat() {
+        const newChatId = Date.now().toString();
+        const chatTitle = `New Chat ${Object.keys(chats).length + 1}`;
+        chats[newChatId] = {
+          title: chatTitle,
+          history: [],
+        };
+        currentChatId = newChatId;
+        saveState();
+        loadChat(currentChatId);
+        renderChatList();
+      }
+
+      function loadChat(chatId) {
+        if (!chats[chatId]) {
+          console.error('Attempted to load non-existent chat:', chatId);
+          return;
+        }
+
+        currentChatId = chatId;
+        saveState();
+
+        currentChatTitle.textContent = chats[chatId].title;
+        chatMessages.innerHTML = ''; // Clear existing messages
+
+        // Add initial bot message if chat history is empty
+        if (chats[chatId].history.length === 0) {
+          appendMessageWithMarkdown('Hello! How can I assist you today?', 'bot-message');
+        } else {
+          // Render existing chat history
+          chats[chatId].history.forEach((msg) => {
+            if (msg.role === 'user') {
+              appendMessageWithMarkdown(msg.parts[0].text, 'user-message');
+            } else if (msg.role === 'model') {
+              appendMessageWithMarkdown(msg.parts[0].text, 'bot-message');
+            }
+          });
+        }
+        chatMessages.scrollTop = chatMessages.scrollHeight; // Scroll to bottom
+        renderChatList(); // Update active state in sidebar
+        userInput.focus();
+      }
+
+      function deleteChat(chatIdToDelete) {
+        if (Object.keys(chats).length === 1) {
+          alert("You can't delete the last chat!");
+          return;
+        }
+
+        if (
+          confirm(
+            `Are you sure you want to delete "${chats[chatIdToDelete].title}"?`
+          )
+        ) {
+          delete chats[chatIdToDelete];
+          if (currentChatId === chatIdToDelete) {
+            currentChatId = Object.keys(chats)[0]; // Switch to first available chat
+          }
+          saveState();
+          loadChat(currentChatId);
+          renderChatList();
+        }
+      }
+
+      function renameChat(chatId, newTitle) {
+        if (newTitle.trim() === '') {
+          alert('Chat title cannot be empty.');
+          return false;
+        }
+        chats[chatId].title = newTitle;
+        saveState();
+        renderChatList();
+        if (chatId === currentChatId) {
+          currentChatTitle.textContent = newTitle;
+        }
+        return true;
+      }
+
+      function renderChatList() {
+        chatList.innerHTML = '';
+        for (const id in chats) {
+          const chatItem = document.createElement('div');
+          chatItem.classList.add('chat-item');
+          if (id === currentChatId) {
+            chatItem.classList.add('active');
+          }
+          chatItem.dataset.chatId = id;
+
+          const chatItemContent = document.createElement('div');
+          chatItemContent.classList.add('chat-item-content');
+
+          const chatItemText = document.createElement('span');
+          chatItemText.classList.add('chat-item-text');
+          chatItemText.textContent = chats[id].title;
+          chatItemContent.appendChild(chatItemText);
+
+          const chatItemActions = document.createElement('div');
+          chatItemActions.classList.add('chat-item-actions');
+
+          const renameBtn = document.createElement('button');
+          renameBtn.classList.add('rename-chat-btn');
+          renameBtn.dataset.renameId = id;
+          renameBtn.innerHTML = '✏️'; // Pencil emoji for rename
+          renameBtn.title = 'Rename Chat';
+          chatItemActions.appendChild(renameBtn);
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.classList.add('delete-chat-btn');
+          deleteBtn.dataset.deleteId = id;
+          deleteBtn.innerHTML = '&times;';
+          deleteBtn.title = 'Delete Chat';
+          chatItemActions.appendChild(deleteBtn);
+
+          chatItem.appendChild(chatItemContent);
+          chatItem.appendChild(chatItemActions);
+
+          chatList.appendChild(chatItem);
+        }
+      }
+
+      function saveState() {
+        localStorage.setItem('geminiChats', JSON.stringify(chats));
+        localStorage.setItem('currentGeminiChatId', currentChatId);
+        localStorage.setItem('aiPersonality', aiPersonality);
+        localStorage.setItem('maxOutputTokens', maxOutputTokens.toString()); // Save as string
+      }
+
+      // --- Chat Messaging Functions ---
       async function sendMessage() {
         const messageText = userInput.value.trim();
         if (messageText === '') return;
 
-        appendMessage(messageText, 'user-message');
+        appendMessageWithMarkdown(messageText, 'user-message'); // User messages don't need markdown parsing unless you want it
         userInput.value = '';
         userInput.disabled = true;
         sendButton.disabled = true;
 
+        const currentChat = chats[currentChatId];
+        currentChat.history.push({ role: 'user', parts: [{ text: messageText }] });
+        saveState();
+
         try {
-          // Starting a new chat session for each message.
-          // For a continuous conversation, you would maintain and pass history.
+          let historyForModel = [];
+          if (aiPersonality) {
+            historyForModel.push({ role: 'user', parts: [{ text: aiPersonality }] });
+            historyForModel.push({
+              role: 'model',
+              parts: [{ text: 'Understood. I will respond accordingly.' }],
+            });
+          }
+          // Filter out user system instructions from actual history to prevent double-counting tokens
+          const actualChatHistory = currentChat.history.filter(
+            (msg) => !(msg.role === 'user' && msg.parts[0].text === aiPersonality)
+          );
+          historyForModel = historyForModel.concat(actualChatHistory);
+
           const chatSession = model.startChat({
-            history: [], // For continuous conversation, populate this with user/model turns
+            history: historyForModel,
             generationConfig: {
-              maxOutputTokens: 200, // Adjust for desired response length
+              maxOutputTokens: maxOutputTokens, // Use the configurable max output tokens
+              temperature: 0.7,
             },
           });
 
-          // Send the message and get the response
           const result = await chatSession.sendMessage(messageText);
           const response = await result.response;
           const botResponseText = response.text();
 
-          // Append the bot's response or a fallback if empty
           if (botResponseText) {
-            appendMessage(botResponseText, 'bot-message');
+            // Use new function to append bot message with markdown rendering
+            appendMessageWithMarkdown(botResponseText, 'bot-message');
+            currentChat.history.push({
+              role: 'model',
+              parts: [{ text: botResponseText }],
+            });
+            saveState();
           } else {
-            appendMessage(
+            appendMessageWithMarkdown(
               "Hmm, I didn't get a clear response. Can you try rephrasing?",
               'bot-message'
             );
           }
         } catch (error) {
           console.error('Error communicating with Gemini API:', error);
-          // More user-friendly error message
-          appendMessage(
-            'Oops! There was an error reaching the AI. Please check your API key and try again.',
-            'bot-message'
-          );
+          let errorMessage =
+            'Oops! There was an error reaching the AI. Please check your API key and try again.';
+          if (error.message.includes('API key not valid')) {
+            errorMessage =
+              'Error: Invalid API key. Please update your API key in settings.';
+          } else if (error.message.includes('SAFETY')) {
+            errorMessage = 'Response blocked by safety settings.';
+          } else if (error.message.includes('model: gemini-2.5-flash')) {
+            errorMessage = 'Error: The model "gemini-2.5-flash" might not be available or incorrect. Try "gemini-1.5-flash" if issues persist.';
+          }
+          appendMessageWithMarkdown(errorMessage, 'bot-message');
         } finally {
           userInput.disabled = false;
           sendButton.disabled = false;
@@ -223,24 +778,126 @@
         }
       }
 
-      function appendMessage(text, type) {
+      /**
+       * Appends a message to the chat, rendering markdown for bot messages.
+       * @param {string} text The message text.
+       * @param {string} type The type of message ('user-message' or 'bot-message').
+       */
+      function appendMessageWithMarkdown(text, type) {
         const messageDiv = document.createElement('div');
         messageDiv.classList.add('message', type);
-        const p = document.createElement('p');
-        p.textContent = text;
-        messageDiv.appendChild(p);
+
+        if (type === 'bot-message') {
+          // Use marked.js to convert markdown to HTML
+          messageDiv.innerHTML = marked.parse(text);
+        } else {
+          // For user messages, just use textContent to prevent HTML injection
+          const p = document.createElement('p');
+          p.textContent = text;
+          messageDiv.appendChild(p);
+        }
+
         chatMessages.appendChild(messageDiv);
         chatMessages.scrollTop = chatMessages.scrollHeight; // Auto-scroll to latest message
       }
 
+      // --- Event Listeners ---
+      newChatBtn.addEventListener('click', createNewChat);
+
+      settingsBtn.addEventListener('click', () => {
+        personalityInput.value = aiPersonality; // Load current personality
+        maxOutputTokensInput.value = maxOutputTokens; // Load current max output tokens
+        settingsModal.classList.add('active');
+      });
+
+      closeSettingsModalBtn.addEventListener('click', () => {
+        settingsModal.classList.remove('active');
+      });
+
+      saveSettingsBtn.addEventListener('click', () => {
+        aiPersonality = personalityInput.value.trim();
+        const newMaxTokens = parseInt(maxOutputTokensInput.value);
+        if (!isNaN(newMaxTokens) && newMaxTokens > 0) {
+          maxOutputTokens = newMaxTokens;
+        } else {
+          alert('Please enter a valid number for Max Output Tokens (must be greater than 0).');
+          maxOutputTokensInput.value = maxOutputTokens; // Revert to old value
+          return;
+        }
+
+        saveState();
+        settingsModal.classList.remove('active');
+        alert('Settings saved! Changes will apply to new conversations.');
+      });
+
+      chatList.addEventListener('click', (event) => {
+        const chatItem = event.target.closest('.chat-item');
+        const deleteButton = event.target.closest('.delete-chat-btn');
+        const renameButton = event.target.closest('.rename-chat-btn');
+
+        if (deleteButton) {
+          event.stopPropagation();
+          deleteChat(deleteButton.dataset.deleteId);
+        } else if (renameButton) {
+          event.stopPropagation();
+          const chatId = renameButton.dataset.renameId;
+          const currentTitle = chats[chatId].title;
+
+          const renameInput = document.createElement('input');
+          renameInput.type = 'text';
+          renameInput.classList.add('rename-input');
+          renameInput.value = currentTitle;
+          renameInput.style.position = 'absolute'; // Position over the item
+          renameInput.style.left = '0';
+          renameInput.style.top = '0';
+          renameInput.style.width = '100%';
+          renameInput.style.height = '100%';
+          renameInput.style.boxSizing = 'border-box';
+          renameInput.style.padding = '12px 15px'; // Match chat item padding
+          renameInput.style.backgroundColor = '#3c3c3c';
+          renameInput.style.color = '#f5f5f5';
+          renameInput.style.border = 'none';
+          renameInput.style.outline = 'none';
+          renameInput.style.zIndex = '10'; // Ensure it's on top
+
+          chatItem.appendChild(renameInput);
+          renameInput.focus();
+          renameInput.select(); // Select all text for easy editing
+
+          const finishRename = () => {
+            const newTitle = renameInput.value;
+            if (renameChat(chatId, newTitle)) {
+              renameInput.remove();
+            }
+          };
+
+          renameInput.addEventListener('blur', finishRename);
+          renameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              finishRename();
+            }
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              renameInput.remove();
+              renderChatList(); // Re-render to show original title if cancelled
+            }
+          });
+        } else if (chatItem) {
+          loadChat(chatItem.dataset.chatId);
+        }
+      });
+
       sendButton.addEventListener('click', sendMessage);
       userInput.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter') {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
           sendMessage();
         }
       });
 
-      // Initial focus on input field
+      // --- Initial Load ---
+      initializeChatApp();
       userInput.focus();
     </script>
   </body>
